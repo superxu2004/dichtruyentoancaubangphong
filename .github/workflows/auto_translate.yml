@@ -2,13 +2,14 @@ name: Auto Crawl & Translate Novel543
 
 on:
   schedule:
+    # Kiểm tra chap mới mỗi 1 tiếng suốt 24/7
     - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Số chương tối đa dịch lần này'
+        description: 'Số chương dịch mỗi lô (mặc định 60 chương/lượt)'
         required: false
-        default: '30'
+        default: '60'
 
 concurrency:
   group: novel543-auto-update
@@ -16,6 +17,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update-novel:
@@ -33,16 +35,29 @@ jobs:
       - name: Cài thư viện
         run: pip install -r requirements.txt
 
-      - name: Kiểm tra chap mới, dịch và cập nhật Web + EPUB
+      - name: Dịch lô chương mới và đóng gói Web + EPUB
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          LIMIT="${{ github.event.inputs.limit || '20' }}"
+          LIMIT="${{ github.event.inputs.limit || '60' }}"
           python scripts/crawl_and_translate.py --limit "$LIMIT"
 
-      - name: Đẩy bản dịch mới lên GitHub
+      - name: Đẩy bản dịch mới lên GitHub (Web & EPUB tự làm mới)
         run: |
           git config --global user.name "Novel Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add data/ public/
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update novel543 chapters" && git push)
+
+      - name: Tự động gọi lô kế tiếp nếu chưa dịch hết 3305 chương
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f .has_more ]; then
+            echo "Còn $(cat .has_more) chương tồn đọng. Nghỉ 15 giây rồi tự kích hoạt lô tiếp theo..."
+            sleep 15
+            gh workflow run auto_translate.yml -f limit=60
+          else
+            echo "Đã hoàn thành toàn bộ chương hiện có!"
+          fi
