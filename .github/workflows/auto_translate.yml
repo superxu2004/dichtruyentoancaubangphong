@@ -1,0 +1,48 @@
+name: Auto Crawl & Translate Novel543
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Số chương tối đa dịch lần này'
+        required: false
+        default: '30'
+
+concurrency:
+  group: novel543-auto-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-novel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải kho mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      - name: Kiểm tra chap mới, dịch và cập nhật Web + EPUB
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '20' }}"
+          python scripts/crawl_and_translate.py --limit "$LIMIT"
+
+      - name: Đẩy bản dịch mới lên GitHub
+        run: |
+          git config --global user.name "Novel Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add data/ public/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update novel543 chapters" && git push)
