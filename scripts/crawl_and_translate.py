@@ -56,10 +56,9 @@ class TemporaryServerOverload(Exception):
 class PageFetcher:
     def __init__(self):
         self._session = cffi_requests.Session(impersonate="chrome")
-        self._headers = {
+        self._base_headers = {
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Referer": "https://www.novel543.com/",
         }
 
     def __enter__(self):
@@ -68,10 +67,11 @@ class PageFetcher:
     def __exit__(self, exc_type, exc, tb):
         self._session.close()
 
-    def get_html(self, url: str, retries: int = 3) -> str:
+    def get_html(self, url: str, referer: str = "https://www.novel543.com/", retries: int = 3) -> str:
+        headers = {**self._base_headers, "Referer": referer}
         for attempt in range(1, retries + 1):
             try:
-                resp = self._session.get(url, headers=self._headers, timeout=25)
+                resp = self._session.get(url, headers=headers, timeout=25)
                 if resp.status_code == 403:
                     raise RuntimeError("Bị Cloudflare chặn (HTTP 403).")
                 resp.raise_for_status()
@@ -189,6 +189,7 @@ def extract_page_paragraphs(soup: BeautifulSoup) -> list[str]:
 
 
 def find_next_part_url(
+    html_text: str,
     soup: BeautifulSoup,
     current_url: str,
     book_id: str,
@@ -202,11 +203,12 @@ def find_next_part_url(
     same_chap_pat = re.compile(rf"^/{re.escape(book_id)}/{re.escape(chap_id)}(?:[_-](\d+))?\.html$")
     same_chap_candidates = []
 
-    for a in soup.find_all("a", href=True):
-        href = a["href"].strip()
+    # 1. Quét tất cả thẻ <a> và <link rel="next"> cùng ID chương (ví dụ 8096_2.html, 8096_3.html)
+    for tag in soup.find_all(["a", "link"], href=True):
+        href = tag["href"].strip()
         if not href or href.startswith("javascript:"):
             continue
-        resolved = urljoin(current_url, href).split("#")[0]
+        resolved = urljoin(current_url, href).split("#")[0].split("?")[0]
         parsed_path = urlparse(resolved).path
 
         if parsed_path in visited_paths:
@@ -217,6 +219,17 @@ def find_next_part_url(
             part_num = int(m.group(1)) if m.group(1) else 1
             same_chap_candidates.append((part_num, resolved))
 
+    # 2. Quét trong mã nguồn HTML / <script> phòng trường hợp web gán link trang 2 bằng JS
+    raw_matches = re.findall(
+        rf"['\"]([^'\"\s]*?/{re.escape(book_id)}/{re.escape(chap_id)}[_-](\d+)\.html)['\"]",
+        html_text,
+    )
+    for raw_href, part_str in raw_matches:
+        resolved = urljoin(current_url, raw_href).split("#")[0].split("?")[0]
+        parsed_path = urlparse(resolved).path
+        if parsed_path not in visited_paths:
+            same_chap_candidates.append((int(part_str), resolved))
+
     if same_chap_candidates:
         same_chap_candidates.sort(key=lambda x: x[0])
         for part_num, url in same_chap_candidates:
@@ -224,10 +237,12 @@ def find_next_part_url(
                 return url
         return same_chap_candidates[0][1]
 
+    # 3. Quét nút bấm có chữ "下一頁" / "下一页" / rel="next"
     for a in soup.find_all("a", href=True):
         a_text = a.get_text(strip=True)
-        if re.search(r"下一[頁页部分]|下[頁页]|繼續閱讀|继续阅读", a_text):
-            resolved = urljoin(current_url, a["href"].strip()).split("#")[0]
+        rel_val = " ".join(a.get("rel") or [])
+        if "next" in rel_val.lower() or re.search(r"下一[頁页部分]|下[頁页]|繼續閱讀|继续阅读", a_text):
+            resolved = urljoin(current_url, a["href"].strip()).split("#")[0].split("?")[0]
             parsed_path = urlparse(resolved).path
             if (
                 parsed_path
@@ -238,6 +253,7 @@ def find_next_part_url(
             ):
                 return resolved
 
+    # 4. Nếu tiêu đề ghi rõ (1/2) hoặc (1/3) -> tự ghép URL phần tiếp theo
     if page_idx < expected_total_parts:
         guessed_url = f"{base_prefix}_{page_idx + 1}.html"
         if urlparse(guessed_url).path not in visited_paths:
@@ -260,6 +276,7 @@ def fetch_full_chapter(
     all_paragraphs = []
     chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", fallback_title).strip()
     current_url = first_page_url
+    prev_referer = f"https://www.novel543.com/{book_id}/dir"
     page_idx = 1
     expected_total_parts = 1
     visited_paths = set()
@@ -267,26 +284,40 @@ def fetch_full_chapter(
     while current_url and page_idx <= 15:
         visited_paths.add(urlparse(current_url).path)
         try:
-            html_text = fetcher.get_html(current_url)
-        except Exception:
+            html_text = fetcher.get_html(current_url, referer=prev_referer)
+        except Exception as err:
             if page_idx == 1:
                 raise
+            print(f"    [Cảnh báo] Không tải được trang phụ {page_idx} ({current_url}): {err}")
             break
 
         soup = BeautifulSoup(html_text, "html.parser")
 
         if page_idx == 1:
+            header_texts = []
+            for sel in ("h1", "title", ".title", ".chaptername"):
+                el = soup.select_one(sel)
+                if el and el.get_text(strip=True):
+                    header_texts.append(el.get_text(strip=True))
+
+            for h_txt in header_texts:
+                m_parts = re.search(r"[\(（【]\s*\d+\s*/\s*(\d+)\s*[\)）】]", h_txt)
+                if m_parts:
+                    expected_total_parts = max(expected_total_parts, int(m_parts.group(1)))
+
             h1 = soup.select_one("h1")
             if h1 and h1.get_text(strip=True):
-                raw_h1 = h1.get_text(strip=True)
-                m_parts = re.search(r"[\(（【]\s*\d+\s*/\s*(\d+)\s*[\)）】]", raw_h1)
-                if m_parts:
-                    expected_total_parts = int(m_parts.group(1))
-                chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", raw_h1).strip()
+                chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", h1.get_text(strip=True)).strip()
 
-        all_paragraphs.extend(extract_page_paragraphs(soup))
+        page_paras = extract_page_paragraphs(soup)
+        if page_idx > 1 and not page_paras:
+            print(f"    [Cảnh báo] Trang phụ {page_idx} rỗng nội dung, dừng gộp.")
+            break
+
+        all_paragraphs.extend(page_paras)
 
         next_url = find_next_part_url(
+            html_text=html_text,
             soup=soup,
             current_url=current_url,
             book_id=book_id,
@@ -299,9 +330,10 @@ def fetch_full_chapter(
         )
 
         if next_url:
+            prev_referer = current_url
             page_idx += 1
             current_url = next_url
-            time.sleep(random.uniform(0.5, 1.0))
+            time.sleep(random.uniform(0.6, 1.2))
         else:
             break
 
