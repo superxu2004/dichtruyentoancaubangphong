@@ -1,4 +1,3 @@
-import argparse
 import html
 import json
 import shutil
@@ -20,22 +19,30 @@ OUTPUT_TOC = PUBLIC_DIR / "toc.json"
 VN_TZ = timezone(timedelta(hours=7))
 
 EPUB_CSS = """
-body {
-    font-family: Georgia, "Times New Roman", serif;
+@charset "UTF-8";
+
+html, body {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 1.05em;
     line-height: 1.75;
     margin: 5% 6%;
     text-align: justify;
 }
-h1 {
-    font-size: 1.4em;
-    line-height: 1.3;
+
+h1, h2, h3 {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 1.35em;
+    font-weight: bold;
+    line-height: 1.35;
     text-align: center;
-    margin-bottom: 1.5em;
+    margin-bottom: 1.4em;
     padding-bottom: 0.5em;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid #cccccc;
 }
-p {
-    margin: 0 0 0.9em 0;
+
+p, div, span {
+    font-family: "Times New Roman", Times, serif !important;
+    margin: 0 0 0.85em 0;
     text-indent: 1.5em;
 }
 """
@@ -107,7 +114,7 @@ def build_epub(meta: dict, chapters: list):
 
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     epub.write_epub(str(OUTPUT_EPUB), book, {})
-    print(f"Đã xuất file EPUB chuẩn ({len(chapters)} chương): {OUTPUT_EPUB}")
+    print(f"Đã xuất file EPUB chuẩn Times New Roman ({len(chapters)} chương): {OUTPUT_EPUB}")
 
 
 def build_web_data(meta: dict, chapters: list):
