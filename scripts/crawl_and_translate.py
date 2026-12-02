@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
@@ -30,7 +30,12 @@ MORE_FLAG_FILE = ROOT_DIR / ".has_more"
 JUNK_PATTERNS = [
     r"novel543",
     r"本章未完",
+    r"請翻頁",
+    r"请翻页",
     r"點擊下一頁",
+    r"点击下一页",
+    r"繼續閱讀",
+    r"继续阅读",
     r"請記住本站",
     r"最新章節",
     r"溫馨提示",
@@ -98,8 +103,7 @@ def parse_directory(html_text: str, dir_url: str, book_id: str):
             break
     raw_book_title = re.sub(r"[-_|｜].*$", "", raw_book_title).strip()
 
-    pattern_main = re.compile(rf"/{re.escape(book_id)}/\d+_\d+\.html$")
-    pattern_fallback = re.compile(rf"/{re.escape(book_id)}/\d+\.html$")
+    pattern_chap = re.compile(rf"/{re.escape(book_id)}/(\d+)(?:_(\d+))?\.html$")
 
     container = (
         soup.select_one("ul.all")
@@ -108,24 +112,26 @@ def parse_directory(html_text: str, dir_url: str, book_id: str):
         or soup
     )
 
-    def collect_links(root_node, regex_pat):
+    def collect_links(root_node):
         items = []
-        seen = set()
+        seen_chap_ids = set()
         for a in root_node.find_all("a", href=True):
-            full_url = urljoin(dir_url, a["href"].strip())
-            if regex_pat.search(full_url) and full_url not in seen:
-                seen.add(full_url)
-                items.append({
-                    "url": full_url,
-                    "raw_title": a.get_text(strip=True),
-                })
+            full_url = urljoin(dir_url, a["href"].strip()).split("#")[0].split("?")[0]
+            m = pattern_chap.search(full_url)
+            if m:
+                chap_id = m.group(1)
+                if chap_id not in seen_chap_ids:
+                    seen_chap_ids.add(chap_id)
+                    items.append({
+                        "url": full_url,
+                        "chap_id": chap_id,
+                        "raw_title": a.get_text(strip=True),
+                    })
         return items
 
-    chapters = collect_links(container, pattern_main)
+    chapters = collect_links(container)
     if len(chapters) < 2:
-        chapters = collect_links(soup, pattern_main)
-    if len(chapters) < 2:
-        chapters = collect_links(soup, pattern_fallback)
+        chapters = collect_links(soup)
 
     return raw_book_title, chapters
 
@@ -178,38 +184,128 @@ def extract_page_paragraphs(soup: BeautifulSoup) -> list[str]:
     return paragraphs
 
 
-def fetch_full_chapter(fetcher: PageFetcher, first_page_url: str, fallback_title: str):
+def find_next_part_url(
+    soup: BeautifulSoup,
+    current_url: str,
+    book_id: str,
+    chap_id: str,
+    page_idx: int,
+    expected_total_parts: int,
+    base_prefix: str,
+    visited_paths: set[str],
+    known_chapter_paths: set[str],
+) -> str | None:
+    """Tìm link trang tiếp theo (Phần 2/2, 2/3, 3/3...) của cùng một chương."""
+    same_chap_pat = re.compile(rf"^/{re.escape(book_id)}/{re.escape(chap_id)}(?:[_-](\d+))?\.html$")
+    same_chap_candidates = []
+
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if not href or href.startswith("javascript:"):
+            continue
+        resolved = urljoin(current_url, href).split("#")[0]
+        parsed_path = urlparse(resolved).path
+
+        if parsed_path in visited_paths:
+            continue
+
+        m = same_chap_pat.match(parsed_path)
+        if m:
+            part_num = int(m.group(1)) if m.group(1) else 1
+            same_chap_candidates.append((part_num, resolved))
+
+    if same_chap_candidates:
+        same_chap_candidates.sort(key=lambda x: x[0])
+        for part_num, url in same_chap_candidates:
+            if part_num > page_idx:
+                return url
+        return same_chap_candidates[0][1]
+
+    # Dự phòng 2: Quét nút có chữ "下一頁" (Trang tiếp) nhưng không phải link sang chương mới
+    for a in soup.find_all("a", href=True):
+        a_text = a.get_text(strip=True)
+        if re.search(r"下一[頁页部分]|下[頁页]|繼續閱讀|继续阅读", a_text):
+            resolved = urljoin(current_url, a["href"].strip()).split("#")[0]
+            parsed_path = urlparse(resolved).path
+            if (
+                parsed_path
+                and parsed_path not in visited_paths
+                and parsed_path not in known_chapter_paths
+                and not parsed_path.endswith("/dir")
+                and not parsed_path.endswith("/")
+            ):
+                return resolved
+
+    # Dự phòng 3: Tiêu đề ghi rõ (1/2) hoặc (1/3) nhưng nút bấm bị ẩn -> tự ghép URL phần kế
+    if page_idx < expected_total_parts:
+        guessed_url = f"{base_prefix}_{page_idx + 1}.html"
+        if urlparse(guessed_url).path not in visited_paths:
+            return guessed_url
+
+    return None
+
+
+def fetch_full_chapter(
+    fetcher: PageFetcher,
+    first_page_url: str,
+    fallback_title: str,
+    book_id: str,
+    known_chapter_paths: set[str],
+):
+    m_chap = re.search(rf"/{re.escape(book_id)}/(\d+)", first_page_url)
+    chap_id = m_chap.group(1) if m_chap else ""
     base_prefix = re.sub(r"(_\d+)?\.html$", "", first_page_url)
+
     all_paragraphs = []
-    chapter_title = fallback_title
+    chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", fallback_title).strip()
     current_url = first_page_url
     page_idx = 1
+    expected_total_parts = 1
+    visited_paths = set()
 
-    while current_url and page_idx <= 10:
-        html_text = fetcher.get_html(current_url)
+    while current_url and page_idx <= 15:
+        visited_paths.add(urlparse(current_url).path)
+        try:
+            html_text = fetcher.get_html(current_url)
+        except Exception:
+            if page_idx == 1:
+                raise
+            break
+
         soup = BeautifulSoup(html_text, "html.parser")
 
         if page_idx == 1:
             h1 = soup.select_one("h1")
             if h1 and h1.get_text(strip=True):
-                chapter_title = re.sub(r"\(\d+/\d+\)$", "", h1.get_text(strip=True)).strip()
+                raw_h1 = h1.get_text(strip=True)
+                m_parts = re.search(r"[\(（【]\s*\d+\s*/\s*(\d+)\s*[\)）】]", raw_h1)
+                if m_parts:
+                    expected_total_parts = int(m_parts.group(1))
+                chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", raw_h1).strip()
 
         all_paragraphs.extend(extract_page_paragraphs(soup))
 
-        expected_next_suffix = f"_{page_idx + 1}.html"
-        next_url = None
-        for a in soup.find_all("a", href=True):
-            resolved = urljoin(current_url, a["href"].strip())
-            if resolved == f"{base_prefix}{expected_next_suffix}":
-                next_url = resolved
-                break
+        next_url = find_next_part_url(
+            soup=soup,
+            current_url=current_url,
+            book_id=book_id,
+            chap_id=chap_id,
+            page_idx=page_idx,
+            expected_total_parts=expected_total_parts,
+            base_prefix=base_prefix,
+            visited_paths=visited_paths,
+            known_chapter_paths=known_chapter_paths,
+        )
 
         if next_url:
             page_idx += 1
             current_url = next_url
-            time.sleep(random.uniform(0.5, 1.1))
+            time.sleep(random.uniform(0.5, 1.0))
         else:
             break
+
+    if page_idx > 1:
+        print(f"    -> Đã gộp trọn vẹn {page_idx} phần của chương này.")
 
     return chapter_title, "\n\n".join(all_paragraphs)
 
@@ -325,7 +421,6 @@ class NovelTranslator:
         )
 
     def _call_gemini_with_retry(self, contents: str, sys_prompt: str | None = None, temp: float = 0.35) -> str:
-        """Gọi API có tự động chờ nếu chạm giới hạn tốc độ theo phút (RPM), dừng êm nếu hết quota ngày."""
         config = types.GenerateContentConfig(
             system_instruction=sys_prompt,
             temperature=temp,
@@ -408,7 +503,11 @@ class NovelTranslator:
 
 def load_state() -> dict:
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data.setdefault("processed_urls", {})
+        data.setdefault("next_chapter_num", 1)
+        data.setdefault("last_context", "")
+        return data
     return {"processed_urls": {}, "next_chapter_num": 1, "last_context": ""}
 
 
@@ -472,6 +571,7 @@ def main():
 
         ensure_book_meta(book_id, args.url, raw_book_title, translator)
 
+        known_chapter_paths = {urlparse(ch["url"]).path for ch in all_chapters}
         processed = state["processed_urls"]
         pending = [ch for ch in all_chapters if ch["url"] not in processed]
         print(f"Đã dịch: {len(processed)} chương | Còn tồn đọng: {len(pending)} chương")
@@ -487,7 +587,13 @@ def main():
             print(f"--> [{chap_num}/{len(all_chapters)}] Đang xử lý: {item['raw_title']}")
 
             try:
-                raw_title, raw_content = fetch_full_chapter(fetcher, item["url"], item["raw_title"])
+                raw_title, raw_content = fetch_full_chapter(
+                    fetcher=fetcher,
+                    first_page_url=item["url"],
+                    fallback_title=item["raw_title"],
+                    book_id=book_id,
+                    known_chapter_paths=known_chapter_paths,
+                )
                 if len(raw_content) < 50:
                     print("  [Bỏ qua] Nội dung chương quá ngắn.")
                     continue
@@ -535,7 +641,6 @@ def main():
         )
         print("Cập nhật Web và EPUB thành công!")
 
-    # Nếu vẫn còn chương cũ chưa dịch hết và chưa bị chạm quota ngày -> tạo cờ để GitHub tự chạy tiếp lô sau
     if remaining_after_run > 0 and not quota_stopped:
         MORE_FLAG_FILE.write_text(str(remaining_after_run), encoding="utf-8")
         print(f"Vẫn còn {remaining_after_run} chương chưa dịch -> đã bật tín hiệu tự động chạy tiếp lô kế tiếp.")
