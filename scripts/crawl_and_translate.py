@@ -387,4 +387,46 @@ def main():
             print(f"\n--> [{chap_num}] Đang tải: {item['raw_title']}")
 
             raw_title, raw_content = fetch_full_chapter(fetcher, item["url"], item["raw_title"])
-            if len(raw
+            if len(raw_content) < 50:
+                print("  [Cảnh báo] Nội dung quá ngắn, bỏ qua.")
+                continue
+
+            vi_title, vi_content, new_context = translator.translate_chapter(
+                chap_num, raw_title, raw_content, state.get("last_context", "")
+            )
+
+            out_file = CHAPTERS_DIR / f"{chap_num:04d}.json"
+            out_file.write_text(
+                json.dumps(
+                    {
+                        "number": chap_num,
+                        "title": vi_title,
+                        "source_url": item["url"],
+                        "content": vi_content,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+
+            state["processed_urls"][item["url"]] = chap_num
+            state["next_chapter_num"] = chap_num + 1
+            state["last_context"] = new_context
+            save_state(state)
+
+            translated_count += 1
+            print(f"    Xong: {vi_title}")
+            time.sleep(random.uniform(1.8, 3.5))
+
+    if translated_count > 0:
+        print(f"\nĐã dịch thêm {translated_count} chương. Đang đóng gói EPUB và Web...")
+        subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "build_site_and_epub.py")],
+            check=True,
+        )
+        print("Hoàn tất!")
+
+
+if __name__ == "__main__":
+    main()
