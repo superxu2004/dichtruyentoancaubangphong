@@ -203,7 +203,6 @@ def find_next_part_url(
     same_chap_pat = re.compile(rf"^/{re.escape(book_id)}/{re.escape(chap_id)}(?:[_-](\d+))?\.html$")
     same_chap_candidates = []
 
-    # 1. Quét tất cả thẻ <a> và <link rel="next"> cùng ID chương (ví dụ 8096_2.html, 8096_3.html)
     for tag in soup.find_all(["a", "link"], href=True):
         href = tag["href"].strip()
         if not href or href.startswith("javascript:"):
@@ -219,7 +218,6 @@ def find_next_part_url(
             part_num = int(m.group(1)) if m.group(1) else 1
             same_chap_candidates.append((part_num, resolved))
 
-    # 2. Quét trong mã nguồn HTML / <script> phòng trường hợp web gán link trang 2 bằng JS
     raw_matches = re.findall(
         rf"['\"]([^'\"\s]*?/{re.escape(book_id)}/{re.escape(chap_id)}[_-](\d+)\.html)['\"]",
         html_text,
@@ -237,7 +235,6 @@ def find_next_part_url(
                 return url
         return same_chap_candidates[0][1]
 
-    # 3. Quét nút bấm có chữ "下一頁" / "下一页" / rel="next"
     for a in soup.find_all("a", href=True):
         a_text = a.get_text(strip=True)
         rel_val = " ".join(a.get("rel") or [])
@@ -253,7 +250,6 @@ def find_next_part_url(
             ):
                 return resolved
 
-    # 4. Nếu tiêu đề ghi rõ (1/2) hoặc (1/3) -> tự ghép URL phần tiếp theo
     if page_idx < expected_total_parts:
         guessed_url = f"{base_prefix}_{page_idx + 1}.html"
         if urlparse(guessed_url).path not in visited_paths:
@@ -310,6 +306,8 @@ def fetch_full_chapter(
                 chapter_title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", h1.get_text(strip=True)).strip()
 
         page_paras = extract_page_paragraphs(soup)
+        print(f"    [Phần {page_idx}] Tải được {len(page_paras)} đoạn văn ({current_url})")
+
         if page_idx > 1 and not page_paras:
             print(f"    [Cảnh báo] Trang phụ {page_idx} rỗng nội dung, dừng gộp.")
             break
@@ -337,9 +335,7 @@ def fetch_full_chapter(
         else:
             break
 
-    if page_idx > 1:
-        print(f"    -> Đã gộp trọn vẹn {page_idx} phần của chương này.")
-
+    print(f"    -> Tổng cộng gộp {page_idx} phần ({len(all_paragraphs)} đoạn văn) của chương này.")
     return chapter_title, "\n\n".join(all_paragraphs)
 
 
@@ -484,246 +480,4 @@ class NovelTranslator:
             f"Bảng thuật ngữ & tên riêng chuẩn:\n{terms_block}"
         )
 
-    def _call_gemini_with_retry(self, contents: str, sys_prompt: str | None = None, temp: float = 0.35) -> str:
-        config = types.GenerateContentConfig(
-            system_instruction=sys_prompt,
-            temperature=temp,
-        )
-        max_attempts = 5
-        for attempt in range(1, max_attempts + 1):
-            try:
-                resp = self.client.models.generate_content(
-                    model=self.model_name,
-                    contents=contents,
-                    config=config,
-                )
-                return (resp.text or "").strip()
-            except Exception as err:
-                msg = str(err)
-                if is_rate_limit_error(msg):
-                    if attempt < 3:
-                        wait = attempt * 20
-                        print(f"  [Chạm tốc độ API] Tạm nghỉ {wait}s rồi thử lại ({attempt}/3)...")
-                        time.sleep(wait)
-                        continue
-                    raise DailyQuotaExhausted("Đã chạm giới hạn miễn phí trong ngày của Gemini API.") from err
-
-                if is_overload_error(msg):
-                    if attempt < max_attempts:
-                        wait = attempt * 15
-                        print(f"  [Máy chủ Google quá tải 503] Chờ {wait}s rồi thử lại ({attempt}/{max_attempts})...")
-                        time.sleep(wait)
-                        if attempt >= 2:
-                            self._rotate_model()
-                        continue
-                    raise TemporaryServerOverload("Máy chủ Google AI đang quá tải diện rộng (503).") from err
-
-                if attempt == max_attempts:
-                    raise
-                time.sleep(4 * attempt)
-        return ""
-
-    def translate_text_simple(self, text: str, instruction: str) -> str:
-        return self._call_gemini_with_retry(f"{instruction}\n\n{text}", temp=0.2)
-
-    def translate_chapter(self, chap_num: int, raw_title: str, raw_content: str, prev_context: str = ""):
-        sys_prompt = self._build_system_instruction()
-        chunks = split_into_chunks(raw_content)
-        translated_parts = []
-        rolling_context = prev_context
-        vi_title = f"Chương {chap_num}"
-
-        for i, chunk in enumerate(chunks, start=1):
-            context_note = (
-                f"[Ngữ cảnh cuối đoạn trước để giữ đúng xưng hô:\n{rolling_context}\n]\n\n"
-                if rolling_context
-                else ""
-            )
-
-            if i == 1:
-                prompt = (
-                    f"{context_note}"
-                    f"Hãy dịch tiêu đề và nội dung chương truyện tiếng Trung sau sang tiếng Việt.\n"
-                    f"Định dạng trả về bắt buộc:\n"
-                    f"- Dòng đầu tiên ghi đúng tiêu đề đã dịch theo mẫu: TIÊU ĐỀ: Chương {chap_num}: <Tên chương tiếng Việt>\n"
-                    f"- Dòng thứ hai để trống, từ dòng thứ ba trở đi là toàn bộ nội dung đoạn truyện đã dịch đầy đủ, không tóm tắt.\n\n"
-                    f"Tiêu đề gốc: {raw_title}\n"
-                    f"Nội dung:\n{chunk}"
-                )
-                raw_out = self._call_gemini_with_retry(prompt, sys_prompt=sys_prompt, temp=0.35)
-                lines = raw_out.splitlines()
-                if lines and "TIÊU ĐỀ:" in lines[0].upper():
-                    parsed_title = re.sub(r"^.*?TIÊU ĐỀ:\s*", "", lines[0], flags=re.IGNORECASE).strip()
-                    if parsed_title:
-                        vi_title = parsed_title
-                    part_vi = "\n".join(lines[1:]).strip()
-                else:
-                    part_vi = raw_out
-            else:
-                prompt = (
-                    f"{context_note}"
-                    f"Hãy dịch tiếp đầy đủ, sát nghĩa và mượt mà phần {i}/{len(chunks)} của {vi_title}:\n\n"
-                    f"{chunk}"
-                )
-                part_vi = self._call_gemini_with_retry(prompt, sys_prompt=sys_prompt, temp=0.35)
-
-            translated_parts.append(part_vi)
-            tail_paras = [p.strip() for p in part_vi.splitlines() if p.strip()]
-            rolling_context = "\n".join(tail_paras[-2:])[-500:]
-            time.sleep(1.0)
-
-        full_vi = "\n\n".join(translated_parts)
-        return vi_title, full_vi, rolling_context
-
-
-def load_state() -> dict:
-    if STATE_FILE.exists():
-        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        data.setdefault("processed_urls", {})
-        data.setdefault("next_chapter_num", 1)
-        data.setdefault("last_context", "")
-        return data
-    return {"processed_urls": {}, "next_chapter_num": 1, "last_context": ""}
-
-
-def save_state(state: dict):
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def ensure_book_meta(book_id: str, dir_url: str, raw_title: str, translator: NovelTranslator):
-    if META_FILE.exists():
-        return
-    vi_title = raw_title or f"Truyện {book_id}"
-    if raw_title:
-        vi_title = translator.translate_text_simple(
-            raw_title,
-            "Dịch tên bộ tiểu thuyết Trung Quốc này sang tiếng Việt chuẩn Hán Việt/tự nhiên (chỉ trả về đúng tên truyện):",
-        ).splitlines()[0].strip()
-
-    meta = {
-        "id": f"novel543-{book_id}",
-        "title": vi_title,
-        "author": "Đang cập nhật",
-        "description": f"Bản dịch tự động cập nhật hằng ngày từ nguồn {dir_url}",
-        "source_url": dir_url,
-    }
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default=DEFAULT_DIR_URL)
-    parser.add_argument("--limit", type=int, default=60)
-    args = parser.parse_args()
-
-    if MORE_FLAG_FILE.exists():
-        MORE_FLAG_FILE.unlink()
-
-    book_id = extract_book_id(args.url)
-    glossary = load_glossary()
-    state = load_state()
-    CHAPTERS_DIR.mkdir(parents=True, exist_ok=True)
-
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise EnvironmentError("Thiếu biến môi trường GEMINI_API_KEY.")
-
-    translator = NovelTranslator(api_key, glossary)
-    quota_stopped = False
-    translated_count = 0
-    remaining_after_run = 0
-
-    with PageFetcher() as fetcher:
-        print(f"Đang quét mục lục: {args.url}")
-        dir_html = fetcher.get_html(args.url)
-        raw_book_title, all_chapters = parse_directory(dir_html, args.url, book_id)
-        print(f"Tên gốc: '{raw_book_title}' | Tổng số chương trên web: {len(all_chapters)}")
-
-        if not all_chapters:
-            raise RuntimeError("Không tìm thấy link chương nào (có thể bị Cloudflare chặn).")
-
-        ensure_book_meta(book_id, args.url, raw_book_title, translator)
-
-        known_chapter_paths = {urlparse(ch["url"]).path for ch in all_chapters}
-        processed = state["processed_urls"]
-        pending = [ch for ch in all_chapters if ch["url"] not in processed]
-        print(f"Đã dịch: {len(processed)} chương | Còn tồn đọng: {len(pending)} chương")
-
-        if not pending:
-            print("Đã dịch đủ toàn bộ chương hiện có!")
-            return
-
-        to_process = pending[: args.limit]
-
-        for item in to_process:
-            chap_num = state["next_chapter_num"]
-            print(f"--> [{chap_num}/{len(all_chapters)}] Đang xử lý: {item['raw_title']}")
-
-            try:
-                raw_title, raw_content = fetch_full_chapter(
-                    fetcher=fetcher,
-                    first_page_url=item["url"],
-                    fallback_title=item["raw_title"],
-                    book_id=book_id,
-                    known_chapter_paths=known_chapter_paths,
-                )
-                if len(raw_content) < 50:
-                    print("  [Bỏ qua] Nội dung chương quá ngắn.")
-                    continue
-
-                vi_title, vi_content, new_context = translator.translate_chapter(
-                    chap_num, raw_title, raw_content, state.get("last_context", "")
-                )
-            except DailyQuotaExhausted as q_err:
-                print(f"\n[Tạm dừng an toàn] {q_err}")
-                print("Hệ thống sẽ lưu toàn bộ các chương đã dịch được trong lượt này và tự chạy tiếp khi Google mở lại quota.")
-                quota_stopped = True
-                break
-            except TemporaryServerOverload as srv_err:
-                print(f"\n[Tạm nghỉ do máy chủ Google quá tải] {srv_err}")
-                print("Hệ thống sẽ lưu ngay các chương đã dịch được trong lượt này rồi tự khởi động lại lô tiếp theo.")
-                break
-
-            out_file = CHAPTERS_DIR / f"{chap_num:04d}.json"
-            out_file.write_text(
-                json.dumps(
-                    {
-                        "number": chap_num,
-                        "title": vi_title,
-                        "source_url": item["url"],
-                        "content": vi_content,
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-
-            state["processed_urls"][item["url"]] = chap_num
-            state["next_chapter_num"] = chap_num + 1
-            state["last_context"] = new_context
-            save_state(state)
-
-            translated_count += 1
-            print(f"    Xong: {vi_title}")
-            time.sleep(random.uniform(1.0, 2.0))
-
-        remaining_after_run = len(all_chapters) - len(state["processed_urls"])
-
-    if translated_count > 0:
-        print(f"\nĐã dịch thêm {translated_count} chương (Còn lại {remaining_after_run} chương). Đang đóng gói EPUB và Web...")
-        subprocess.run(
-            [sys.executable, str(SCRIPTS_DIR / "build_site_and_epub.py")],
-            check=True,
-        )
-        print("Cập nhật Web và EPUB thành công!")
-
-    if remaining_after_run > 0 and not quota_stopped:
-        MORE_FLAG_FILE.write_text(str(remaining_after_run), encoding="utf-8")
-        print(f"Vẫn còn {remaining_after_run} chương chưa dịch -> đã bật tín hiệu tự động chạy tiếp lô kế tiếp.")
-
-
-if __name__ == "__main__":
-    main()
+    def _call_
