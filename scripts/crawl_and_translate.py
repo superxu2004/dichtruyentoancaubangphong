@@ -15,7 +15,6 @@ from google import genai
 from google.genai import types
 
 DEFAULT_DIR_URL = "https://www.novel543.com/0217319021/dir"
-MODEL_NAME = "gemini-2.5-flash"
 MAX_CHARS_PER_CHUNK = 3200
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -244,6 +243,71 @@ class NovelTranslator:
     def __init__(self, api_key: str, glossary: dict):
         self.client = genai.Client(api_key=api_key)
         self.glossary = glossary
+        self.model_name = self._detect_working_model()
+
+    def _detect_working_model(self) -> str:
+        """Tự động quét danh sách model khả dụng trên tài khoản, ưu tiên hydrogen và flash."""
+        discovered = []
+        skip_keywords = (
+            "embedding", "imagen", "veo", "aqa", "tts",
+            "audio", "robotics", "computer-use", "deep-research"
+        )
+        try:
+            for m in self.client.models.list():
+                name = getattr(m, "name", "") or ""
+                lower = name.lower()
+                if not name or any(k in lower for k in skip_keywords):
+                    continue
+                actions = getattr(m, "supported_actions", None) or []
+                if actions and "generateContent" not in actions:
+                    continue
+                discovered.append(name)
+        except Exception as err:
+            print(f"[Model] Không lấy được danh sách tự động ({err}), dùng danh sách dự phòng.")
+
+        print(f"[Model] Tìm thấy {len(discovered)} model trên tài khoản: {discovered}")
+
+        def priority_score(model_id: str) -> int:
+            low = model_id.lower()
+            if "hydrogen" in low:
+                return 0
+            if "3.5-flash" in low:
+                return 1
+            if "3-flash" in low:
+                return 2
+            if "flash" in low:
+                return 3
+            return 4
+
+        ranked = sorted(discovered, key=priority_score)
+        fallbacks = [
+            "hydrogen",
+            "gemini-3.5-flash-lite",
+            "gemini-flash-latest",
+            "gemini-3-flash-preview",
+        ]
+
+        candidates = []
+        for item in ranked + fallbacks:
+            if item not in candidates:
+                candidates.append(item)
+
+        for candidate in candidates:
+            try:
+                resp = self.client.models.generate_content(
+                    model=candidate,
+                    contents="Trả lời đúng 1 từ: OK",
+                    config=types.GenerateContentConfig(max_output_tokens=5),
+                )
+                if resp and (resp.text or "").strip():
+                    print(f"[Model] Đã chọn thành công model: {candidate}")
+                    return candidate
+            except Exception as err:
+                print(f"[Model] Bỏ qua {candidate}: {err}")
+
+        raise RuntimeError(
+            f"Không tìm thấy model nào hoạt động với API Key này. Danh sách trên tài khoản: {discovered}"
+        )
 
     def _build_system_instruction(self) -> str:
         rules = "\n".join(f"- {r}" for r in self.glossary.get("style_rules", []))
@@ -262,7 +326,7 @@ class NovelTranslator:
 
     def translate_text_simple(self, text: str, instruction: str) -> str:
         resp = self.client.models.generate_content(
-            model=MODEL_NAME,
+            model=self.model_name,
             contents=f"{instruction}\n\n{text}",
             config=types.GenerateContentConfig(temperature=0.2),
         )
@@ -293,7 +357,7 @@ class NovelTranslator:
                 f"{chunk}"
             )
             resp = self.client.models.generate_content(
-                model=MODEL_NAME,
+                model=self.model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     system_instruction=sys_prompt,
