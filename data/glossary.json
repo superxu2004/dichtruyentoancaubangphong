@@ -1,0 +1,11 @@
+{
+  "genre": "Tiểu thuyết Trung Quốc",
+  "style_rules": [
+    "Dịch từ tiếng Trung phồn thể sang tiếng Việt tự nhiên, mượt mà, đúng ngữ cảnh văn học, tuyệt đối không tóm tắt hay lược bỏ câu.",
+    "Giữ nguyên cấu trúc tách đoạn của bản gốc.",
+    "Thống nhất xưng hô theo quan hệ nhân vật (ví dụ: ta - ngươi / tôi - anh tùy bối cảnh cổ đại hay hiện đại)."
+  ],
+  "terms": {
+    "Tên tiếng Trung 1": "Tên tiếng Việt chuẩn 1"
+  }
+}
