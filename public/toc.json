@@ -1,0 +1,28 @@
+{
+  "id": "novel543-0217319021",
+  "title": "Toàn Cầu Băng Phong: Ngã Đả Tạo Thử Mạt Nhật An Tuyền Ốc",
+  "author": "Đang cập nhật",
+  "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
+  "has_cover": false,
+  "updated_at": "22:18 02/12/2026",
+  "version_ts": 1796224681,
+  "total_chapters": 3,
+  "epub_url": "truyen.epub",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Chương 1: Sau mạt thế, ta trọng sinh",
+      "file": "chapters/0001.json"
+    },
+    {
+      "number": 2,
+      "title": "Chương 2: Bạch liên hoa",
+      "file": "chapters/0002.json"
+    },
+    {
+      "number": 3,
+      "title": "Chương 3: Mua sắm tích trữ hàng hóa",
+      "file": "chapters/0003.json"
+    }
+  ]
+}
