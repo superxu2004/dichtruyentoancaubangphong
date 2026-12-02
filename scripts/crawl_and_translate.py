@@ -1,505 +1,390 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đọc Truyện Tự Động</title>
-  <style>
-    :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --text: #1f2328;
-      --text-muted: #59636e;
-      --border: #d8dee4;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --highlight: #eff6ff;
-      --reader-font: Georgia, "Times New Roman", serif;
-      --reader-size: 19px;
-      --reader-line: 1.85;
-    }
-    [data-theme="sepia"] {
-      --bg: #f4ecd8;
-      --surface: #fbf6e9;
-      --text: #3b2f21;
-      --text-muted: #786650;
-      --border: #dfd3b8;
-      --accent: #9a5b13;
-      --accent-hover: #7c470b;
-      --highlight: #efe4ca;
-    }
-    [data-theme="dark"] {
-      --bg: #121417;
-      --surface: #1b1f24;
-      --text: #d4d9df;
-      --text-muted: #8b949e;
-      --border: #2d333b;
-      --accent: #58a6ff;
-      --accent-hover: #79b8ff;
-      --highlight: #1f2a38;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background-color 0.2s, color 0.2s;
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 16px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand { font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--highlight); border-color: var(--accent); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-    .btn-icon { padding: 8px 10px; }
-    .container { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
-    .book-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    .book-title { font-size: 1.65rem; line-height: 1.3; margin-bottom: 8px; }
-    .book-meta { color: var(--text-muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
-    .book-desc { line-height: 1.6; color: var(--text); margin-bottom: 20px; font-size: 0.95rem; }
-    .book-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .toc-controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    .chapter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-    .chapter-item {
-      display: block;
-      padding: 11px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.93rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chapter-item:hover { border-color: var(--accent); background: var(--highlight); }
-    .chapter-item.is-current { border-color: var(--accent); background: var(--highlight); font-weight: 600; }
-    .reader-container { max-width: 740px; margin: 0 auto; }
-    .reader-header { text-align: center; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .reader-chapter-title { font-size: 1.5rem; line-height: 1.35; margin-bottom: 14px; }
-    .reader-nav { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .reader-content { font-family: var(--reader-font); font-size: var(--reader-size); line-height: var(--reader-line); }
-    .reader-content p { margin-bottom: 1.15em; text-align: justify; }
-    .reader-footer { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border); }
-    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 90; display: none; }
-    .overlay.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: min(340px, 88vw);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      z-index: 100;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
-    .drawer-body { padding: 12px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .settings-panel {
-      position: fixed;
-      top: 64px;
-      right: 16px;
-      width: min(300px, calc(100vw - 32px));
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-      z-index: 100;
-      display: none;
-    }
-    .settings-panel.open { display: block; }
-    .setting-row { margin-bottom: 14px; }
-    .setting-row:last-child { margin-bottom: 0; }
-    .setting-label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
-    .setting-group { display: flex; gap: 8px; }
-    .setting-group .btn { flex: 1; padding: 7px 8px; font-size: 0.85rem; }
-    .hidden { display: none !important; }
-    .status-msg { text-align: center; padding: 48px 16px; color: var(--text-muted); }
-    @media (max-width: 600px) {
-      .book-card { padding: 18px; }
-      .book-title { font-size: 1.35rem; }
-      .reader-chapter-title { font-size: 1.25rem; }
-      .hide-mobile { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="btn btn-icon" id="btnOpenDrawer" title="Mở mục lục">☰</button>
-      <a href="#" class="brand" id="navTitle">Đọc Truyện</a>
-    </div>
-    <div class="topbar-actions">
-      <a class="btn" id="navEpubBtn" href="truyen.epub" download>⬇ <span class="hide-mobile">EPUB</span></a>
-      <button class="btn btn-icon" id="btnThemeQuick" title="Chuyển chế độ Sáng/Tối">🌙</button>
-      <button class="btn btn-icon" id="btnSettings" title="Cài đặt hiển thị">Aa</button>
-    </div>
-  </header>
+import argparse
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import urljoin
 
-  <main class="container">
-    <div id="loadingMsg" class="status-msg">Đang tải danh sách truyện...</div>
+from bs4 import BeautifulSoup
+from curl_cffi import requests as cffi_requests
+from google import genai
+from google.genai import types
 
-    <section id="homeView" class="hidden">
-      <div class="book-card">
-        <h1 class="book-title" id="bookTitle"></h1>
-        <div class="book-meta">
-          <span id="bookAuthor"></span>
-          <span id="bookTotal"></span>
-          <span id="bookUpdated"></span>
-        </div>
-        <p class="book-desc" id="bookDesc"></p>
-        <div class="book-actions">
-          <a class="btn btn-primary" id="btnResumeRead" href="#chap-1">Đọc từ đầu</a>
-          <a class="btn" id="btnDownloadEpub" href="truyen.epub" download>⬇ Tải EPUB mới nhất</a>
-        </div>
-      </div>
+DEFAULT_DIR_URL = "https://www.novel543.com/0217319021/dir"
+MODEL_NAME = "gemini-2.5-flash"
+MAX_CHARS_PER_CHUNK = 3200
 
-      <div class="toc-controls">
-        <input type="text" id="tocSearch" class="search-input" placeholder="Tìm nhanh số chương hoặc tiêu đề..." />
-        <button class="btn" id="btnSortToc">Sắp xếp: Từ đầu</button>
-      </div>
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+CHAPTERS_DIR = DATA_DIR / "chapters"
+SCRIPTS_DIR = ROOT_DIR / "scripts"
 
-      <div class="chapter-list" id="homeChapterList"></div>
-    </section>
+META_FILE = DATA_DIR / "book_meta.json"
+GLOSSARY_FILE = DATA_DIR / "glossary.json"
+STATE_FILE = DATA_DIR / "state.json"
 
-    <article id="readerView" class="reader-container hidden">
-      <div class="reader-header">
-        <h1 class="reader-chapter-title" id="readerTitle"></h1>
-        <div class="reader-nav">
-          <button class="btn" id="prevTop">← Chương trước</button>
-          <a class="btn" href="#">Mục lục</a>
-          <button class="btn" id="nextTop">Chương sau →</button>
-        </div>
-      </div>
+JUNK_PATTERNS = [
+    r"novel543",
+    r"本章未完",
+    r"點擊下一頁",
+    r"請記住本站",
+    r"最新章節",
+    r"溫馨提示",
+    r"免費閱讀",
+    r"手機閱讀",
+    r"筆趣閣",
+]
 
-      <div class="reader-content" id="readerContent"></div>
 
-      <div class="reader-footer">
-        <div class="reader-nav">
-          <button class="btn" id="prevBottom">← Chương trước</button>
-          <a class="btn" href="#">Mục lục</a>
-          <button class="btn" id="nextBottom">Chương sau →</button>
-        </div>
-      </div>
-    </article>
-  </main>
-
-  <div class="overlay" id="overlay"></div>
-
-  <aside class="drawer" id="tocDrawer">
-    <div class="drawer-header">
-      <span>Mục lục</span>
-      <button class="btn btn-icon" id="btnCloseDrawer">✕</button>
-    </div>
-    <div style="padding: 10px 12px 0;">
-      <input type="text" id="drawerSearch" class="search-input" style="width:100%" placeholder="Lọc chương..." />
-    </div>
-    <div class="drawer-body" id="drawerChapterList"></div>
-  </aside>
-
-  <div class="settings-panel" id="settingsPanel">
-    <div class="setting-row">
-      <span class="setting-label">Chế độ màu nền</span>
-      <div class="setting-group">
-        <button class="btn" data-set-theme="light">Sáng</button>
-        <button class="btn" data-set-theme="sepia">Giấy</button>
-        <button class="btn" data-set-theme="dark">Tối</button>
-      </div>
-    </div>
-    <div class="setting-row">
-      <span class="setting-label">Cỡ chữ: <strong id="fontSizeVal">19px</strong></span>
-      <div class="setting-group">
-        <button class="btn" id="btnFontMinus">A-</button>
-        <button class="btn" id="btnFontReset">Mặc định</button>
-        <button class="btn" id="btnFontPlus">A+</button>
-      </div>
-    </div>
-    <div class="setting-row">
-      <span class="setting-label">Phông chữ đọc</span>
-      <div class="setting-group">
-        <button class="btn" data-set-font="serif">Có chân (Sách)</button>
-        <button class="btn" data-set-font="sans">Không chân</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const state = {
-      toc: null,
-      sortDesc: false,
-      currentChapterNum: null,
-      prefs: {
-        theme: localStorage.getItem("reader_theme") || "dark",
-        fontSize: parseInt(localStorage.getItem("reader_font_size") || "19", 10),
-        fontType: localStorage.getItem("reader_font_type") || "serif"
-      }
-    };
-    const $ = (id) => document.getElementById(id);
-
-    function applyPrefs() {
-      document.documentElement.setAttribute("data-theme", state.prefs.theme);
-      document.documentElement.style.setProperty("--reader-size", `${state.prefs.fontSize}px`);
-      document.documentElement.style.setProperty(
-        "--reader-font",
-        state.prefs.fontType === "serif"
-          ? 'Georgia, "Times New Roman", serif'
-          : '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-      );
-      $("fontSizeVal").textContent = `${state.prefs.fontSize}px`;
-      $("btnThemeQuick").textContent = state.prefs.theme === "dark" ? "☀️" : "🌙";
-      localStorage.setItem("reader_theme", state.prefs.theme);
-      localStorage.setItem("reader_font_size", String(state.prefs.fontSize));
-      localStorage.setItem("reader_font_type", state.prefs.fontType);
-    }
-
-    function getLastReadKey() { return `novel_last_read_${state.toc?.id || "default"}`; }
-    function getLastReadChapter() {
-      const val = localStorage.getItem(getLastReadKey());
-      return val ? parseInt(val, 10) : null;
-    }
-    function setLastReadChapter(num) { localStorage.setItem(getLastReadKey(), String(num)); }
-
-    function renderChapterList(container, filterText = "", useSort = false) {
-      container.innerHTML = "";
-      if (!state.toc) return;
-      const keyword = filterText.trim().toLowerCase();
-      let list = [...state.toc.chapters];
-      if (useSort && state.sortDesc) list.reverse();
-
-      const lastRead = getLastReadChapter();
-      const activeNum = state.currentChapterNum || lastRead;
-      const filtered = keyword
-        ? list.filter((c) => c.title.toLowerCase().includes(keyword) || String(c.number).includes(keyword))
-        : list;
-
-      if (!filtered.length) {
-        const empty = document.createElement("div");
-        empty.className = "status-msg";
-        empty.textContent = "Không tìm thấy chương phù hợp.";
-        container.appendChild(empty);
-        return;
-      }
-
-      const frag = document.createDocumentFragment();
-      for (const ch of filtered) {
-        const a = document.createElement("a");
-        a.href = `#chap-${ch.number}`;
-        a.className = "chapter-item" + (ch.number === activeNum ? " is-current" : "");
-        a.textContent = ch.title;
-        a.addEventListener("click", closeDrawers);
-        frag.appendChild(a);
-      }
-      container.appendChild(frag);
-    }
-
-    function showHome() {
-      state.currentChapterNum = null;
-      $("homeView").classList.remove("hidden");
-      $("readerView").classList.add("hidden");
-      document.title = state.toc.title;
-
-      const lastRead = getLastReadChapter();
-      const firstNum = state.toc.chapters[0]?.number || 1;
-      const resumeBtn = $("btnResumeRead");
-      if (lastRead && state.toc.chapters.some((c) => c.number === lastRead)) {
-        resumeBtn.href = `#chap-${lastRead}`;
-        resumeBtn.textContent = `Đọc tiếp Chương ${lastRead}`;
-      } else {
-        resumeBtn.href = `#chap-${firstNum}`;
-        resumeBtn.textContent = "Bắt đầu đọc";
-      }
-
-      renderChapterList($("homeChapterList"), $("tocSearch").value, true);
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    async function showChapter(num) {
-      const idx = state.toc.chapters.findIndex((c) => c.number === num);
-      if (idx === -1) { showHome(); return; }
-
-      state.currentChapterNum = num;
-      setLastReadChapter(num);
-
-      $("homeView").classList.add("hidden");
-      $("readerView").classList.remove("hidden");
-
-      const chMeta = state.toc.chapters[idx];
-      $("readerTitle").textContent = chMeta.title;
-      $("readerContent").innerHTML = '<div class="status-msg">Đang tải nội dung...</div>';
-      document.title = `${chMeta.title} - ${state.toc.title}`;
-
-      const prevCh = state.toc.chapters[idx - 1];
-      const nextCh = state.toc.chapters[idx + 1];
-
-      const bindNav = (btn, target) => {
-        btn.disabled = !target;
-        btn.onclick = target ? () => { location.hash = `#chap-${target.number}`; } : null;
-      };
-      bindNav($("prevTop"), prevCh);
-      bindNav($("prevBottom"), prevCh);
-      bindNav($("nextTop"), nextCh);
-      bindNav($("nextBottom"), nextCh);
-
-      window.scrollTo({ top: 0, behavior: "instant" });
-
-      try {
-        const res = await fetch(`${chMeta.file}?v=${state.toc.version_ts}`);
-        if (!res.ok) throw new Error("Không tải được dữ liệu chương.");
-        const data = await res.json();
-
-        const contentEl = $("readerContent");
-        contentEl.innerHTML = "";
-        const paragraphs = (data.content || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-
-        const frag = document.createDocumentFragment();
-        for (const text of paragraphs) {
-          const p = document.createElement("p");
-          p.textContent = text;
-          frag.appendChild(p);
+class PageFetcher:
+    def __init__(self):
+        self._session = cffi_requests.Session(impersonate="chrome")
+        self._headers = {
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Referer": "https://www.novel543.com/",
         }
-        contentEl.appendChild(frag);
-      } catch (err) {
-        $("readerContent").innerHTML = `<div class="status-msg">Lỗi tải chương: ${err.message}</div>`;
-      }
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self._session.close()
+
+    def get_html(self, url: str, retries: int = 3) -> str:
+        for attempt in range(1, retries + 1):
+            try:
+                resp = self._session.get(url, headers=self._headers, timeout=25)
+                if resp.status_code == 403:
+                    raise RuntimeError("Bị Cloudflare chặn (HTTP 403).")
+                resp.raise_for_status()
+                resp.encoding = resp.encoding or "utf-8"
+                html_text = resp.text
+                if "Just a moment..." in html_text or "Checking your browser" in html_text:
+                    raise RuntimeError("Dính trang chờ Cloudflare Challenge.")
+                return html_text
+            except Exception as err:
+                if attempt == retries:
+                    raise
+                wait = attempt * 3 + random.uniform(0.5, 1.5)
+                print(f"  [Thử lại {attempt}/{retries}] Lỗi tải {url}: {err}. Chờ {wait:.1f}s...")
+                time.sleep(wait)
+        raise RuntimeError(f"Không thể tải trang: {url}")
+
+
+def extract_book_id(dir_url: str) -> str:
+    m = re.search(r"novel543\.com/(\d+)", dir_url)
+    if not m:
+        raise ValueError(f"Không nhận diện được ID truyện từ URL: {dir_url}")
+    return m.group(1)
+
+
+def parse_directory(html_text: str, dir_url: str, book_id: str):
+    soup = BeautifulSoup(html_text, "html.parser")
+
+    raw_book_title = ""
+    for sel in ("h1", ".title", ".book-title", "title"):
+        el = soup.select_one(sel)
+        if el and el.get_text(strip=True):
+            raw_book_title = el.get_text(strip=True)
+            break
+    raw_book_title = re.sub(r"[-_|｜].*$", "", raw_book_title).strip()
+
+    pattern_main = re.compile(rf"/{re.escape(book_id)}/\d+_\d+\.html$")
+    pattern_fallback = re.compile(rf"/{re.escape(book_id)}/\d+\.html$")
+
+    container = (
+        soup.select_one("ul.all")
+        or soup.select_one(".chaplist")
+        or soup.select_one(".listmain")
+        or soup
+    )
+
+    def collect_links(root_node, regex_pat):
+        items = []
+        seen = set()
+        for a in root_node.find_all("a", href=True):
+            full_url = urljoin(dir_url, a["href"].strip())
+            if regex_pat.search(full_url) and full_url not in seen:
+                seen.add(full_url)
+                items.append({
+                    "url": full_url,
+                    "raw_title": a.get_text(strip=True),
+                })
+        return items
+
+    chapters = collect_links(container, pattern_main)
+    if len(chapters) < 2:
+        chapters = collect_links(soup, pattern_main)
+    if len(chapters) < 2:
+        chapters = collect_links(soup, pattern_fallback)
+
+    return raw_book_title, chapters
+
+
+def is_junk_line(line: str) -> bool:
+    if not line or len(line) <= 1:
+        return True
+    for pat in JUNK_PATTERNS:
+        if re.search(pat, line, flags=re.IGNORECASE):
+            return True
+    return False
+
+
+def extract_page_paragraphs(soup: BeautifulSoup) -> list[str]:
+    content_box = (
+        soup.select_one("div.content")
+        or soup.select_one(".chapter-content")
+        or soup.select_one("#chaptercontent")
+        or soup.select_one("article")
+    )
+
+    if not content_box:
+        best_div, best_count = None, 0
+        for div in soup.find_all("div"):
+            p_count = len(div.find_all("p", recursive=False))
+            if p_count > best_count:
+                best_div, best_count = div, p_count
+        content_box = best_div
+
+    if not content_box:
+        return []
+
+    for bad in content_box.select("script, style, ins, .ads, .adv, a"):
+        bad.decompose()
+
+    paragraphs = []
+    p_tags = content_box.find_all("p")
+    if p_tags:
+        for p in p_tags:
+            txt = p.get_text(" ", strip=True)
+            if not is_junk_line(txt):
+                paragraphs.append(txt)
+    else:
+        raw_text = content_box.get_text("\n", strip=True)
+        for line in raw_text.splitlines():
+            line = line.strip()
+            if not is_junk_line(line):
+                paragraphs.append(line)
+
+    return paragraphs
+
+
+def fetch_full_chapter(fetcher: PageFetcher, first_page_url: str, fallback_title: str):
+    base_prefix = re.sub(r"(_\d+)?\.html$", "", first_page_url)
+    all_paragraphs = []
+    chapter_title = fallback_title
+    current_url = first_page_url
+    page_idx = 1
+
+    while current_url and page_idx <= 10:
+        html_text = fetcher.get_html(current_url)
+        soup = BeautifulSoup(html_text, "html.parser")
+
+        if page_idx == 1:
+            h1 = soup.select_one("h1")
+            if h1 and h1.get_text(strip=True):
+                chapter_title = re.sub(r"\(\d+/\d+\)$", "", h1.get_text(strip=True)).strip()
+
+        all_paragraphs.extend(extract_page_paragraphs(soup))
+
+        expected_next_suffix = f"_{page_idx + 1}.html"
+        next_url = None
+        for a in soup.find_all("a", href=True):
+            resolved = urljoin(current_url, a["href"].strip())
+            if resolved == f"{base_prefix}{expected_next_suffix}":
+                next_url = resolved
+                break
+
+        if next_url:
+            page_idx += 1
+            current_url = next_url
+            time.sleep(random.uniform(0.8, 1.6))
+        else:
+            break
+
+    return chapter_title, "\n\n".join(all_paragraphs)
+
+
+def load_glossary() -> dict:
+    if GLOSSARY_FILE.exists():
+        return json.loads(GLOSSARY_FILE.read_text(encoding="utf-8"))
+    return {
+        "genre": "Tiểu thuyết Trung Quốc",
+        "style_rules": [
+            "Dịch từ tiếng Trung phồn thể sang tiếng Việt tự nhiên, mạch lạc, đúng văn phong truyện.",
+            "Không tóm tắt, không lược bỏ chi tiết hay lời thoại.",
+        ],
+        "terms": {},
     }
 
-    function handleRoute() {
-      if (!state.toc) return;
-      const match = location.hash.match(/^#chap-(\d+)$/);
-      if (match) showChapter(parseInt(match[1], 10));
-      else showHome();
+
+def split_into_chunks(text: str, max_chars: int = MAX_CHARS_PER_CHUNK) -> list[str]:
+    paragraphs = [p.strip() for p in text.split("\n\n") if p.strip()]
+    chunks, current, current_len = [], [], 0
+
+    for p in paragraphs:
+        if current and current_len + len(p) > max_chars:
+            chunks.append("\n\n".join(current))
+            current, current_len = [p], len(p)
+        else:
+            current.append(p)
+            current_len += len(p) + 2
+
+    if current:
+        chunks.append("\n\n".join(current))
+    return chunks
+
+
+class NovelTranslator:
+    def __init__(self, api_key: str, glossary: dict):
+        self.client = genai.Client(api_key=api_key)
+        self.glossary = glossary
+
+    def _build_system_instruction(self) -> str:
+        rules = "\n".join(f"- {r}" for r in self.glossary.get("style_rules", []))
+        terms_dict = self.glossary.get("terms", {})
+        terms_block = (
+            "\n".join(f"- {k} -> {v}" for k, v in terms_dict.items())
+            if terms_dict
+            else "(Chưa có từ điển riêng, giữ nhất quán tên riêng Hán Việt)"
+        )
+        return (
+            f"Bạn là dịch giả tiểu thuyết chuyên nghiệp thể loại: {self.glossary.get('genre', 'Tiểu thuyết Trung Quốc')}.\n"
+            f"Quy tắc bắt buộc:\n{rules}\n"
+            f"- Chỉ trả về đúng bản dịch tiếng Việt, không kèm lời mở đầu, giải thích hay ghi chú thừa.\n\n"
+            f"Bảng thuật ngữ & tên riêng chuẩn:\n{terms_block}"
+        )
+
+    def translate_text_simple(self, text: str, instruction: str) -> str:
+        resp = self.client.models.generate_content(
+            model=MODEL_NAME,
+            contents=f"{instruction}\n\n{text}",
+            config=types.GenerateContentConfig(temperature=0.2),
+        )
+        return (resp.text or "").strip()
+
+    def translate_chapter(self, chap_num: int, raw_title: str, raw_content: str, prev_context: str = ""):
+        sys_prompt = self._build_system_instruction()
+
+        vi_title = self.translate_text_simple(
+            raw_title,
+            f"Dịch tiêu đề chương truyện tiếng Trung sau sang tiếng Việt, giữ định dạng bắt đầu bằng 'Chương {chap_num}: ' (chỉ trả về 1 dòng tiêu đề duy nhất):",
+        )
+        vi_title = vi_title.splitlines()[0].strip().strip('"').strip("'")
+
+        chunks = split_into_chunks(raw_content)
+        translated_parts = []
+        rolling_context = prev_context
+
+        for i, chunk in enumerate(chunks, start=1):
+            context_note = (
+                f"[Ngữ cảnh cuối phần ngay trước đó để giữ đúng xưng hô và mạch truyện:\n{rolling_context}\n]\n\n"
+                if rolling_context
+                else ""
+            )
+            prompt = (
+                f"{context_note}"
+                f"Hãy dịch đầy đủ, sát nghĩa và mượt mà đoạn truyện sau (Phần {i}/{len(chunks)} của {vi_title}):\n\n"
+                f"{chunk}"
+            )
+            resp = self.client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=sys_prompt,
+                    temperature=0.35,
+                ),
+            )
+            part_vi = (resp.text or "").strip()
+            translated_parts.append(part_vi)
+
+            tail_paras = [p.strip() for p in part_vi.splitlines() if p.strip()]
+            rolling_context = "\n".join(tail_paras[-2:])[-500:]
+            time.sleep(0.8)
+
+        full_vi = "\n\n".join(translated_parts)
+        return vi_title, full_vi, rolling_context
+
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    return {"processed_urls": {}, "next_chapter_num": 1, "last_context": ""}
+
+
+def save_state(state: dict):
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def ensure_book_meta(book_id: str, dir_url: str, raw_title: str, translator: NovelTranslator):
+    if META_FILE.exists():
+        return
+    vi_title = raw_title or f"Truyện {book_id}"
+    if raw_title:
+        vi_title = translator.translate_text_simple(
+            raw_title,
+            "Dịch tên bộ tiểu thuyết Trung Quốc này sang tiếng Việt chuẩn Hán Việt/tự nhiên (chỉ trả về đúng tên truyện):",
+        ).splitlines()[0].strip()
+
+    meta = {
+        "id": f"novel543-{book_id}",
+        "title": vi_title,
+        "author": "Đang cập nhật",
+        "description": f"Bản dịch tự động cập nhật hằng ngày từ nguồn {dir_url}",
+        "source_url": dir_url,
     }
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    function closeDrawers() {
-      $("tocDrawer").classList.remove("open");
-      $("settingsPanel").classList.remove("open");
-      $("overlay").classList.remove("open");
-    }
 
-    function setupEvents() {
-      $("btnOpenDrawer").addEventListener("click", () => {
-        renderChapterList($("drawerChapterList"), $("drawerSearch").value, false);
-        $("tocDrawer").classList.add("open");
-        $("overlay").classList.add("open");
-        setTimeout(() => {
-          const activeEl = $("drawerChapterList").querySelector(".is-current");
-          if (activeEl) activeEl.scrollIntoView({ block: "center" });
-        }, 50);
-      });
-      $("btnCloseDrawer").addEventListener("click", closeDrawers);
-      $("overlay").addEventListener("click", closeDrawers);
-      $("btnSettings").addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = $("settingsPanel").classList.toggle("open");
-        $("overlay").classList.toggle("open", isOpen);
-      });
-      $("btnThemeQuick").addEventListener("click", () => {
-        state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
-        applyPrefs();
-      });
-      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-        btn.addEventListener("click", () => { state.prefs.theme = btn.dataset.setTheme; applyPrefs(); });
-      });
-      document.querySelectorAll("[data-set-font]").forEach((btn) => {
-        btn.addEventListener("click", () => { state.prefs.fontType = btn.dataset.setFont; applyPrefs(); });
-      });
-      $("btnFontMinus").addEventListener("click", () => { state.prefs.fontSize = Math.max(14, state.prefs.fontSize - 1); applyPrefs(); });
-      $("btnFontPlus").addEventListener("click", () => { state.prefs.fontSize = Math.min(28, state.prefs.fontSize + 1); applyPrefs(); });
-      $("btnFontReset").addEventListener("click", () => { state.prefs.fontSize = 19; applyPrefs(); });
-      $("tocSearch").addEventListener("input", (e) => renderChapterList($("homeChapterList"), e.target.value, true));
-      $("drawerSearch").addEventListener("input", (e) => renderChapterList($("drawerChapterList"), e.target.value, false));
-      $("btnSortToc").addEventListener("click", () => {
-        state.sortDesc = !state.sortDesc;
-        $("btnSortToc").textContent = state.sortDesc ? "Sắp xếp: Mới nhất" : "Sắp xếp: Từ đầu";
-        renderChapterList($("homeChapterList"), $("tocSearch").value, true);
-      });
-      window.addEventListener("keydown", (e) => {
-        if (state.currentChapterNum === null) return;
-        if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-        if (e.key === "ArrowLeft" && !$("prevTop").disabled) $("prevTop").click();
-        if (e.key === "ArrowRight" && !$("nextTop").disabled) $("nextTop").click();
-      });
-      window.addEventListener("hashchange", handleRoute);
-    }
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default=DEFAULT_DIR_URL)
+    parser.add_argument("--limit", type=int, default=20)
+    args = parser.parse_args()
 
-    async function init() {
-      applyPrefs();
-      setupEvents();
-      try {
-        const res = await fetch(`toc.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Chưa tìm thấy file toc.json.");
-        state.toc = await res.json();
+    book_id = extract_book_id(args.url)
+    glossary = load_glossary()
+    state = load_state()
+    CHAPTERS_DIR.mkdir(parents=True, exist_ok=True)
 
-        $("loadingMsg").classList.add("hidden");
-        $("navTitle").textContent = state.toc.title;
-        $("bookTitle").textContent = state.toc.title;
-        $("bookAuthor").textContent = `Tác giả: ${state.toc.author}`;
-        $("bookTotal").textContent = `Tổng số: ${state.toc.total_chapters} chương`;
-        $("bookUpdated").textContent = `Cập nhật: ${state.toc.updated_at}`;
-        $("bookDesc").textContent = state.toc.description;
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise EnvironmentError("Thiếu biến môi trường GEMINI_API_KEY.")
 
-        const epubHref = `${state.toc.epub_url}?v=${state.toc.version_ts}`;
-        $("navEpubBtn").href = epubHref;
-        $("btnDownloadEpub").href = epubHref;
-        handleRoute();
-      } catch (err) {
-        $("loadingMsg").textContent = `Không thể tải truyện: ${err.message}`;
-      }
-    }
-    init();
-  </script>
-</body>
-</html>
+    translator = NovelTranslator(api_key, glossary)
+
+    with PageFetcher() as fetcher:
+        print(f"Đang quét mục lục: {args.url}")
+        dir_html = fetcher.get_html(args.url)
+        raw_book_title, all_chapters = parse_directory(dir_html, args.url, book_id)
+        print(f"Tên gốc: '{raw_book_title}' | Tổng số chương trên web: {len(all_chapters)}")
+
+        if not all_chapters:
+            raise RuntimeError("Không tìm thấy link chương nào (có thể bị Cloudflare chặn).")
+
+        ensure_book_meta(book_id, args.url, raw_book_title, translator)
+
+        processed = state["processed_urls"]
+        pending = [ch for ch in all_chapters if ch["url"] not in processed]
+        print(f"Đã dịch: {len(processed)} chương | Chương mới chờ dịch: {len(pending)}")
+
+        if not pending:
+            print("Không có chương mới. Dừng tác vụ.")
+            return
+
+        to_process = pending[: args.limit]
+        translated_count = 0
+
+        for item in to_process:
+            chap_num = state["next_chapter_num"]
+            print(f"\n--> [{chap_num}] Đang tải: {item['raw_title']}")
+
+            raw_title, raw_content = fetch_full_chapter(fetcher, item["url"], item["raw_title"])
+            if len(raw
