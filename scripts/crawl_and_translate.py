@@ -49,6 +49,10 @@ class DailyQuotaExhausted(Exception):
     """Hết hạn mức gọi API miễn phí trong ngày."""
 
 
+class TemporaryServerOverload(Exception):
+    """Máy chủ Google AI tạm thời quá tải (503) trên tất cả model."""
+
+
 class PageFetcher:
     def __init__(self):
         self._session = cffi_requests.Session(impersonate="chrome")
@@ -195,7 +199,6 @@ def find_next_part_url(
     visited_paths: set[str],
     known_chapter_paths: set[str],
 ) -> str | None:
-    """Tìm link trang tiếp theo (Phần 2/2, 2/3, 3/3...) của cùng một chương."""
     same_chap_pat = re.compile(rf"^/{re.escape(book_id)}/{re.escape(chap_id)}(?:[_-](\d+))?\.html$")
     same_chap_candidates = []
 
@@ -221,7 +224,6 @@ def find_next_part_url(
                 return url
         return same_chap_candidates[0][1]
 
-    # Dự phòng 2: Quét nút có chữ "下一頁" (Trang tiếp) nhưng không phải link sang chương mới
     for a in soup.find_all("a", href=True):
         a_text = a.get_text(strip=True)
         if re.search(r"下一[頁页部分]|下[頁页]|繼續閱讀|继续阅读", a_text):
@@ -236,7 +238,6 @@ def find_next_part_url(
             ):
                 return resolved
 
-    # Dự phòng 3: Tiêu đề ghi rõ (1/2) hoặc (1/3) nhưng nút bấm bị ẩn -> tự ghép URL phần kế
     if page_idx < expected_total_parts:
         guessed_url = f"{base_prefix}_{page_idx + 1}.html"
         if urlparse(guessed_url).path not in visited_paths:
@@ -340,13 +341,24 @@ def split_into_chunks(text: str, max_chars: int = MAX_CHARS_PER_CHUNK) -> list[s
     return chunks
 
 
+def is_overload_error(msg: str) -> bool:
+    low = msg.lower()
+    return any(k in low for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded"))
+
+
+def is_rate_limit_error(msg: str) -> bool:
+    low = msg.lower()
+    return any(k in low for k in ("429", "resource_exhausted", "quota"))
+
+
 class NovelTranslator:
     def __init__(self, api_key: str, glossary: dict):
         self.client = genai.Client(api_key=api_key)
         self.glossary = glossary
-        self.model_name = self._detect_working_model()
+        self.working_models = self._detect_working_models()
+        self.model_name = self.working_models[0]
 
-    def _detect_working_model(self) -> str:
+    def _detect_working_models(self) -> list[str]:
         discovered = []
         skip_keywords = (
             "embedding", "imagen", "veo", "aqa", "tts",
@@ -390,6 +402,8 @@ class NovelTranslator:
             if item not in candidates:
                 candidates.append(item)
 
+        available = []
+        overloaded_backups = []
         for candidate in candidates:
             try:
                 resp = self.client.models.generate_content(
@@ -398,12 +412,30 @@ class NovelTranslator:
                     config=types.GenerateContentConfig(max_output_tokens=5),
                 )
                 if resp and (resp.text or "").strip():
-                    print(f"[Model] Đã chọn thành công model: {candidate}")
-                    return candidate
+                    available.append(candidate)
             except Exception as err:
+                msg = str(err)
+                if is_overload_error(msg):
+                    overloaded_backups.append(candidate)
                 print(f"[Model] Bỏ qua {candidate}: {err}")
 
-        raise RuntimeError(f"Không tìm thấy model khả dụng. Danh sách: {discovered}")
+        final_models = available + [m for m in overloaded_backups if m not in available]
+        if not final_models:
+            raise RuntimeError(f"Không tìm thấy model khả dụng. Danh sách: {discovered}")
+
+        print(f"[Model] Model chính: {final_models[0]} | Dự phòng: {final_models[1:]}")
+        return final_models
+
+    def _rotate_model(self):
+        if len(self.working_models) <= 1:
+            return False
+        idx = self.working_models.index(self.model_name) if self.model_name in self.working_models else -1
+        next_model = self.working_models[(idx + 1) % len(self.working_models)]
+        if next_model != self.model_name:
+            print(f"  [Chuyển model] {self.model_name} đang quá tải -> chuyển sang {next_model}")
+            self.model_name = next_model
+            return True
+        return False
 
     def _build_system_instruction(self) -> str:
         rules = "\n".join(f"- {r}" for r in self.glossary.get("style_rules", []))
@@ -425,7 +457,8 @@ class NovelTranslator:
             system_instruction=sys_prompt,
             temperature=temp,
         )
-        for attempt in range(1, 4):
+        max_attempts = 5
+        for attempt in range(1, max_attempts + 1):
             try:
                 resp = self.client.models.generate_content(
                     model=self.model_name,
@@ -435,15 +468,25 @@ class NovelTranslator:
                 return (resp.text or "").strip()
             except Exception as err:
                 msg = str(err)
-                is_rate_limit = "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower()
-                if is_rate_limit:
+                if is_rate_limit_error(msg):
                     if attempt < 3:
                         wait = attempt * 20
                         print(f"  [Chạm tốc độ API] Tạm nghỉ {wait}s rồi thử lại ({attempt}/3)...")
                         time.sleep(wait)
                         continue
                     raise DailyQuotaExhausted("Đã chạm giới hạn miễn phí trong ngày của Gemini API.") from err
-                if attempt == 3:
+
+                if is_overload_error(msg):
+                    if attempt < max_attempts:
+                        wait = attempt * 15
+                        print(f"  [Máy chủ Google quá tải 503] Chờ {wait}s rồi thử lại ({attempt}/{max_attempts})...")
+                        time.sleep(wait)
+                        if attempt >= 2:
+                            self._rotate_model()
+                        continue
+                    raise TemporaryServerOverload("Máy chủ Google AI đang quá tải diện rộng (503).") from err
+
+                if attempt == max_attempts:
                     raise
                 time.sleep(4 * attempt)
         return ""
@@ -605,6 +648,10 @@ def main():
                 print(f"\n[Tạm dừng an toàn] {q_err}")
                 print("Hệ thống sẽ lưu toàn bộ các chương đã dịch được trong lượt này và tự chạy tiếp khi Google mở lại quota.")
                 quota_stopped = True
+                break
+            except TemporaryServerOverload as srv_err:
+                print(f"\n[Tạm nghỉ do máy chủ Google quá tải] {srv_err}")
+                print("Hệ thống sẽ lưu ngay các chương đã dịch được trong lượt này rồi tự khởi động lại lô tiếp theo.")
                 break
 
             out_file = CHAPTERS_DIR / f"{chap_num:04d}.json"
