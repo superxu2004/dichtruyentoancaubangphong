@@ -15,7 +15,7 @@ from google import genai
 from google.genai import types
 
 DEFAULT_DIR_URL = "https://www.novel543.com/0217319021/dir"
-MAX_CHARS_PER_CHUNK = 3200
+MAX_CHARS_PER_CHUNK = 6500
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -25,6 +25,7 @@ SCRIPTS_DIR = ROOT_DIR / "scripts"
 META_FILE = DATA_DIR / "book_meta.json"
 GLOSSARY_FILE = DATA_DIR / "glossary.json"
 STATE_FILE = DATA_DIR / "state.json"
+MORE_FLAG_FILE = ROOT_DIR / ".has_more"
 
 JUNK_PATTERNS = [
     r"novel543",
@@ -37,6 +38,10 @@ JUNK_PATTERNS = [
     r"手機閱讀",
     r"筆趣閣",
 ]
+
+
+class DailyQuotaExhausted(Exception):
+    """Hết hạn mức gọi API miễn phí trong ngày."""
 
 
 class PageFetcher:
@@ -202,7 +207,7 @@ def fetch_full_chapter(fetcher: PageFetcher, first_page_url: str, fallback_title
         if next_url:
             page_idx += 1
             current_url = next_url
-            time.sleep(random.uniform(0.8, 1.6))
+            time.sleep(random.uniform(0.5, 1.1))
         else:
             break
 
@@ -246,7 +251,6 @@ class NovelTranslator:
         self.model_name = self._detect_working_model()
 
     def _detect_working_model(self) -> str:
-        """Tự động quét danh sách model khả dụng trên tài khoản, ưu tiên hydrogen và flash."""
         discovered = []
         skip_keywords = (
             "embedding", "imagen", "veo", "aqa", "tts",
@@ -264,8 +268,6 @@ class NovelTranslator:
                 discovered.append(name)
         except Exception as err:
             print(f"[Model] Không lấy được danh sách tự động ({err}), dùng danh sách dự phòng.")
-
-        print(f"[Model] Tìm thấy {len(discovered)} model trên tài khoản: {discovered}")
 
         def priority_score(model_id: str) -> int:
             low = model_id.lower()
@@ -296,7 +298,7 @@ class NovelTranslator:
             try:
                 resp = self.client.models.generate_content(
                     model=candidate,
-                    contents="Trả lời đúng 1 từ: OK",
+                    contents="OK",
                     config=types.GenerateContentConfig(max_output_tokens=5),
                 )
                 if resp and (resp.text or "").strip():
@@ -305,9 +307,7 @@ class NovelTranslator:
             except Exception as err:
                 print(f"[Model] Bỏ qua {candidate}: {err}")
 
-        raise RuntimeError(
-            f"Không tìm thấy model nào hoạt động với API Key này. Danh sách trên tài khoản: {discovered}"
-        )
+        raise RuntimeError(f"Không tìm thấy model khả dụng. Danh sách: {discovered}")
 
     def _build_system_instruction(self) -> str:
         rules = "\n".join(f"- {r}" for r in self.glossary.get("style_rules", []))
@@ -324,52 +324,83 @@ class NovelTranslator:
             f"Bảng thuật ngữ & tên riêng chuẩn:\n{terms_block}"
         )
 
-    def translate_text_simple(self, text: str, instruction: str) -> str:
-        resp = self.client.models.generate_content(
-            model=self.model_name,
-            contents=f"{instruction}\n\n{text}",
-            config=types.GenerateContentConfig(temperature=0.2),
+    def _call_gemini_with_retry(self, contents: str, sys_prompt: str | None = None, temp: float = 0.35) -> str:
+        """Gọi API có tự động chờ nếu chạm giới hạn tốc độ theo phút (RPM), dừng êm nếu hết quota ngày."""
+        config = types.GenerateContentConfig(
+            system_instruction=sys_prompt,
+            temperature=temp,
         )
-        return (resp.text or "").strip()
+        for attempt in range(1, 4):
+            try:
+                resp = self.client.models.generate_content(
+                    model=self.model_name,
+                    contents=contents,
+                    config=config,
+                )
+                return (resp.text or "").strip()
+            except Exception as err:
+                msg = str(err)
+                is_rate_limit = "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower()
+                if is_rate_limit:
+                    if attempt < 3:
+                        wait = attempt * 20
+                        print(f"  [Chạm tốc độ API] Tạm nghỉ {wait}s rồi thử lại ({attempt}/3)...")
+                        time.sleep(wait)
+                        continue
+                    raise DailyQuotaExhausted("Đã chạm giới hạn miễn phí trong ngày của Gemini API.") from err
+                if attempt == 3:
+                    raise
+                time.sleep(4 * attempt)
+        return ""
+
+    def translate_text_simple(self, text: str, instruction: str) -> str:
+        return self._call_gemini_with_retry(f"{instruction}\n\n{text}", temp=0.2)
 
     def translate_chapter(self, chap_num: int, raw_title: str, raw_content: str, prev_context: str = ""):
         sys_prompt = self._build_system_instruction()
-
-        vi_title = self.translate_text_simple(
-            raw_title,
-            f"Dịch tiêu đề chương truyện tiếng Trung sau sang tiếng Việt, giữ định dạng bắt đầu bằng 'Chương {chap_num}: ' (chỉ trả về 1 dòng tiêu đề duy nhất):",
-        )
-        vi_title = vi_title.splitlines()[0].strip().strip('"').strip("'")
-
         chunks = split_into_chunks(raw_content)
         translated_parts = []
         rolling_context = prev_context
+        vi_title = f"Chương {chap_num}"
 
         for i, chunk in enumerate(chunks, start=1):
             context_note = (
-                f"[Ngữ cảnh cuối phần ngay trước đó để giữ đúng xưng hô và mạch truyện:\n{rolling_context}\n]\n\n"
+                f"[Ngữ cảnh cuối đoạn trước để giữ đúng xưng hô:\n{rolling_context}\n]\n\n"
                 if rolling_context
                 else ""
             )
-            prompt = (
-                f"{context_note}"
-                f"Hãy dịch đầy đủ, sát nghĩa và mượt mà đoạn truyện sau (Phần {i}/{len(chunks)} của {vi_title}):\n\n"
-                f"{chunk}"
-            )
-            resp = self.client.models.generate_content(
-                model=self.model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=sys_prompt,
-                    temperature=0.35,
-                ),
-            )
-            part_vi = (resp.text or "").strip()
-            translated_parts.append(part_vi)
 
+            if i == 1:
+                prompt = (
+                    f"{context_note}"
+                    f"Hãy dịch tiêu đề và nội dung chương truyện tiếng Trung sau sang tiếng Việt.\n"
+                    f"Định dạng trả về bắt buộc:\n"
+                    f"- Dòng đầu tiên ghi đúng tiêu đề đã dịch theo mẫu: TIÊU ĐỀ: Chương {chap_num}: <Tên chương tiếng Việt>\n"
+                    f"- Dòng thứ hai để trống, từ dòng thứ ba trở đi là toàn bộ nội dung đoạn truyện đã dịch đầy đủ, không tóm tắt.\n\n"
+                    f"Tiêu đề gốc: {raw_title}\n"
+                    f"Nội dung:\n{chunk}"
+                )
+                raw_out = self._call_gemini_with_retry(prompt, sys_prompt=sys_prompt, temp=0.35)
+                lines = raw_out.splitlines()
+                if lines and "TIÊU ĐỀ:" in lines[0].upper():
+                    parsed_title = re.sub(r"^.*?TIÊU ĐỀ:\s*", "", lines[0], flags=re.IGNORECASE).strip()
+                    if parsed_title:
+                        vi_title = parsed_title
+                    part_vi = "\n".join(lines[1:]).strip()
+                else:
+                    part_vi = raw_out
+            else:
+                prompt = (
+                    f"{context_note}"
+                    f"Hãy dịch tiếp đầy đủ, sát nghĩa và mượt mà phần {i}/{len(chunks)} của {vi_title}:\n\n"
+                    f"{chunk}"
+                )
+                part_vi = self._call_gemini_with_retry(prompt, sys_prompt=sys_prompt, temp=0.35)
+
+            translated_parts.append(part_vi)
             tail_paras = [p.strip() for p in part_vi.splitlines() if p.strip()]
             rolling_context = "\n".join(tail_paras[-2:])[-500:]
-            time.sleep(0.8)
+            time.sleep(1.0)
 
         full_vi = "\n\n".join(translated_parts)
         return vi_title, full_vi, rolling_context
@@ -410,8 +441,11 @@ def ensure_book_meta(book_id: str, dir_url: str, raw_title: str, translator: Nov
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default=DEFAULT_DIR_URL)
-    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--limit", type=int, default=60)
     args = parser.parse_args()
+
+    if MORE_FLAG_FILE.exists():
+        MORE_FLAG_FILE.unlink()
 
     book_id = extract_book_id(args.url)
     glossary = load_glossary()
@@ -423,6 +457,9 @@ def main():
         raise EnvironmentError("Thiếu biến môi trường GEMINI_API_KEY.")
 
     translator = NovelTranslator(api_key, glossary)
+    quota_stopped = False
+    translated_count = 0
+    remaining_after_run = 0
 
     with PageFetcher() as fetcher:
         print(f"Đang quét mục lục: {args.url}")
@@ -437,27 +474,32 @@ def main():
 
         processed = state["processed_urls"]
         pending = [ch for ch in all_chapters if ch["url"] not in processed]
-        print(f"Đã dịch: {len(processed)} chương | Chương mới chờ dịch: {len(pending)}")
+        print(f"Đã dịch: {len(processed)} chương | Còn tồn đọng: {len(pending)} chương")
 
         if not pending:
-            print("Không có chương mới. Dừng tác vụ.")
+            print("Đã dịch đủ toàn bộ chương hiện có!")
             return
 
         to_process = pending[: args.limit]
-        translated_count = 0
 
         for item in to_process:
             chap_num = state["next_chapter_num"]
-            print(f"\n--> [{chap_num}] Đang tải: {item['raw_title']}")
+            print(f"--> [{chap_num}/{len(all_chapters)}] Đang xử lý: {item['raw_title']}")
 
-            raw_title, raw_content = fetch_full_chapter(fetcher, item["url"], item["raw_title"])
-            if len(raw_content) < 50:
-                print("  [Cảnh báo] Nội dung quá ngắn, bỏ qua.")
-                continue
+            try:
+                raw_title, raw_content = fetch_full_chapter(fetcher, item["url"], item["raw_title"])
+                if len(raw_content) < 50:
+                    print("  [Bỏ qua] Nội dung chương quá ngắn.")
+                    continue
 
-            vi_title, vi_content, new_context = translator.translate_chapter(
-                chap_num, raw_title, raw_content, state.get("last_context", "")
-            )
+                vi_title, vi_content, new_context = translator.translate_chapter(
+                    chap_num, raw_title, raw_content, state.get("last_context", "")
+                )
+            except DailyQuotaExhausted as q_err:
+                print(f"\n[Tạm dừng an toàn] {q_err}")
+                print("Hệ thống sẽ lưu toàn bộ các chương đã dịch được trong lượt này và tự chạy tiếp khi Google mở lại quota.")
+                quota_stopped = True
+                break
 
             out_file = CHAPTERS_DIR / f"{chap_num:04d}.json"
             out_file.write_text(
@@ -481,15 +523,22 @@ def main():
 
             translated_count += 1
             print(f"    Xong: {vi_title}")
-            time.sleep(random.uniform(1.8, 3.5))
+            time.sleep(random.uniform(1.0, 2.0))
+
+        remaining_after_run = len(all_chapters) - len(state["processed_urls"])
 
     if translated_count > 0:
-        print(f"\nĐã dịch thêm {translated_count} chương. Đang đóng gói EPUB và Web...")
+        print(f"\nĐã dịch thêm {translated_count} chương (Còn lại {remaining_after_run} chương). Đang đóng gói EPUB và Web...")
         subprocess.run(
             [sys.executable, str(SCRIPTS_DIR / "build_site_and_epub.py")],
             check=True,
         )
-        print("Hoàn tất!")
+        print("Cập nhật Web và EPUB thành công!")
+
+    # Nếu vẫn còn chương cũ chưa dịch hết và chưa bị chạm quota ngày -> tạo cờ để GitHub tự chạy tiếp lô sau
+    if remaining_after_run > 0 and not quota_stopped:
+        MORE_FLAG_FILE.write_text(str(remaining_after_run), encoding="utf-8")
+        print(f"Vẫn còn {remaining_after_run} chương chưa dịch -> đã bật tín hiệu tự động chạy tiếp lô kế tiếp.")
 
 
 if __name__ == "__main__":
