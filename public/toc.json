@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "22:18 02/12/2026",
-  "version_ts": 1796224681,
-  "total_chapters": 3,
+  "updated_at": "22:49 02/12/2026",
+  "version_ts": 1796226543,
+  "total_chapters": 63,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -23,6 +23,306 @@
       "number": 3,
       "title": "Chương 3: Mua sắm tích trữ hàng hóa",
       "file": "chapters/0003.json"
+    },
+    {
+      "number": 4,
+      "title": "Chương 4: Khách sạn năm sao đặt 500 bàn tiệc",
+      "file": "chapters/0004.json"
+    },
+    {
+      "number": 5,
+      "title": "Chương 5: Vay tiền kiếm tiền",
+      "file": "chapters/0005.json"
+    },
+    {
+      "number": 6,
+      "title": "Chương 6: Kiến tạo phòng an toàn đỉnh cấp",
+      "file": "chapters/0006.json"
+    },
+    {
+      "number": 7,
+      "title": "Chương 7: Mua sắm trang bị",
+      "file": "chapters/0007.json"
+    },
+    {
+      "number": 8,
+      "title": "Chương 8: Vật tư dần được đưa đến",
+      "file": "chapters/0008.json"
+    },
+    {
+      "number": 9,
+      "title": "Chương 9: Siêu cấp nhà kho",
+      "file": "chapters/0009.json"
+    },
+    {
+      "number": 10,
+      "title": "Chương 10: Phẫn nộ mắng chửi liếm cẩu",
+      "file": "chapters/0010.json"
+    },
+    {
+      "number": 11,
+      "title": "Chương 11: An toàn ốc chế tạo hoàn thành",
+      "file": "chapters/0011.json"
+    },
+    {
+      "number": 12,
+      "title": "Chương 12: Dọn sạch kho hàng trị giá hàng chục tỷ",
+      "file": "chapters/0012.json"
+    },
+    {
+      "number": 13,
+      "title": "Chương 13: Kỷ băng hà giáng lâm",
+      "file": "chapters/0013.json"
+    },
+    {
+      "number": 14,
+      "title": "Chương 14: Nhiệt độ cực thấp, ta cười xem phong vân bên ngoài",
+      "file": "chapters/0014.json"
+    },
+    {
+      "number": 15,
+      "title": "Chương 15: Bạch liên hoa đòi vật tư",
+      "file": "chapters/0015.json"
+    },
+    {
+      "number": 16,
+      "title": "Chương 16: Lâm đại mụ báo thù, Trương Dịch trực tiếp phản bác",
+      "file": "chapters/0016.json"
+    },
+    {
+      "number": 17,
+      "title": "Chương 17: Lâm đại妈 bắt mềm sợ cứng",
+      "file": "chapters/0017.json"
+    },
+    {
+      "number": 18,
+      "title": "Chương 18: Chơi ác thì sợ gì ai",
+      "file": "chapters/0018.json"
+    },
+    {
+      "number": 19,
+      "title": "Chương 19: Cho các ngươi tắm nước đá",
+      "file": "chapters/0019.json"
+    },
+    {
+      "number": 20,
+      "title": "Chương 20: Bắt đầu cuộc sống nằm thẳng",
+      "file": "chapters/0020.json"
+    },
+    {
+      "number": 21,
+      "title": "Chương 21: Bạch liên hoa xứng trà xanh",
+      "file": "chapters/0021.json"
+    },
+    {
+      "number": 22,
+      "title": "Chương 22: Vẫn là lốp dự phòng dùng tốt hơn",
+      "file": "chapters/0022.json"
+    },
+    {
+      "number": 23,
+      "title": "Chương 23: Cúp nước cúp điện",
+      "file": "chapters/0023.json"
+    },
+    {
+      "number": 24,
+      "title": "Chương 24: Uy hiếp của Lâm đại媽",
+      "file": "chapters/0024.json"
+    },
+    {
+      "number": 25,
+      "title": "Chương 25: Mắng cho mụ già một trận tơi bời",
+      "file": "chapters/0025.json"
+    },
+    {
+      "number": 26,
+      "title": "Chương 26: Hắc ăn hắc",
+      "file": "chapters/0026.json"
+    },
+    {
+      "number": 27,
+      "title": "Chương 27: Phi cước đá văng Lâm Tiểu Hổ",
+      "file": "chapters/0027.json"
+    },
+    {
+      "number": 28,
+      "title": "Chương 28: Một gói mì tôm 2000 tệ!",
+      "file": "chapters/0028.json"
+    },
+    {
+      "number": 29,
+      "title": "Chương 29: Ngày thứ mười",
+      "file": "chapters/0029.json"
+    },
+    {
+      "number": 30,
+      "title": "Chương 30: Dự bị hạng sang",
+      "file": "chapters/0030.json"
+    },
+    {
+      "number": 31,
+      "title": "Chương 31: Nhà Trương Dịch quá giàu có, đóa bạch liên hoa thèm đến khóc",
+      "file": "chapters/0031.json"
+    },
+    {
+      "number": 32,
+      "title": "Chương 32: Bạch liên hoa nài nỉ ỉ ôi",
+      "file": "chapters/0032.json"
+    },
+    {
+      "number": 33,
+      "title": "Chương 33: Vả mặt điên cuồng",
+      "file": "chapters/0033.json"
+    },
+    {
+      "number": 34,
+      "title": "Chương 34: Kẻ xấu hay làm trò",
+      "file": "chapters/0034.json"
+    },
+    {
+      "number": 35,
+      "title": "Chương 35: Tình chị em nhựa",
+      "file": "chapters/0035.json"
+    },
+    {
+      "number": 36,
+      "title": "Chương 36: Người phụ nữ độc ác",
+      "file": "chapters/0036.json"
+    },
+    {
+      "number": 37,
+      "title": "Chương 37: Sát tận cửa nhà",
+      "file": "chapters/0037.json"
+    },
+    {
+      "number": 38,
+      "title": "Chương 38: Hắt ngươi một đầu dịch vàng",
+      "file": "chapters/0038.json"
+    },
+    {
+      "number": 39,
+      "title": "Chương 39: Bom thối",
+      "file": "chapters/0039.json"
+    },
+    {
+      "number": 40,
+      "title": "Chương 40: Tiếng súng",
+      "file": "chapters/0040.json"
+    },
+    {
+      "number": 41,
+      "title": "Chương 41: Những người hàng xóm chỉ biết hô khẩu hiệu",
+      "file": "chapters/0041.json"
+    },
+    {
+      "number": 42,
+      "title": "Chương 42: Lương thực dự trữ",
+      "file": "chapters/0042.json"
+    },
+    {
+      "number": 43,
+      "title": "Chương 43: Cô ta cuống lên",
+      "file": "chapters/0043.json"
+    },
+    {
+      "number": 44,
+      "title": "Chương 44: Dựa vào cái gì bắt ta phải ban ơn?",
+      "file": "chapters/0044.json"
+    },
+    {
+      "number": 45,
+      "title": "Chương 45: Quyết định cường công",
+      "file": "chapters/0045.json"
+    },
+    {
+      "number": 46,
+      "title": "Chương 46: Cao áp điện",
+      "file": "chapters/0046.json"
+    },
+    {
+      "number": 47,
+      "title": "Chương 47: Mũi tên uốn ván",
+      "file": "chapters/0047.json"
+    },
+    {
+      "number": 48,
+      "title": "Chương 48: Không có thuốc chữa chỉ đành chờ chết",
+      "file": "chapters/0048.json"
+    },
+    {
+      "number": 49,
+      "title": "Chương 49: Mặt dày cầu xin Trương Dịch cho mượn thuốc",
+      "file": "chapters/0049.json"
+    },
+    {
+      "number": 50,
+      "title": "Chương 50: Đùa giỡn đóa bạch liên hoa",
+      "file": "chapters/0050.json"
+    },
+    {
+      "number": 51,
+      "title": "Chương 51: Không có thuốc, chờ nhiễm trùng đi!",
+      "file": "chapters/0051.json"
+    },
+    {
+      "number": 52,
+      "title": "Chương 52: Gia thế bị phơi bày",
+      "file": "chapters/0052.json"
+    },
+    {
+      "number": 53,
+      "title": "Chương 53: Hàng xóm phát cuồng cầu xin Trương Dịch",
+      "file": "chapters/0053.json"
+    },
+    {
+      "number": 54,
+      "title": "Chương 54: Chu Khả Nhi",
+      "file": "chapters/0054.json"
+    },
+    {
+      "number": 55,
+      "title": "Chương 55: Hàng xóm muốn ra tay với Trương Dịch",
+      "file": "chapters/0055.json"
+    },
+    {
+      "number": 56,
+      "title": "Chương 56: Cường công",
+      "file": "chapters/0056.json"
+    },
+    {
+      "number": 57,
+      "title": "Chương 57: Thương vong nặng nề",
+      "file": "chapters/0057.json"
+    },
+    {
+      "number": 58,
+      "title": "Chương 58: Tuyệt Vọng",
+      "file": "chapters/0058.json"
+    },
+    {
+      "number": 59,
+      "title": "Chương 59: Dùng sức mà đập đi, mấy người chưa ăn cơm à?",
+      "file": "chapters/0059.json"
+    },
+    {
+      "number": 60,
+      "title": "Chương 60: Treo thưởng Trương Chính Hào",
+      "file": "chapters/0060.json"
+    },
+    {
+      "number": 61,
+      "title": "Chương 61: Chu Khả Nhi chịu không nổi",
+      "file": "chapters/0061.json"
+    },
+    {
+      "number": 62,
+      "title": "Chương 62: Phát sóng trực tiếp ăn đại tiệc cho hàng xóm xem",
+      "file": "chapters/0062.json"
+    },
+    {
+      "number": 63,
+      "title": "Chương 63: Nhiễm trùng",
+      "file": "chapters/0063.json"
     }
   ]
 }
