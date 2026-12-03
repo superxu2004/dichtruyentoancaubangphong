@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:29 03/12/2026",
-  "version_ts": 1796275754,
-  "total_chapters": 120,
+  "updated_at": "12:40 03/12/2026",
+  "version_ts": 1796276420,
+  "total_chapters": 180,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -608,6 +608,306 @@
       "number": 120,
       "title": "Chương 120: Kế làm mỏi quân",
       "file": "chapters/0120.json"
+    },
+    {
+      "number": 121,
+      "title": "Chương 121: Hòa hợp",
+      "file": "chapters/0121.json"
+    },
+    {
+      "number": 122,
+      "title": "Chương 122: Chúng ta đều có một tương lai tươi sáng",
+      "file": "chapters/0122.json"
+    },
+    {
+      "number": 123,
+      "title": "Chương 123: Khoanh tay đứng nhìn",
+      "file": "chapters/0123.json"
+    },
+    {
+      "number": 124,
+      "title": "Chương 124: Xung đột",
+      "file": "chapters/0124.json"
+    },
+    {
+      "number": 125,
+      "title": "Chương 125: Chết lặng, chìm sâu",
+      "file": "chapters/0125.json"
+    },
+    {
+      "number": 126,
+      "title": "Chương 126: Không thể giúp đỡ",
+      "file": "chapters/0126.json"
+    },
+    {
+      "number": 127,
+      "title": "Chương 127: Cắn câu",
+      "file": "chapters/0127.json"
+    },
+    {
+      "number": 128,
+      "title": "Chương 128: Thu lưới",
+      "file": "chapters/0128.json"
+    },
+    {
+      "number": 129,
+      "title": "Chương 129: Tiên thủ, phản sát!",
+      "file": "chapters/0129.json"
+    },
+    {
+      "number": 130,
+      "title": "Chương 130: Không chừa một ai",
+      "file": "chapters/0130.json"
+    },
+    {
+      "number": 131,
+      "title": "Chương 131: Người đàn bà già mặt dày vô sỉ",
+      "file": "chapters/0131.json"
+    },
+    {
+      "number": 132,
+      "title": "Chương 132: Phản công, tiêu diệt tòa nhà",
+      "file": "chapters/0132.json"
+    },
+    {
+      "number": 133,
+      "title": "Chương 133: Vịt hun khói treo lò",
+      "file": "chapters/0133.json"
+    },
+    {
+      "number": 134,
+      "title": "Chương 134: Thiêu đốt",
+      "file": "chapters/0134.json"
+    },
+    {
+      "number": 135,
+      "title": "Chương 135: Người biến dị thứ hai",
+      "file": "chapters/0135.json"
+    },
+    {
+      "number": 136,
+      "title": "Chương 136: Đâm rách",
+      "file": "chapters/0136.json"
+    },
+    {
+      "number": 137,
+      "title": "Chương 137: Siêu hầm trú ẩn trị giá 1 tỷ đô la",
+      "file": "chapters/0137.json"
+    },
+    {
+      "number": 138,
+      "title": "Chương 138: Câu cá hay là đầu hàng?",
+      "file": "chapters/0138.json"
+    },
+    {
+      "number": 139,
+      "title": "Chương 139: Mười mấy vạn cô bạn gái của Vương công tử",
+      "file": "chapters/0139.json"
+    },
+    {
+      "number": 140,
+      "title": "Chương 140: Ba điều kiện",
+      "file": "chapters/0140.json"
+    },
+    {
+      "number": 141,
+      "title": "Chương 141: Thuốc độc",
+      "file": "chapters/0141.json"
+    },
+    {
+      "number": 142,
+      "title": "Chương 142: Bắt đầu ra tay",
+      "file": "chapters/0142.json"
+    },
+    {
+      "number": 143,
+      "title": "Chương 143: Làm một cái kết",
+      "file": "chapters/0143.json"
+    },
+    {
+      "number": 144,
+      "title": "Chương 144: Không được thiếu một ai",
+      "file": "chapters/0144.json"
+    },
+    {
+      "number": 145,
+      "title": "Chương 145: Gửi gắm trẻ mồ côi",
+      "file": "chapters/0145.json"
+    },
+    {
+      "number": 146,
+      "title": "Chương 146: Hy vọng",
+      "file": "chapters/0146.json"
+    },
+    {
+      "number": 147,
+      "title": "Chương 147: Bộ mặt của Hứa Hạo",
+      "file": "chapters/0147.json"
+    },
+    {
+      "number": 148,
+      "title": "Chương 148: Kế trá hàng",
+      "file": "chapters/0148.json"
+    },
+    {
+      "number": 149,
+      "title": "Chương 149: Thí nghiệm dị năng",
+      "file": "chapters/0149.json"
+    },
+    {
+      "number": 150,
+      "title": "Chương 150: Sự mạnh mẽ của năng lực không gian",
+      "file": "chapters/0150.json"
+    },
+    {
+      "number": 151,
+      "title": "Chương 151: Vân Khuyết Trang Viên",
+      "file": "chapters/0151.json"
+    },
+    {
+      "number": 152,
+      "title": "Chương 152: Gã miệng thối",
+      "file": "chapters/0152.json"
+    },
+    {
+      "number": 153,
+      "title": "Chương 153: Tri âm, ngươi đẹp quá",
+      "file": "chapters/0153.json"
+    },
+    {
+      "number": 154,
+      "title": "Chương 154: Người phụ nữ kiều diễm",
+      "file": "chapters/0154.json"
+    },
+    {
+      "number": 155,
+      "title": "Chương 155: Vân Khuyết Trang Viên 101",
+      "file": "chapters/0155.json"
+    },
+    {
+      "number": 156,
+      "title": "Chương 156: Khí thôi miên",
+      "file": "chapters/0156.json"
+    },
+    {
+      "number": 157,
+      "title": "Chương 157: Thế nào là \"Khôn\"",
+      "file": "chapters/0157.json"
+    },
+    {
+      "number": 158,
+      "title": "Chương 158: Chúng ta nói chuyện chút đi",
+      "file": "chapters/0158.json"
+    },
+    {
+      "number": 159,
+      "title": "Chương 159: Thả lỏng đi, chóng mặt là chuyện bình thường",
+      "file": "chapters/0159.json"
+    },
+    {
+      "number": 160,
+      "title": "Chương 160: Phóng sinh",
+      "file": "chapters/0160.json"
+    },
+    {
+      "number": 161,
+      "title": "Chương 161: Đi đi, tranh thủ lúc ta chưa đổi ý",
+      "file": "chapters/0161.json"
+    },
+    {
+      "number": 162,
+      "title": "Chương 162: Ta đã cho ngươi cơ hội rồi",
+      "file": "chapters/0162.json"
+    },
+    {
+      "number": 163,
+      "title": "Chương 163: Ngọt ngào",
+      "file": "chapters/0163.json"
+    },
+    {
+      "number": 164,
+      "title": "Chương 164: Dưới cùng một mái nhà",
+      "file": "chapters/0164.json"
+    },
+    {
+      "number": 165,
+      "title": "Chương 165: Người phụ nữ thông minh",
+      "file": "chapters/0165.json"
+    },
+    {
+      "number": 166,
+      "title": "Chương 166: Ước pháp tam chương",
+      "file": "chapters/0166.json"
+    },
+    {
+      "number": 167,
+      "title": "Chương 167: Chu Hải Mỹ",
+      "file": "chapters/0167.json"
+    },
+    {
+      "number": 168,
+      "title": "Chương 168: Ngư dân",
+      "file": "chapters/0168.json"
+    },
+    {
+      "number": 169,
+      "title": "Chương 169: Các ngươi dám cướp của ta?",
+      "file": "chapters/0169.json"
+    },
+    {
+      "number": 170,
+      "title": "Chương 170: Kết thù với trấn Từ Gia",
+      "file": "chapters/0170.json"
+    },
+    {
+      "number": 171,
+      "title": "Chương 171: Chú Du, chú có muốn vợ không?",
+      "file": "chapters/0171.json"
+    },
+    {
+      "number": 172,
+      "title": "Chương 172: Hào phóng tặng nhà tặng xe",
+      "file": "chapters/0172.json"
+    },
+    {
+      "number": 173,
+      "title": "Chương 173: Đến nhà mới",
+      "file": "chapters/0173.json"
+    },
+    {
+      "number": 174,
+      "title": "Chương 174: Băng tuyết · Dị năng",
+      "file": "chapters/0174.json"
+    },
+    {
+      "number": 175,
+      "title": "Chương 175: Giao đấu lần đầu",
+      "file": "chapters/0175.json"
+    },
+    {
+      "number": 176,
+      "title": "Chương 176: Sao lại là cô!",
+      "file": "chapters/0176.json"
+    },
+    {
+      "number": 177,
+      "title": "Chương 177: Tâm tư nhỏ nhặt",
+      "file": "chapters/0177.json"
+    },
+    {
+      "number": 178,
+      "title": "Chương 178: Tình yêu là một loại bệnh",
+      "file": "chapters/0178.json"
+    },
+    {
+      "number": 179,
+      "title": "Chương 179: Cuộc gọi quỷ dị",
+      "file": "chapters/0179.json"
+    },
+    {
+      "number": 180,
+      "title": "Chương 180: Tống tiền",
+      "file": "chapters/0180.json"
     }
   ]
 }
