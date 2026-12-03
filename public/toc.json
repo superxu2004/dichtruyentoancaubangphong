@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "00:35 04/12/2026",
-  "version_ts": 1796319348,
-  "total_chapters": 489,
+  "updated_at": "01:07 04/12/2026",
+  "version_ts": 1796321243,
+  "total_chapters": 549,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -2453,6 +2453,306 @@
       "number": 489,
       "title": "Chương 489: Nhân loại chiến tuyến",
       "file": "chapters/0489.json"
+    },
+    {
+      "number": 490,
+      "title": "Chương 490: Sự quyến rũ",
+      "file": "chapters/0490.json"
+    },
+    {
+      "number": 491,
+      "title": "Chương 491: Tử thủ",
+      "file": "chapters/0491.json"
+    },
+    {
+      "number": 492,
+      "title": "Chương 492: Sụp đổ",
+      "file": "chapters/0492.json"
+    },
+    {
+      "number": 493,
+      "title": "Chương 493: Trận chiến này kết thúc",
+      "file": "chapters/0493.json"
+    },
+    {
+      "number": 494,
+      "title": "Chương 494: Thắng lợi thảm thiết",
+      "file": "chapters/0494.json"
+    },
+    {
+      "number": 495,
+      "title": "Chương 495: Đám mây nghi vấn trong lòng",
+      "file": "chapters/0495.json"
+    },
+    {
+      "number": 496,
+      "title": "Chương 496: Phỏng đoán đáng sợ",
+      "file": "chapters/0496.json"
+    },
+    {
+      "number": 497,
+      "title": "Chương 497: Lôgic không thông",
+      "file": "chapters/0497.json"
+    },
+    {
+      "number": 498,
+      "title": "Chương 498: Chia sẻ băng phách",
+      "file": "chapters/0498.json"
+    },
+    {
+      "number": 499,
+      "title": "Chương 499: Tử vong hồi quy",
+      "file": "chapters/0499.json"
+    },
+    {
+      "number": 500,
+      "title": "Chương 500: Hiện thực dưới mạt thế",
+      "file": "chapters/0500.json"
+    },
+    {
+      "number": 501,
+      "title": "Chương 501: Cảnh báo",
+      "file": "chapters/0501.json"
+    },
+    {
+      "number": 502,
+      "title": "Chương 502: Tư liệu của Nguyên Không Dạ",
+      "file": "chapters/0502.json"
+    },
+    {
+      "number": 503,
+      "title": "Chương 503: Thư của Lý Kiếm",
+      "file": "chapters/0503.json"
+    },
+    {
+      "number": 504,
+      "title": "Chương 504: Cục diện tuyệt vọng",
+      "file": "chapters/0504.json"
+    },
+    {
+      "number": 505,
+      "title": "Chương 505: Thủy triều thây ma, Bái Tuyết giáo, Huyết đằng",
+      "file": "chapters/0505.json"
+    },
+    {
+      "number": 506,
+      "title": "Chương 506: Điểm mấu chốt",
+      "file": "chapters/0506.json"
+    },
+    {
+      "number": 507,
+      "title": "Chương 507: Thủ đoạn cần thiết",
+      "file": "chapters/0507.json"
+    },
+    {
+      "number": 508,
+      "title": "Chương 508: Tìm kiếm thi quần",
+      "file": "chapters/0508.json"
+    },
+    {
+      "number": 509,
+      "title": "Chương 509: Mời quân vào rọ",
+      "file": "chapters/0509.json"
+    },
+    {
+      "number": 510,
+      "title": "Chương 510: Đội điều tra quay về",
+      "file": "chapters/0510.json"
+    },
+    {
+      "number": 511,
+      "title": "Chương 511: Lựa chọn của đội điều tra",
+      "file": "chapters/0511.json"
+    },
+    {
+      "number": 512,
+      "title": "Chương 512: Thổ lộ",
+      "file": "chapters/0512.json"
+    },
+    {
+      "number": 513,
+      "title": "Chương 513: Thi triều bạo loạn!",
+      "file": "chapters/0513.json"
+    },
+    {
+      "number": 514,
+      "title": "Chương 514: Tránh nạn",
+      "file": "chapters/0514.json"
+    },
+    {
+      "number": 515,
+      "title": "Chương 515: Sự tiến thoái lưỡng nan của Bái Tuyết giáo",
+      "file": "chapters/0515.json"
+    },
+    {
+      "number": 516,
+      "title": "Chương 516: Trong khu避難所",
+      "file": "chapters/0516.json"
+    },
+    {
+      "number": 517,
+      "title": "Chương 517: Khẩn cấp 24 giờ",
+      "file": "chapters/0517.json"
+    },
+    {
+      "number": 518,
+      "title": "Chương 518: Toàn thành ứng viện",
+      "file": "chapters/0518.json"
+    },
+    {
+      "number": 519,
+      "title": "Chương 519: Sông băng",
+      "file": "chapters/0519.json"
+    },
+    {
+      "number": 520,
+      "title": "Chương 520: Đột vây",
+      "file": "chapters/0520.json"
+    },
+    {
+      "number": 521,
+      "title": "Chương 521: Nổ!",
+      "file": "chapters/0521.json"
+    },
+    {
+      "number": 522,
+      "title": "Chương 522: Mở ra một con đường máu!",
+      "file": "chapters/0522.json"
+    },
+    {
+      "number": 523,
+      "title": "Chương 523: Thây triều hung dũng",
+      "file": "chapters/0523.json"
+    },
+    {
+      "number": 524,
+      "title": "Chương 524: Không được thì ta ra oai một phen",
+      "file": "chapters/0524.json"
+    },
+    {
+      "number": 525,
+      "title": "Chương 525: Vẫn còn nhớ Băng Phách chứ?",
+      "file": "chapters/0525.json"
+    },
+    {
+      "number": 526,
+      "title": "Chương 526: Epsilon",
+      "file": "chapters/0526.json"
+    },
+    {
+      "number": 527,
+      "title": "Chương 527: Pháo hoa cuối cùng",
+      "file": "chapters/0527.json"
+    },
+    {
+      "number": 528,
+      "title": "Chương 528: Bất thình lình một đao",
+      "file": "chapters/0528.json"
+    },
+    {
+      "number": 529,
+      "title": "Chương 529: Vạch trần tất cả",
+      "file": "chapters/0529.json"
+    },
+    {
+      "number": 530,
+      "title": "Chương 530: Thực lực của Trương Dịch",
+      "file": "chapters/0530.json"
+    },
+    {
+      "number": 531,
+      "title": "Chương 531: Tiến đánh Bái Tuyết Giáo",
+      "file": "chapters/0531.json"
+    },
+    {
+      "number": 532,
+      "title": "Chương 532: Sát ý sục sôi!",
+      "file": "chapters/0532.json"
+    },
+    {
+      "number": 533,
+      "title": "Chương 533: Người hoàn mỹ",
+      "file": "chapters/0533.json"
+    },
+    {
+      "number": 534,
+      "title": "Chương 534: Vô địch",
+      "file": "chapters/0534.json"
+    },
+    {
+      "number": 535,
+      "title": "Chương 535: Trận chiến chung焉 1",
+      "file": "chapters/0535.json"
+    },
+    {
+      "number": 536,
+      "title": "Chương 536: Trận chiến tận thế (2)",
+      "file": "chapters/0536.json"
+    },
+    {
+      "number": 537,
+      "title": "Chương 537: Trận chiến tận thế (3)",
+      "file": "chapters/0537.json"
+    },
+    {
+      "number": 538,
+      "title": "Chương 538: Trận chiến tận thế (4)",
+      "file": "chapters/0538.json"
+    },
+    {
+      "number": 539,
+      "title": "Chương 539: Trận chiến tận thế (5)",
+      "file": "chapters/0539.json"
+    },
+    {
+      "number": 540,
+      "title": "Chương 540: Trận chiến chung yên (6)",
+      "file": "chapters/0540.json"
+    },
+    {
+      "number": 541,
+      "title": "Chương 541: Độc tố dị năng",
+      "file": "chapters/0541.json"
+    },
+    {
+      "number": 542,
+      "title": "Chương 542: Không thể chữa trị",
+      "file": "chapters/0542.json"
+    },
+    {
+      "number": 543,
+      "title": "Chương 543: Không biết lượng sức",
+      "file": "chapters/0543.json"
+    },
+    {
+      "number": 544,
+      "title": "Chương 544: Mài chết",
+      "file": "chapters/0544.json"
+    },
+    {
+      "number": 545,
+      "title": "Chương 545: Sự chấm dứt của mọi tội ác",
+      "file": "chapters/0545.json"
+    },
+    {
+      "number": 546,
+      "title": "Chương 546: Hư Không",
+      "file": "chapters/0546.json"
+    },
+    {
+      "number": 547,
+      "title": "Chương 547: Ngoại truyện, Nguyên Không Dạ [4000 chữ]",
+      "file": "chapters/0547.json"
+    },
+    {
+      "number": 548,
+      "title": "Chương 548: Mạnh hơn một chút xíu",
+      "file": "chapters/0548.json"
+    },
+    {
+      "number": 549,
+      "title": "Chương 549: Đánh cờ",
+      "file": "chapters/0549.json"
     }
   ]
 }
