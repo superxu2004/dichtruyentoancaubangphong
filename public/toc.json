@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "01:07 04/12/2026",
-  "version_ts": 1796321243,
-  "total_chapters": 549,
+  "updated_at": "01:26 04/12/2026",
+  "version_ts": 1796322380,
+  "total_chapters": 609,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -2753,6 +2753,306 @@
       "number": 549,
       "title": "Chương 549: Đánh cờ",
       "file": "chapters/0549.json"
+    },
+    {
+      "number": 550,
+      "title": "Chương 550: Kiêu căng hống hách",
+      "file": "chapters/0550.json"
+    },
+    {
+      "number": 551,
+      "title": "Chương 551: Ngả bài",
+      "file": "chapters/0551.json"
+    },
+    {
+      "number": 552,
+      "title": "Chương 552: Trao đổi lợi ích",
+      "file": "chapters/0552.json"
+    },
+    {
+      "number": 553,
+      "title": "Chương 553: Cây muốn lặng mà gió chẳng ngừng",
+      "file": "chapters/0553.json"
+    },
+    {
+      "number": 554,
+      "title": "Chương 554: Thực Nguyệt",
+      "file": "chapters/0554.json"
+    },
+    {
+      "number": 555,
+      "title": "Chương 555: Thành Bão Tuyết",
+      "file": "chapters/0555.json"
+    },
+    {
+      "number": 556,
+      "title": "Chương 556: Lệnh triệu tập",
+      "file": "chapters/0556.json"
+    },
+    {
+      "number": 557,
+      "title": "Chương 557: Hai viên Băng Phách",
+      "file": "chapters/0557.json"
+    },
+    {
+      "number": 558,
+      "title": "Chương 558: Thức tỉnh",
+      "file": "chapters/0558.json"
+    },
+    {
+      "number": 559,
+      "title": "Chương 559: Phục khắc Khởi Nguyên Đạn",
+      "file": "chapters/0559.json"
+    },
+    {
+      "number": 560,
+      "title": "Chương 560: Đạn Thánh Ngân, trang bị hoàn toàn mới",
+      "file": "chapters/0560.json"
+    },
+    {
+      "number": 561,
+      "title": "Chương 561: Thư điện tử đến từ đại khu Giang Nam",
+      "file": "chapters/0561.json"
+    },
+    {
+      "number": 562,
+      "title": "Chương 562: Hợp nhất lực lượng",
+      "file": "chapters/0562.json"
+    },
+    {
+      "number": 563,
+      "title": "Chương 563: Quyết định nhân选 đi đến thành phố Bão Tuyết",
+      "file": "chapters/0563.json"
+    },
+    {
+      "number": 564,
+      "title": "Chương 564: Ga tàu điện ngầm Tiểu Miếu Sơn",
+      "file": "chapters/0564.json"
+    },
+    {
+      "number": 565,
+      "title": "Chương 565: Chuyên xa thành Bão Tuyết",
+      "file": "chapters/0565.json"
+    },
+    {
+      "number": 566,
+      "title": "Chương 566: Hổ báo thành chùm",
+      "file": "chapters/0566.json"
+    },
+    {
+      "number": 567,
+      "title": "Chương 567: Bộ đội Yến Vân",
+      "file": "chapters/0567.json"
+    },
+    {
+      "number": 568,
+      "title": "Chương 568: Thành phố điểm tích",
+      "file": "chapters/0568.json"
+    },
+    {
+      "number": 569,
+      "title": "Chương 569: Sóng ngầm",
+      "file": "chapters/0569.json"
+    },
+    {
+      "number": 570,
+      "title": "Chương 570: Quán bar Mật Mã",
+      "file": "chapters/0570.json"
+    },
+    {
+      "number": 571,
+      "title": "Chương 571: Đặng Thần Thông",
+      "file": "chapters/0571.json"
+    },
+    {
+      "number": 572,
+      "title": "Chương 572: Sáu đội điều tra lớn",
+      "file": "chapters/0572.json"
+    },
+    {
+      "number": 573,
+      "title": "Chương 573: Quá khứ của Ngô Địch",
+      "file": "chapters/0573.json"
+    },
+    {
+      "number": 574,
+      "title": "Chương 574: Ước chiến",
+      "file": "chapters/0574.json"
+    },
+    {
+      "number": 575,
+      "title": "Chương 575: Tiền cược",
+      "file": "chapters/0575.json"
+    },
+    {
+      "number": 576,
+      "title": "Chương 576: Sân diễn võ",
+      "file": "chapters/0576.json"
+    },
+    {
+      "number": 577,
+      "title": "Chương 577: Năng lực hệ không gian của Bão Tuyết Thành",
+      "file": "chapters/0577.json"
+    },
+    {
+      "number": 578,
+      "title": "Chương 578: Giao chiến với Ngô Địch",
+      "file": "chapters/0578.json"
+    },
+    {
+      "number": 579,
+      "title": "Chương 579: Phù Du Pháo",
+      "file": "chapters/0579.json"
+    },
+    {
+      "number": 580,
+      "title": "Chương 580: Lưỡng giới tuyệt kết",
+      "file": "chapters/0580.json"
+    },
+    {
+      "number": 581,
+      "title": "Chương 581: Gây sự chú ý",
+      "file": "chapters/0581.json"
+    },
+    {
+      "number": 582,
+      "title": "Chương 582: Tiên sinh xin dừng bước",
+      "file": "chapters/0582.json"
+    },
+    {
+      "number": 583,
+      "title": "Chương 583: Hoành Đao",
+      "file": "chapters/0583.json"
+    },
+    {
+      "number": 584,
+      "title": "Chương 584: Thánh Tài",
+      "file": "chapters/0584.json"
+    },
+    {
+      "number": 585,
+      "title": "Chương 585: Tình cảnh của thành phố Thiên Hải",
+      "file": "chapters/0585.json"
+    },
+    {
+      "number": 586,
+      "title": "Chương 586: Quốc gia Nê Hồng",
+      "file": "chapters/0586.json"
+    },
+    {
+      "number": 587,
+      "title": "Chương 587: Sự chờ đợi đằng đẵng",
+      "file": "chapters/0587.json"
+    },
+    {
+      "number": 588,
+      "title": "Chương 588: Mỏng sa!",
+      "file": "chapters/0588.json"
+    },
+    {
+      "number": 589,
+      "title": "Chương 589: Ngươi khiến chúng ta mất hết mặt mũi",
+      "file": "chapters/0589.json"
+    },
+    {
+      "number": 590,
+      "title": "Chương 590: Liên hiệp hội",
+      "file": "chapters/0590.json"
+    },
+    {
+      "number": 591,
+      "title": "Chương 591: Thực lực tuyệt đối",
+      "file": "chapters/0591.json"
+    },
+    {
+      "number": 592,
+      "title": "Chương 592: Ai tán thành, ai phản đối",
+      "file": "chapters/0592.json"
+    },
+    {
+      "number": 593,
+      "title": "Chương 593: Mộ tiễn",
+      "file": "chapters/0593.json"
+    },
+    {
+      "number": 594,
+      "title": "Chương 594: Tiên phong",
+      "file": "chapters/0594.json"
+    },
+    {
+      "number": 595,
+      "title": "Chương 595: Lên mặt",
+      "file": "chapters/0595.json"
+    },
+    {
+      "number": 596,
+      "title": "Chương 596: Đừng để cảm xúc làm mờ đát",
+      "file": "chapters/0596.json"
+    },
+    {
+      "number": 597,
+      "title": "Chương 597: Nỗi thống khổ của Trần Tĩnh Quan",
+      "file": "chapters/0597.json"
+    },
+    {
+      "number": 598,
+      "title": "Chương 598: Thu phục",
+      "file": "chapters/0598.json"
+    },
+    {
+      "number": 599,
+      "title": "Chương 599: Đặng Viên",
+      "file": "chapters/0599.json"
+    },
+    {
+      "number": 600,
+      "title": "Chương 600: Nghệ thuật ngôn ngữ",
+      "file": "chapters/0600.json"
+    },
+    {
+      "number": 601,
+      "title": "Chương 601: Trở về",
+      "file": "chapters/0601.json"
+    },
+    {
+      "number": 602,
+      "title": "Chương 602: Sự đoán chừng của dị nhân thành phố Đại Trạch",
+      "file": "chapters/0602.json"
+    },
+    {
+      "number": 603,
+      "title": "Chương 603: Thống nhất Thiên Hải",
+      "file": "chapters/0603.json"
+    },
+    {
+      "number": 604,
+      "title": "Chương 604: Người từ thành phố Đại Trạch",
+      "file": "chapters/0604.json"
+    },
+    {
+      "number": 605,
+      "title": "Chương 605: Đường hoàng",
+      "file": "chapters/0605.json"
+    },
+    {
+      "number": 606,
+      "title": "Chương 606: Chuẩn bị mồi thơm câu ba ba",
+      "file": "chapters/0606.json"
+    },
+    {
+      "number": 607,
+      "title": "Chương 607: Thu thập tình báo",
+      "file": "chapters/0607.json"
+    },
+    {
+      "number": 608,
+      "title": "Chương 608: Dốc toàn bộ lực lượng",
+      "file": "chapters/0608.json"
+    },
+    {
+      "number": 609,
+      "title": "Chương 609: Ngưng luyện hư không",
+      "file": "chapters/0609.json"
     }
   ]
 }
