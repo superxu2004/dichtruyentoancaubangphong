@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:13 03/12/2026",
-  "version_ts": 1796274818,
-  "total_chapters": 60,
+  "updated_at": "12:29 03/12/2026",
+  "version_ts": 1796275754,
+  "total_chapters": 120,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -308,6 +308,306 @@
       "number": 60,
       "title": "Chương 60: Treo thưởng Trần Chính Hào",
       "file": "chapters/0060.json"
+    },
+    {
+      "number": 61,
+      "title": "Chương 61: Chu Khả Nhi không chịu nổi",
+      "file": "chapters/0061.json"
+    },
+    {
+      "number": 62,
+      "title": "Chương 62: Livestream ăn đại tiệc cho hàng xóm xem",
+      "file": "chapters/0062.json"
+    },
+    {
+      "number": 63,
+      "title": "Chương 63: Nhiễm trùng",
+      "file": "chapters/0063.json"
+    },
+    {
+      "number": 64,
+      "title": "Chương 64: Làm \"lão lục\" thật sướng",
+      "file": "chapters/0064.json"
+    },
+    {
+      "number": 65,
+      "title": "Chương 65: Quyết định của Chu Khả Nhi",
+      "file": "chapters/0065.json"
+    },
+    {
+      "number": 66,
+      "title": "Chương 66: Lễ vật đầu quân",
+      "file": "chapters/0066.json"
+    },
+    {
+      "number": 67,
+      "title": "Chương 67: Chứng minh ngươi vô hại với ta",
+      "file": "chapters/0067.json"
+    },
+    {
+      "number": 68,
+      "title": "Chương 68: Hôm nay coi như xong việc",
+      "file": "chapters/0068.json"
+    },
+    {
+      "number": 69,
+      "title": "Chương 69: Ngủ một giấc thật ngon",
+      "file": "chapters/0069.json"
+    },
+    {
+      "number": 70,
+      "title": "Chương 70: Uy hiếp",
+      "file": "chapters/0070.json"
+    },
+    {
+      "number": 71,
+      "title": "Chương 71: Đừng liên lạc nữa, ta sợ cô ấy hiểu lầm",
+      "file": "chapters/0071.json"
+    },
+    {
+      "number": 72,
+      "title": "Chương 72: Chú Vưu mượn thuốc",
+      "file": "chapters/0072.json"
+    },
+    {
+      "number": 73,
+      "title": "Chương 73: Bà mẹ bỉm sữa đầy tâm cơ",
+      "file": "chapters/0073.json"
+    },
+    {
+      "number": 74,
+      "title": "Chương 74: Đêm tập kích nhà Trương Dịch",
+      "file": "chapters/0074.json"
+    },
+    {
+      "number": 75,
+      "title": "Chương 75: Uy lực của photpho trắng",
+      "file": "chapters/0075.json"
+    },
+    {
+      "number": 76,
+      "title": "Chương 76: Thiên Hợp Bang ở tòa 26",
+      "file": "chapters/0076.json"
+    },
+    {
+      "number": 77,
+      "title": "Chương 77: Trương Dịch, ngươi không ra đây thì ta sẽ giết hàng xóm của ngươi!",
+      "file": "chapters/0077.json"
+    },
+    {
+      "number": 78,
+      "title": "Chương 78: Hàng xóm cầu xin được bảo vệ",
+      "file": "chapters/0078.json"
+    },
+    {
+      "number": 79,
+      "title": "Chương 79: Thu phục hàng xóm làm bia đỡ đạn",
+      "file": "chapters/0079.json"
+    },
+    {
+      "number": 80,
+      "title": "Chương 80: Xe mô tô trượt tuyết",
+      "file": "chapters/0080.json"
+    },
+    {
+      "number": 81,
+      "title": "Chương 81: Kho vũ khí của đồn cảnh sát",
+      "file": "chapters/0081.json"
+    },
+    {
+      "number": 82,
+      "title": "Chương 82: Đồ ăn cho hàng xóm",
+      "file": "chapters/0082.json"
+    },
+    {
+      "number": 83,
+      "title": "Chương 83: Kẻ tập kích",
+      "file": "chapters/0083.json"
+    },
+    {
+      "number": 84,
+      "title": "Chương 84: Ta Trương Dịch không nuôi phế vật",
+      "file": "chapters/0084.json"
+    },
+    {
+      "number": 85,
+      "title": "Chương 85: Sỉ nhục bạch liên hoa",
+      "file": "chapters/0085.json"
+    },
+    {
+      "number": 86,
+      "title": "Chương 86: Đại súng bắn tỉa",
+      "file": "chapters/0086.json"
+    },
+    {
+      "number": 87,
+      "title": "Chương 87: Sự trả thù của Thiên Hợp Bang",
+      "file": "chapters/0087.json"
+    },
+    {
+      "number": 88,
+      "title": "Chương 88: Bắn tỉa chuẩn xác, bách phát bách trúng",
+      "file": "chapters/0088.json"
+    },
+    {
+      "number": 89,
+      "title": "Chương 89: Khu vực kho bãi",
+      "file": "chapters/0089.json"
+    },
+    {
+      "number": 90,
+      "title": "Chương 90: Trạm xăng",
+      "file": "chapters/0090.json"
+    },
+    {
+      "number": 91,
+      "title": "Chương 91: Tìm được lối thoát mới",
+      "file": "chapters/0091.json"
+    },
+    {
+      "number": 92,
+      "title": "Chương 92: Ngươi không cứu cháu ta thì ngươi đáng chết!",
+      "file": "chapters/0092.json"
+    },
+    {
+      "number": 93,
+      "title": "Chương 93: Kẻ sai lầm chính là ngươi",
+      "file": "chapters/0093.json"
+    },
+    {
+      "number": 94,
+      "title": "Chương 94: Trần Linh Ngọc",
+      "file": "chapters/0094.json"
+    },
+    {
+      "number": 95,
+      "title": "Chương 95: Bàn chuyện hợp tác và thái độ",
+      "file": "chapters/0095.json"
+    },
+    {
+      "number": 96,
+      "title": "Chương 96: Có nên giết sạch bọn họ không?",
+      "file": "chapters/0096.json"
+    },
+    {
+      "number": 97,
+      "title": "Chương 97: Thái độ của các tòa nhà trong khu chung cư",
+      "file": "chapters/0097.json"
+    },
+    {
+      "number": 98,
+      "title": "Chương 98: Lập uy",
+      "file": "chapters/0098.json"
+    },
+    {
+      "number": 99,
+      "title": "Chương 99: Phục kích",
+      "file": "chapters/0099.json"
+    },
+    {
+      "number": 100,
+      "title": "Chương 100: Giết cho thống khoái!",
+      "file": "chapters/0100.json"
+    },
+    {
+      "number": 101,
+      "title": "Chương 101: Không nghe lời, thì phải chết",
+      "file": "chapters/0101.json"
+    },
+    {
+      "number": 102,
+      "title": "Chương 102: Thông tin về vũ khí",
+      "file": "chapters/0102.json"
+    },
+    {
+      "number": 103,
+      "title": "Chương 103: Tìm thấy doanh trại",
+      "file": "chapters/0103.json"
+    },
+    {
+      "number": 104,
+      "title": "Chương 104: Được đằng chân lân đằng đầu",
+      "file": "chapters/0104.json"
+    },
+    {
+      "number": 105,
+      "title": "Chương 105: Nên dùng hỏa công",
+      "file": "chapters/0105.json"
+    },
+    {
+      "number": 106,
+      "title": "Chương 106: Doanh trại quân đội Thiên Hải",
+      "file": "chapters/0106.json"
+    },
+    {
+      "number": 107,
+      "title": "Chương 107: Đại thu hoạch",
+      "file": "chapters/0107.json"
+    },
+    {
+      "number": 108,
+      "title": "Chương 108: Dạy dỗ hàng xóm",
+      "file": "chapters/0108.json"
+    },
+    {
+      "number": 109,
+      "title": "Chương 109: Sức ép từ toàn bộ khu chung cư",
+      "file": "chapters/0109.json"
+    },
+    {
+      "number": 110,
+      "title": "Chương 110: Muốn so tiêu hao với ta? Ngươi chắc chứ!",
+      "file": "chapters/0110.json"
+    },
+    {
+      "number": 111,
+      "title": "Chương 111: Thủ pháp mát-xa của Chu Khả Nhi",
+      "file": "chapters/0111.json"
+    },
+    {
+      "number": 112,
+      "title": "Chương 112: Bố trí đội hình",
+      "file": "chapters/0112.json"
+    },
+    {
+      "number": 113,
+      "title": "Chương 113: Người đông thì giỏi lắm sao?",
+      "file": "chapters/0113.json"
+    },
+    {
+      "number": 114,
+      "title": "Chương 114: Fire in the hole!",
+      "file": "chapters/0114.json"
+    },
+    {
+      "number": 115,
+      "title": "Chương 115: Hãy để chúng ta đi trồng ngô đi",
+      "file": "chapters/0115.json"
+    },
+    {
+      "number": 116,
+      "title": "Chương 116: Đồng đội heo",
+      "file": "chapters/0116.json"
+    },
+    {
+      "number": 117,
+      "title": "Chương 117: Uy lực của súng bắn tỉa hạng nặng",
+      "file": "chapters/0117.json"
+    },
+    {
+      "number": 118,
+      "title": "Chương 118: Ân tình của Trương Dịch cả đời cũng không trả hết",
+      "file": "chapters/0118.json"
+    },
+    {
+      "number": 119,
+      "title": "Chương 119: Dương mưu",
+      "file": "chapters/0119.json"
+    },
+    {
+      "number": 120,
+      "title": "Chương 120: Kế làm mỏi quân",
+      "file": "chapters/0120.json"
     }
   ]
 }
