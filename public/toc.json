@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "00:09 04/12/2026",
-  "version_ts": 1796317796,
-  "total_chapters": 429,
+  "updated_at": "00:35 04/12/2026",
+  "version_ts": 1796319348,
+  "total_chapters": 489,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -2153,6 +2153,306 @@
       "number": 429,
       "title": "Chương 429: Bọn chúng lại tới nữa",
       "file": "chapters/0429.json"
+    },
+    {
+      "number": 430,
+      "title": "Chương 430: Trí tuệ",
+      "file": "chapters/0430.json"
+    },
+    {
+      "number": 431,
+      "title": "Chương 431: Tiến hóa vô hạn",
+      "file": "chapters/0431.json"
+    },
+    {
+      "number": 432,
+      "title": "Chương 432: Trở tay",
+      "file": "chapters/0432.json"
+    },
+    {
+      "number": 433,
+      "title": "Chương 433: Chủ động xuất kích",
+      "file": "chapters/0433.json"
+    },
+    {
+      "number": 434,
+      "title": "Chương 434: Đi đến hang động",
+      "file": "chapters/0434.json"
+    },
+    {
+      "number": 435,
+      "title": "Chương 435: Lũ chuột lớn",
+      "file": "chapters/0435.json"
+    },
+    {
+      "number": 436,
+      "title": "Chương 436: Ngó ngoáy rình mò",
+      "file": "chapters/0436.json"
+    },
+    {
+      "number": 437,
+      "title": "Chương 437: Bóng tối",
+      "file": "chapters/0437.json"
+    },
+    {
+      "number": 438,
+      "title": "Chương 438: Đồng Giáp Thi",
+      "file": "chapters/0438.json"
+    },
+    {
+      "number": 439,
+      "title": "Chương 439: Uy lực của Thần Uy",
+      "file": "chapters/0439.json"
+    },
+    {
+      "number": 440,
+      "title": "Chương 440: Vượt qua",
+      "file": "chapters/0440.json"
+    },
+    {
+      "number": 441,
+      "title": "Chương 441: Biện pháp giải quyết thi quần",
+      "file": "chapters/0441.json"
+    },
+    {
+      "number": 442,
+      "title": "Chương 442: Nghiên cứu tính khả thi",
+      "file": "chapters/0442.json"
+    },
+    {
+      "number": 443,
+      "title": "Chương 443: Biển cả lâu ngày không gặp",
+      "file": "chapters/0443.json"
+    },
+    {
+      "number": 444,
+      "title": "Chương 444: Bầy chuột",
+      "file": "chapters/0444.json"
+    },
+    {
+      "number": 445,
+      "title": "Chương 445: Quán chú",
+      "file": "chapters/0445.json"
+    },
+    {
+      "number": 446,
+      "title": "Chương 446: Thừa nước đục thả câu",
+      "file": "chapters/0446.json"
+    },
+    {
+      "number": 447,
+      "title": "Chương 447: Chấn động Giang Nam",
+      "file": "chapters/0447.json"
+    },
+    {
+      "number": 448,
+      "title": "Chương 448: Đội ngũ bảy người",
+      "file": "chapters/0448.json"
+    },
+    {
+      "number": 449,
+      "title": "Chương 449: Một bức thư điện tử",
+      "file": "chapters/0449.json"
+    },
+    {
+      "number": 450,
+      "title": "Chương 450: Tụ hội",
+      "file": "chapters/0450.json"
+    },
+    {
+      "number": 451,
+      "title": "Chương 451: Người ngoài và người bản địa",
+      "file": "chapters/0451.json"
+    },
+    {
+      "number": 452,
+      "title": "Chương 452: Sơ tương phùng",
+      "file": "chapters/0452.json"
+    },
+    {
+      "number": 453,
+      "title": "Chương 453: Tước đoạt quyền chỉ huy",
+      "file": "chapters/0453.json"
+    },
+    {
+      "number": 454,
+      "title": "Chương 454: Thành phố Thiên Hải toàn là phế vật! Trừ ta ra",
+      "file": "chapters/0454.json"
+    },
+    {
+      "number": 455,
+      "title": "Chương 455: Thử thách thực lực",
+      "file": "chapters/0455.json"
+    },
+    {
+      "number": 456,
+      "title": "Chương 456: Tranh chấp trong một chiêu",
+      "file": "chapters/0456.json"
+    },
+    {
+      "number": 457,
+      "title": "Chương 457: Trên bàn đàm phán",
+      "file": "chapters/0457.json"
+    },
+    {
+      "number": 458,
+      "title": "Chương 458: Đến nhà ngươi ngồi một chút",
+      "file": "chapters/0458.json"
+    },
+    {
+      "number": 459,
+      "title": "Chương 459: Tịch Diệt",
+      "file": "chapters/0459.json"
+    },
+    {
+      "number": 460,
+      "title": "Chương 460: Ngả bài",
+      "file": "chapters/0460.json"
+    },
+    {
+      "number": 461,
+      "title": "Chương 461: Cấp bậc dị năng",
+      "file": "chapters/0461.json"
+    },
+    {
+      "number": 462,
+      "title": "Chương 462: LV4",
+      "file": "chapters/0462.json"
+    },
+    {
+      "number": 463,
+      "title": "Chương 463: Chiêu mộ",
+      "file": "chapters/0463.json"
+    },
+    {
+      "number": 464,
+      "title": "Chương 464: Kịch bản tồi tệ nhất",
+      "file": "chapters/0464.json"
+    },
+    {
+      "number": 465,
+      "title": "Chương 465: Đội điều tra xuất động",
+      "file": "chapters/0465.json"
+    },
+    {
+      "number": 466,
+      "title": "Chương 466: Bọ ngựa bắt ve",
+      "file": "chapters/0466.json"
+    },
+    {
+      "number": 467,
+      "title": "Chương 467: Hành động trảm thủ",
+      "file": "chapters/0467.json"
+    },
+    {
+      "number": 468,
+      "title": "Chương 468: Phù Du",
+      "file": "chapters/0468.json"
+    },
+    {
+      "number": 469,
+      "title": "Chương 469: Tiêu diệt thi vương",
+      "file": "chapters/0469.json"
+    },
+    {
+      "number": 470,
+      "title": "Chương 470: Sương mù chồng chất sương mù",
+      "file": "chapters/0470.json"
+    },
+    {
+      "number": 471,
+      "title": "Chương 471: Lời vô căn cứ",
+      "file": "chapters/0471.json"
+    },
+    {
+      "number": 472,
+      "title": "Chương 472: Nỗi đau của người đàn ông",
+      "file": "chapters/0472.json"
+    },
+    {
+      "number": 473,
+      "title": "Chương 473: Kế hoạch mồi nhử",
+      "file": "chapters/0473.json"
+    },
+    {
+      "number": 474,
+      "title": "Chương 474: Tập kết",
+      "file": "chapters/0474.json"
+    },
+    {
+      "number": 475,
+      "title": "Chương 475: Chu的可兒 chủ động xin chiến",
+      "file": "chapters/0475.json"
+    },
+    {
+      "number": 476,
+      "title": "Chương 476: Nguồn gốc thức ăn",
+      "file": "chapters/0476.json"
+    },
+    {
+      "number": 477,
+      "title": "Chương 477: Sự tồn tại quỷ dị",
+      "file": "chapters/0477.json"
+    },
+    {
+      "number": 478,
+      "title": "Chương 478: Đa phương hội談",
+      "file": "chapters/0478.json"
+    },
+    {
+      "number": 479,
+      "title": "Chương 479: Kế hoạch tiêu diệt bầy thi",
+      "file": "chapters/0479.json"
+    },
+    {
+      "number": 480,
+      "title": "Chương 480: Xin chư vị tử chiến!",
+      "file": "chapters/0480.json"
+    },
+    {
+      "number": 481,
+      "title": "Chương 481: Gặp lại Lý Kiếm",
+      "file": "chapters/0481.json"
+    },
+    {
+      "number": 482,
+      "title": "Chương 482: Bí mật của Bái Tuyết Giáo",
+      "file": "chapters/0482.json"
+    },
+    {
+      "number": 483,
+      "title": "Chương 483: Trước khi đại chiến bùng nổ",
+      "file": "chapters/0483.json"
+    },
+    {
+      "number": 484,
+      "title": "Chương 484: Thám bí",
+      "file": "chapters/0484.json"
+    },
+    {
+      "number": 485,
+      "title": "Chương 485: Đêm Giáng Sinh",
+      "file": "chapters/0485.json"
+    },
+    {
+      "number": 486,
+      "title": "Chương 486: Xác ướp",
+      "file": "chapters/0486.json"
+    },
+    {
+      "number": 487,
+      "title": "Chương 487: Hủy diệt thi triều đã đến!",
+      "file": "chapters/0487.json"
+    },
+    {
+      "number": 488,
+      "title": "Chương 488: Ngọn lửa chiến tranh thiêu đốt",
+      "file": "chapters/0488.json"
+    },
+    {
+      "number": 489,
+      "title": "Chương 489: Nhân loại chiến tuyến",
+      "file": "chapters/0489.json"
     }
   ]
 }
