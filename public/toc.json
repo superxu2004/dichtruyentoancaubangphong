@@ -1,12 +1,12 @@
 {
   "id": "novel543-0217319021",
-  "title": "Toàn Cầu Băng Phong: Ngã Đả Tạo Thử Mạt Nhật An Tuyền Ốc",
+  "title": "Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế",
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "13:33 03/12/2026",
-  "version_ts": 1796279626,
-  "total_chapters": 358,
+  "updated_at": "23:33 03/12/2026",
+  "version_ts": 1796315599,
+  "total_chapters": 369,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -1798,6 +1798,61 @@
       "number": 358,
       "title": "Chương 358: Điện thoại vệ tinh",
       "file": "chapters/0358.json"
+    },
+    {
+      "number": 359,
+      "title": "Chương 359: Xưởng lọc dầu Bảo Phong",
+      "file": "chapters/0359.json"
+    },
+    {
+      "number": 360,
+      "title": "Chương 360: Phản ứng dây chuyền khi dị nhân mất tích",
+      "file": "chapters/0360.json"
+    },
+    {
+      "number": 361,
+      "title": "Chương 361: Gánh oan",
+      "file": "chapters/0361.json"
+    },
+    {
+      "number": 362,
+      "title": "Chương 362: Mượn đao",
+      "file": "chapters/0362.json"
+    },
+    {
+      "number": 363,
+      "title": "Chương 363: Người ở giang hồ, thân bất do kỷ",
+      "file": "chapters/0363.json"
+    },
+    {
+      "number": 364,
+      "title": "Chương 364: Ân tứ",
+      "file": "chapters/0364.json"
+    },
+    {
+      "number": 365,
+      "title": "Chương 365: Đại chiến khu Thiên Phụng",
+      "file": "chapters/0365.json"
+    },
+    {
+      "number": 366,
+      "title": "Chương 366: Cuồng tín đồ",
+      "file": "chapters/0366.json"
+    },
+    {
+      "number": 367,
+      "title": "Chương 367: Mạng che sự thật",
+      "file": "chapters/0367.json"
+    },
+    {
+      "number": 368,
+      "title": "Chương 368: Dòng ngầm cuộn trào",
+      "file": "chapters/0368.json"
+    },
+    {
+      "number": 369,
+      "title": "Chương 369: Hy sinh",
+      "file": "chapters/0369.json"
     }
   ]
 }
