@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "13:10 03/12/2026",
-  "version_ts": 1796278233,
-  "total_chapters": 300,
+  "updated_at": "13:28 03/12/2026",
+  "version_ts": 1796279309,
+  "total_chapters": 349,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -1508,6 +1508,251 @@
       "number": 300,
       "title": "Chương 300: Bắt tráng đinh",
       "file": "chapters/0300.json"
+    },
+    {
+      "number": 301,
+      "title": "Chương 301: Mối đe dọa lớn nhất",
+      "file": "chapters/0301.json"
+    },
+    {
+      "number": 302,
+      "title": "Chương 302: Chuyển dịch chiến lược",
+      "file": "chapters/0302.json"
+    },
+    {
+      "number": 303,
+      "title": "Chương 303: Kế con ngựa gỗ",
+      "file": "chapters/0303.json"
+    },
+    {
+      "number": 304,
+      "title": "Chương 304: Cuộc đoàn tụ đã lâu không gặp",
+      "file": "chapters/0304.json"
+    },
+    {
+      "number": 305,
+      "title": "Chương 305: Kỳ tích tòa nhà số 18",
+      "file": "chapters/0305.json"
+    },
+    {
+      "number": 306,
+      "title": "Chương 306: Dị năng, Hiến thân",
+      "file": "chapters/0306.json"
+    },
+    {
+      "number": 307,
+      "title": "Chương 307: Nuôi dưỡng bằng thân xác",
+      "file": "chapters/0307.json"
+    },
+    {
+      "number": 308,
+      "title": "Chương 308: Một trò chơi thú vị",
+      "file": "chapters/0308.json"
+    },
+    {
+      "number": 309,
+      "title": "Chương 309: Thông tin về căn cứ Tây Sơn",
+      "file": "chapters/0309.json"
+    },
+    {
+      "number": 310,
+      "title": "Chương 310: Quyết định phản công!",
+      "file": "chapters/0310.json"
+    },
+    {
+      "number": 311,
+      "title": "Chương 311: Mồi nhử",
+      "file": "chapters/0311.json"
+    },
+    {
+      "number": 312,
+      "title": "Chương 312: Lập trường",
+      "file": "chapters/0312.json"
+    },
+    {
+      "number": 313,
+      "title": "Chương 313: Quyết chiến Tây Sơn",
+      "file": "chapters/0313.json"
+    },
+    {
+      "number": 314,
+      "title": "Chương 314: Đêm trước",
+      "file": "chapters/0314.json"
+    },
+    {
+      "number": 315,
+      "title": "Chương 315: Giáng lâm, bạo loạn",
+      "file": "chapters/0315.json"
+    },
+    {
+      "number": 316,
+      "title": "Chương 316: Thoát thân",
+      "file": "chapters/0316.json"
+    },
+    {
+      "number": 317,
+      "title": "Chương 317: Tiềm nhập",
+      "file": "chapters/0317.json"
+    },
+    {
+      "number": 318,
+      "title": "Chương 318: Sát khí sôi trào!",
+      "file": "chapters/0318.json"
+    },
+    {
+      "number": 319,
+      "title": "Chương 319: Băng và Lửa",
+      "file": "chapters/0319.json"
+    },
+    {
+      "number": 320,
+      "title": "Chương 320: Truy và Đuổi",
+      "file": "chapters/0320.json"
+    },
+    {
+      "number": 321,
+      "title": "Chương 321: Ta đơn đả độc đấu với ngươi!",
+      "file": "chapters/0321.json"
+    },
+    {
+      "number": 322,
+      "title": "Chương 322: Một đối một",
+      "file": "chapters/0322.json"
+    },
+    {
+      "number": 323,
+      "title": "Chương 323: Bỉ nhân không giỏi võ đấu",
+      "file": "chapters/0323.json"
+    },
+    {
+      "number": 324,
+      "title": "Chương 324: Thông tin là vua",
+      "file": "chapters/0324.json"
+    },
+    {
+      "number": 325,
+      "title": "Chương 325: Thần Uy",
+      "file": "chapters/0325.json"
+    },
+    {
+      "number": 326,
+      "title": "Chương 326: Toàn diệt!",
+      "file": "chapters/0326.json"
+    },
+    {
+      "number": 327,
+      "title": "Chương 327: Rải tro cốt của ngươi",
+      "file": "chapters/0327.json"
+    },
+    {
+      "number": 328,
+      "title": "Chương 328: Tập hợp đồng đội",
+      "file": "chapters/0328.json"
+    },
+    {
+      "number": 329,
+      "title": "Chương 329: Di chứng của thuốc kích thích",
+      "file": "chapters/0329.json"
+    },
+    {
+      "number": 330,
+      "title": "Chương 330: Cô Lương, mời ngồi",
+      "file": "chapters/0330.json"
+    },
+    {
+      "number": 331,
+      "title": "Chương 331: Gia sư",
+      "file": "chapters/0331.json"
+    },
+    {
+      "number": 332,
+      "title": "Chương 332: Cơ sở dữ liệu",
+      "file": "chapters/0332.json"
+    },
+    {
+      "number": 333,
+      "title": "Chương 333: Kế hoạch phòng tuyến",
+      "file": "chapters/0333.json"
+    },
+    {
+      "number": 334,
+      "title": "Chương 334: Buổi dạy kèm riêng của gia sư",
+      "file": "chapters/0334.json"
+    },
+    {
+      "number": 335,
+      "title": "Chương 335: Không lo thiếu, chỉ lo không công bằng",
+      "file": "chapters/0335.json"
+    },
+    {
+      "number": 336,
+      "title": "Chương 336: Bốn thế lực lớn",
+      "file": "chapters/0336.json"
+    },
+    {
+      "number": 337,
+      "title": "Chương 337: Quay lại Tây Sơn",
+      "file": "chapters/0337.json"
+    },
+    {
+      "number": 338,
+      "title": "Chương 338: Lần đầu thấy kẻ ngông cuồng đến thế",
+      "file": "chapters/0338.json"
+    },
+    {
+      "number": 339,
+      "title": "Chương 339: Kho vũ khí Tây Sơn",
+      "file": "chapters/0339.json"
+    },
+    {
+      "number": 340,
+      "title": "Chương 340: Vật quỷ dị",
+      "file": "chapters/0340.json"
+    },
+    {
+      "number": 341,
+      "title": "Chương 341: Dọn sạch tất cả!",
+      "file": "chapters/0341.json"
+    },
+    {
+      "number": 342,
+      "title": "Chương 342: Một bữa cơm dẫn đến sự sụp đổ",
+      "file": "chapters/0342.json"
+    },
+    {
+      "number": 343,
+      "title": "Chương 343: Nhân tính giằng co",
+      "file": "chapters/0343.json"
+    },
+    {
+      "number": 344,
+      "title": "Chương 344: Dẫn dắt từng bước",
+      "file": "chapters/0344.json"
+    },
+    {
+      "number": 345,
+      "title": "Chương 345: Chào mừng gia nhập đội ngũ của Trương Dịch",
+      "file": "chapters/0345.json"
+    },
+    {
+      "number": 346,
+      "title": "Chương 346: Các thế lực lớn tại thành phố Thiên Hải",
+      "file": "chapters/0346.json"
+    },
+    {
+      "number": 347,
+      "title": "Chương 347: Bái Tuyết Giáo",
+      "file": "chapters/0347.json"
+    },
+    {
+      "number": 348,
+      "title": "Chương 348: Lời ngon tiếng ngọt",
+      "file": "chapters/0348.json"
+    },
+    {
+      "number": 349,
+      "title": "Chương 349: Chờ đợi một chữ duyên",
+      "file": "chapters/0349.json"
     }
   ]
 }
