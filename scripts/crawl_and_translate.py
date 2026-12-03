@@ -271,6 +271,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=DIR_URL)
     ap.add_argument("--limit", type=int, default=60)
+    ap.add_argument("--check-only", action="store_true")
     args = ap.parse_args()
     if FLAG.exists():
         FLAG.unlink()
@@ -280,6 +281,21 @@ def main():
     st.setdefault("processed_urls", {})
     st.setdefault("next_chapter_num", 1)
     st.setdefault("last_context", "")
+
+    if args.check_only:
+        with Fetcher() as f:
+            _, all_ch = parse_dir(f.get(args.url), args.url, bid)
+        if not all_ch:
+            raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
+        pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
+        has_new = "true" if pending else "false"
+        print(f"Kiểm tra nhanh: Tổng {len(all_ch)} chương | Chưa dịch: {len(pending)}")
+        gh_out = os.getenv("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as fh:
+                fh.write(f"has_new={has_new}\n")
+        return
+
     CHAPS.mkdir(parents=True, exist_ok=True)
     tr = Translator(os.environ["GEMINI_API_KEY"].strip(), glos)
     quota_hit, done, pending, rem = False, 0, [], 0
@@ -289,10 +305,8 @@ def main():
         print(f"Truyện: '{r_book}' | Tổng chương: {len(all_ch)}")
         if not all_ch:
             raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
-        print(f"Chương đầu: {all_ch[0]['title']} ({all_ch[0]['url']})")
         if not META.exists():
-            vb = tr.ask(f"Dịch tên tiểu thuyết này sang tiếng Việt (chỉ trả về tên):\n\n{r_book}", temp=0.2).splitlines()[0].strip() if r_book else f"Truyện {bid}"
-            META.write_text(json.dumps({"id": f"novel543-{bid}", "title": vb, "author": "Đang cập nhật", "description": f"Bản dịch tự động từ {args.url}", "source_url": args.url}, ensure_ascii=False, indent=2), encoding="utf-8")
+            META.write_text(json.dumps({"id": f"novel543-{bid}", "title": "Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế", "author": "Đang cập nhật", "description": f"Bản dịch tự động từ {args.url}", "source_url": args.url}, ensure_ascii=False, indent=2), encoding="utf-8")
         known = {urlparse(c["url"]).path for c in all_ch}
         pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
         print(f"Đã dịch: {len(st['processed_urls'])} | Còn lại: {len(pending)}")

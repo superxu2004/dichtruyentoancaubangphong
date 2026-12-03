@@ -2,12 +2,12 @@ name: Auto Crawl & Translate Novel543
 
 on:
   schedule:
-    # Kiểm tra chap mới mỗi 1 tiếng suốt 24/7
-    - cron: '17 * * * *'
+    # Tự động kiểm tra 1 lần duy nhất lúc 21:00 giờ Việt Nam (14:00 UTC) hằng ngày
+    - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Số chương dịch mỗi lô (mặc định 60 chương/lượt)'
+        description: 'Số chương dịch mỗi lô (mặc định 60)'
         required: false
         default: '60'
 
@@ -35,29 +35,39 @@ jobs:
       - name: Cài thư viện
         run: pip install -r requirements.txt
 
-      - name: Dịch lô chương mới và đóng gói Web + EPUB
+      - name: Check new chapters
+        id: check
+        run: python scripts/crawl_and_translate.py --check-only
+
+      - name: Translate and build
+        if: steps.check.outputs.has_new == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          if [ ! -f /usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+          fi
           LIMIT="${{ github.event.inputs.limit || '60' }}"
           python scripts/crawl_and_translate.py --limit "$LIMIT"
 
-      - name: Đẩy bản dịch mới lên GitHub (Web & EPUB tự làm mới)
+      - name: Đẩy bản dịch mới lên GitHub
+        if: steps.check.outputs.has_new == 'true'
         run: |
           git config --global user.name "Novel Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add data/ public/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update novel543 chapters" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Auto update novel543 chapters"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
 
-      - name: Tự động gọi lô kế tiếp nếu chưa dịch hết 3305 chương
-        if: success()
+      - name: Tự động gọi lô kế tiếp nếu chưa hết chương cũ
+        if: success() && steps.check.outputs.has_new == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -f .has_more ]; then
-            echo "Còn $(cat .has_more) chương tồn đọng. Nghỉ 15 giây rồi tự kích hoạt lô tiếp theo..."
             sleep 15
             gh workflow run auto_translate.yml -f limit=60
-          else
-            echo "Đã hoàn thành toàn bộ chương hiện có!"
           fi
