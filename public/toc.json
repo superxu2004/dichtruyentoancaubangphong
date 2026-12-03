@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "23:33 03/12/2026",
-  "version_ts": 1796315599,
-  "total_chapters": 369,
+  "updated_at": "00:09 04/12/2026",
+  "version_ts": 1796317796,
+  "total_chapters": 429,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -1853,6 +1853,306 @@
       "number": 369,
       "title": "Chương 369: Hy sinh",
       "file": "chapters/0369.json"
+    },
+    {
+      "number": 370,
+      "title": "Chương 370: Nghi thức tịnh hóa",
+      "file": "chapters/0370.json"
+    },
+    {
+      "number": 371,
+      "title": "Chương 371: Dược vật",
+      "file": "chapters/0371.json"
+    },
+    {
+      "number": 372,
+      "title": "Chương 372: Ác niệm",
+      "file": "chapters/0372.json"
+    },
+    {
+      "number": 373,
+      "title": "Chương 373: Điều tra Trấn Từ Gia",
+      "file": "chapters/0373.json"
+    },
+    {
+      "number": 374,
+      "title": "Chương 374: Tù binh",
+      "file": "chapters/0374.json"
+    },
+    {
+      "number": 375,
+      "title": "Chương 375: Vậy thì chiến!",
+      "file": "chapters/0375.json"
+    },
+    {
+      "number": 376,
+      "title": "Chương 376: Thẩm vấn",
+      "file": "chapters/0376.json"
+    },
+    {
+      "number": 377,
+      "title": "Chương 377: Không lẽ thật sự có kẻ đóng vai thánh mẫu chứ?",
+      "file": "chapters/0377.json"
+    },
+    {
+      "number": 378,
+      "title": "Chương 378: Ta Trương Dịch tuyệt không từ bỏ bọn họ!",
+      "file": "chapters/0378.json"
+    },
+    {
+      "number": 379,
+      "title": "Chương 379: Diễn xuất bùng nổ",
+      "file": "chapters/0379.json"
+    },
+    {
+      "number": 380,
+      "title": "Chương 380: Sứ giả",
+      "file": "chapters/0380.json"
+    },
+    {
+      "number": 381,
+      "title": "Chương 381: Giao dịch",
+      "file": "chapters/0381.json"
+    },
+    {
+      "number": 382,
+      "title": "Chương 382: Không cho phép ngươi động đến học sinh yêu quý của ta!",
+      "file": "chapters/0382.json"
+    },
+    {
+      "number": 383,
+      "title": "Chương 383: Thuyết phục Lương Duyệt",
+      "file": "chapters/0383.json"
+    },
+    {
+      "number": 384,
+      "title": "Chương 384: Chuẩn bị chiến tranh",
+      "file": "chapters/0384.json"
+    },
+    {
+      "number": 385,
+      "title": "Chương 385: Độc phát",
+      "file": "chapters/0385.json"
+    },
+    {
+      "number": 386,
+      "title": "Chương 386: Con tin đều chết hết rồi, ngươi còn bàn cái gì với ta",
+      "file": "chapters/0386.json"
+    },
+    {
+      "number": 387,
+      "title": "Chương 387: Đối mặt với hiện thực tàn khốc",
+      "file": "chapters/0387.json"
+    },
+    {
+      "number": 388,
+      "title": "Chương 388: Tay trái và tay phải của thần",
+      "file": "chapters/0388.json"
+    },
+    {
+      "number": 389,
+      "title": "Chương 389: Hình Thiên",
+      "file": "chapters/0389.json"
+    },
+    {
+      "number": 390,
+      "title": "Chương 390: Liên quân",
+      "file": "chapters/0390.json"
+    },
+    {
+      "number": 391,
+      "title": "Chương 391: Mưu tính của Bái Tuyết giáo",
+      "file": "chapters/0391.json"
+    },
+    {
+      "number": 392,
+      "title": "Chương 392: Bạn cũ",
+      "file": "chapters/0392.json"
+    },
+    {
+      "number": 393,
+      "title": "Chương 393: Non sông thay đổi",
+      "file": "chapters/0393.json"
+    },
+    {
+      "number": 394,
+      "title": "Chương 394: Lão nhân",
+      "file": "chapters/0394.json"
+    },
+    {
+      "number": 395,
+      "title": "Chương 395: Lôi kéo hợp tác",
+      "file": "chapters/0395.json"
+    },
+    {
+      "number": 396,
+      "title": "Chương 396: Băng phách",
+      "file": "chapters/0396.json"
+    },
+    {
+      "number": 397,
+      "title": "Chương 397: Một trận thí nghiệm",
+      "file": "chapters/0397.json"
+    },
+    {
+      "number": 398,
+      "title": "Chương 398: Nhân tuyển",
+      "file": "chapters/0398.json"
+    },
+    {
+      "number": 399,
+      "title": "Chương 399: Tạm biệt",
+      "file": "chapters/0399.json"
+    },
+    {
+      "number": 400,
+      "title": "Chương 400: Tất cả đều là ẩn số",
+      "file": "chapters/0400.json"
+    },
+    {
+      "number": 401,
+      "title": "Chương 401: Đoàn quân Hình Thiên",
+      "file": "chapters/0401.json"
+    },
+    {
+      "number": 402,
+      "title": "Chương 402: Dị năng của Dương Tư Nhã",
+      "file": "chapters/0402.json"
+    },
+    {
+      "number": 403,
+      "title": "Chương 403: Đại chiến sắp bùng nổ",
+      "file": "chapters/0403.json"
+    },
+    {
+      "number": 404,
+      "title": "Chương 404: Điểm ngắm bắn tốt nhất",
+      "file": "chapters/0404.json"
+    },
+    {
+      "number": 405,
+      "title": "Chương 405: Bắn tỉa!",
+      "file": "chapters/0405.json"
+    },
+    {
+      "number": 406,
+      "title": "Chương 406: Kẻ địch không thấy được",
+      "file": "chapters/0406.json"
+    },
+    {
+      "number": 407,
+      "title": "Chương 407: Một người, một cây súng",
+      "file": "chapters/0407.json"
+    },
+    {
+      "number": 408,
+      "title": "Chương 408: Toàn phản kích",
+      "file": "chapters/0408.json"
+    },
+    {
+      "number": 409,
+      "title": "Chương 409: Bằng mặt không bằng lòng",
+      "file": "chapters/0409.json"
+    },
+    {
+      "number": 410,
+      "title": "Chương 410: Ngũ quân chi chiến",
+      "file": "chapters/0410.json"
+    },
+    {
+      "number": 411,
+      "title": "Chương 411: Cường độ hỏa lực vượt ngoài dự liệu",
+      "file": "chapters/0411.json"
+    },
+    {
+      "number": 412,
+      "title": "Chương 412: Giao chiến!",
+      "file": "chapters/0412.json"
+    },
+    {
+      "number": 413,
+      "title": "Chương 413: Đâm sau lưng",
+      "file": "chapters/0413.json"
+    },
+    {
+      "number": 414,
+      "title": "Chương 414: Một trận định càn khôn",
+      "file": "chapters/0414.json"
+    },
+    {
+      "number": 415,
+      "title": "Chương 415: Vỏ rỗng",
+      "file": "chapters/0415.json"
+    },
+    {
+      "number": 416,
+      "title": "Chương 416: Ăn cả hai đầu",
+      "file": "chapters/0416.json"
+    },
+    {
+      "number": 417,
+      "title": "Chương 417: Kẻ Thôn Ph噬",
+      "file": "chapters/0417.json"
+    },
+    {
+      "number": 418,
+      "title": "Chương 418: Thi thể biến mất",
+      "file": "chapters/0418.json"
+    },
+    {
+      "number": 419,
+      "title": "Chương 419: Bọn chúng tự mình rời đi",
+      "file": "chapters/0419.json"
+    },
+    {
+      "number": 420,
+      "title": "Chương 420: Dưới lòng đất",
+      "file": "chapters/0420.json"
+    },
+    {
+      "number": 421,
+      "title": "Chương 421: Sự mở rộng của Bái Tuyết Giáo",
+      "file": "chapters/0421.json"
+    },
+    {
+      "number": 422,
+      "title": "Chương 422: Ý nghĩa được mùa",
+      "file": "chapters/0422.json"
+    },
+    {
+      "number": 423,
+      "title": "Chương 423: Thây",
+      "file": "chapters/0423.json"
+    },
+    {
+      "number": 424,
+      "title": "Chương 424: Xâm thực",
+      "file": "chapters/0424.json"
+    },
+    {
+      "number": 425,
+      "title": "Chương 425: Quỷ dị",
+      "file": "chapters/0425.json"
+    },
+    {
+      "number": 426,
+      "title": "Chương 426: Chưa rõ",
+      "file": "chapters/0426.json"
+    },
+    {
+      "number": 427,
+      "title": "Chương 427: Thiên Hải thị kinh biến",
+      "file": "chapters/0427.json"
+    },
+    {
+      "number": 428,
+      "title": "Chương 428: Bão tố mới",
+      "file": "chapters/0428.json"
+    },
+    {
+      "number": 429,
+      "title": "Chương 429: Bọn chúng lại tới nữa",
+      "file": "chapters/0429.json"
     }
   ]
 }
