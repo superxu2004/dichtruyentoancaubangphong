@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:55 03/12/2026",
-  "version_ts": 1796277320,
-  "total_chapters": 240,
+  "updated_at": "13:10 03/12/2026",
+  "version_ts": 1796278233,
+  "total_chapters": 300,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -1208,6 +1208,306 @@
       "number": 240,
       "title": "Chương 240: Mục tiêu, Trang viên Vân Khuyết",
       "file": "chapters/0240.json"
+    },
+    {
+      "number": 241,
+      "title": "Chương 241: Kẻ xâm nhập",
+      "file": "chapters/0241.json"
+    },
+    {
+      "number": 242,
+      "title": "Chương 242: Truy đuổi",
+      "file": "chapters/0242.json"
+    },
+    {
+      "number": 243,
+      "title": "Chương 243: Tiếp cận sự thật",
+      "file": "chapters/0243.json"
+    },
+    {
+      "number": 244,
+      "title": "Chương 244: Không bỏ qua bất kỳ khả năng nào",
+      "file": "chapters/0244.json"
+    },
+    {
+      "number": 245,
+      "title": "Chương 245: Thôn phệ",
+      "file": "chapters/0245.json"
+    },
+    {
+      "number": 246,
+      "title": "Chương 246: Khu lánh nạn Tây Sơn",
+      "file": "chapters/0246.json"
+    },
+    {
+      "number": 247,
+      "title": "Chương 247: Nghiên cứu thi thể dị nhân",
+      "file": "chapters/0247.json"
+    },
+    {
+      "number": 248,
+      "title": "Chương 248: Nhắc nhở Từ béo",
+      "file": "chapters/0248.json"
+    },
+    {
+      "number": 249,
+      "title": "Chương 249: Kẻ ngu xuẩn",
+      "file": "chapters/0249.json"
+    },
+    {
+      "number": 250,
+      "title": "Chương 250: Nâng cấp dị năng【Thêm chương】",
+      "file": "chapters/0250.json"
+    },
+    {
+      "number": 251,
+      "title": "Chương 251: Phải tuân theo quy trình [Thêm chương]",
+      "file": "chapters/0251.json"
+    },
+    {
+      "number": 252,
+      "title": "Chương 252: Ngày làm việc ngàn \"gà\"",
+      "file": "chapters/0252.json"
+    },
+    {
+      "number": 253,
+      "title": "Chương 253: Học sinh biến mất",
+      "file": "chapters/0253.json"
+    },
+    {
+      "number": 254,
+      "title": "Chương 254: Bí mật",
+      "file": "chapters/0254.json"
+    },
+    {
+      "number": 255,
+      "title": "Chương 255: Vật thí nghiệm",
+      "file": "chapters/0255.json"
+    },
+    {
+      "number": 256,
+      "title": "Chương 256: Protein chất lượng cao",
+      "file": "chapters/0256.json"
+    },
+    {
+      "number": 257,
+      "title": "Chương 257: Tấn công nơi trú ẩn",
+      "file": "chapters/0257.json"
+    },
+    {
+      "number": 258,
+      "title": "Chương 258: Thật đáng sợ",
+      "file": "chapters/0258.json"
+    },
+    {
+      "number": 259,
+      "title": "Chương 259: Vây điểm đánh viện",
+      "file": "chapters/0259.json"
+    },
+    {
+      "number": 260,
+      "title": "Chương 260: Đánh lui cuộc tấn công",
+      "file": "chapters/0260.json"
+    },
+    {
+      "number": 261,
+      "title": "Chương 261: Bí mật bị phát hiện",
+      "file": "chapters/0261.json"
+    },
+    {
+      "number": 262,
+      "title": "Chương 262: Đội đặc chiến ACE",
+      "file": "chapters/0262.json"
+    },
+    {
+      "number": 263,
+      "title": "Chương 263: Vô gian đạo",
+      "file": "chapters/0263.json"
+    },
+    {
+      "number": 264,
+      "title": "Chương 264: Ám tuyến",
+      "file": "chapters/0264.json"
+    },
+    {
+      "number": 265,
+      "title": "Chương 265: Kẻ địch mạnh",
+      "file": "chapters/0265.json"
+    },
+    {
+      "number": 266,
+      "title": "Chương 266: Thông tin",
+      "file": "chapters/0266.json"
+    },
+    {
+      "number": 267,
+      "title": "Chương 267: Tác chiến phục",
+      "file": "chapters/0267.json"
+    },
+    {
+      "number": 268,
+      "title": "Chương 268: Đội hình hào hoa",
+      "file": "chapters/0268.json"
+    },
+    {
+      "number": 269,
+      "title": "Chương 269: Kế hoạch tác chiến",
+      "file": "chapters/0269.json"
+    },
+    {
+      "number": 270,
+      "title": "Chương 270: Chờ chiến",
+      "file": "chapters/0270.json"
+    },
+    {
+      "number": 271,
+      "title": "Chương 271: Thuốc nổ của ta đâu?",
+      "file": "chapters/0271.json"
+    },
+    {
+      "number": 272,
+      "title": "Chương 272: Đồng bọn đều chấn kinh rồi",
+      "file": "chapters/0272.json"
+    },
+    {
+      "number": 273,
+      "title": "Chương 273: Ném",
+      "file": "chapters/0273.json"
+    },
+    {
+      "number": 274,
+      "title": "Chương 274: Không thể thôn phệ",
+      "file": "chapters/0274.json"
+    },
+    {
+      "number": 275,
+      "title": "Chương 275: Chú Vưu muốn giúp đỡ",
+      "file": "chapters/0275.json"
+    },
+    {
+      "number": 276,
+      "title": "Chương 276: Sự cung phụng của trấn Từ Gia",
+      "file": "chapters/0276.json"
+    },
+    {
+      "number": 277,
+      "title": "Chương 277: Ta tự sát chính mình",
+      "file": "chapters/0277.json"
+    },
+    {
+      "number": 278,
+      "title": "Chương 278: Thực lực của dị nhân cấp đội trưởng",
+      "file": "chapters/0278.json"
+    },
+    {
+      "number": 279,
+      "title": "Chương 279: Thể phách siêu phàm",
+      "file": "chapters/0279.json"
+    },
+    {
+      "number": 280,
+      "title": "Chương 280: Tin tức mới",
+      "file": "chapters/0280.json"
+    },
+    {
+      "number": 281,
+      "title": "Chương 281: Lời đề nghị hợp tác của Lương Duyệt",
+      "file": "chapters/0281.json"
+    },
+    {
+      "number": 282,
+      "title": "Chương 282: Lựa chọn đàm phán",
+      "file": "chapters/0282.json"
+    },
+    {
+      "number": 283,
+      "title": "Chương 283: Không theo lẽ thường",
+      "file": "chapters/0283.json"
+    },
+    {
+      "number": 284,
+      "title": "Chương 284: Lôi kéo và đe dọa",
+      "file": "chapters/0284.json"
+    },
+    {
+      "number": 285,
+      "title": "Chương 285: Mệnh lệnh tử hình",
+      "file": "chapters/0285.json"
+    },
+    {
+      "number": 286,
+      "title": "Chương 286: Cứ chờ đó cho ta",
+      "file": "chapters/0286.json"
+    },
+    {
+      "number": 287,
+      "title": "Chương 287: Đào đường hầm",
+      "file": "chapters/0287.json"
+    },
+    {
+      "number": 288,
+      "title": "Chương 288: Phương pháp quản lý",
+      "file": "chapters/0288.json"
+    },
+    {
+      "number": 289,
+      "title": "Chương 289: Đàm phán là cần thực lực",
+      "file": "chapters/0289.json"
+    },
+    {
+      "number": 290,
+      "title": "Chương 290: Cho bọn chúng một chút chấn động nhỏ",
+      "file": "chapters/0290.json"
+    },
+    {
+      "number": 291,
+      "title": "Chương 291: Hành vi \"trộm tháp\"",
+      "file": "chapters/0291.json"
+    },
+    {
+      "number": 292,
+      "title": "Chương 292: Khoảng cách thực lực",
+      "file": "chapters/0292.json"
+    },
+    {
+      "number": 293,
+      "title": "Chương 293: Lăng Phong nổi trận lôi đình",
+      "file": "chapters/0293.json"
+    },
+    {
+      "number": 294,
+      "title": "Chương 294: Nghi ngờ",
+      "file": "chapters/0294.json"
+    },
+    {
+      "number": 295,
+      "title": "Chương 295: Nướng thịt nhiệt độ không đổi",
+      "file": "chapters/0295.json"
+    },
+    {
+      "number": 296,
+      "title": "Chương 296: Tình yêu liệu có biến mất?",
+      "file": "chapters/0296.json"
+    },
+    {
+      "number": 297,
+      "title": "Chương 297: Điên cuồng",
+      "file": "chapters/0297.json"
+    },
+    {
+      "number": 298,
+      "title": "Chương 298: Bom người",
+      "file": "chapters/0298.json"
+    },
+    {
+      "number": 299,
+      "title": "Chương 299: Dâng hiến tất cả của các ngươi",
+      "file": "chapters/0299.json"
+    },
+    {
+      "number": 300,
+      "title": "Chương 300: Bắt tráng đinh",
+      "file": "chapters/0300.json"
     }
   ]
 }
