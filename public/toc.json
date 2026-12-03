@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:40 03/12/2026",
-  "version_ts": 1796276420,
-  "total_chapters": 180,
+  "updated_at": "12:55 03/12/2026",
+  "version_ts": 1796277320,
+  "total_chapters": 240,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -908,6 +908,306 @@
       "number": 180,
       "title": "Chương 180: Tống tiền",
       "file": "chapters/0180.json"
+    },
+    {
+      "number": 181,
+      "title": "Chương 181: Chân tướng ẩn giấu trong lời nói dối",
+      "file": "chapters/0181.json"
+    },
+    {
+      "number": 182,
+      "title": "Chương 182: Bắn tỉa",
+      "file": "chapters/0182.json"
+    },
+    {
+      "number": 183,
+      "title": "Chương 183: Thiết lập cạm bẫy",
+      "file": "chapters/0183.json"
+    },
+    {
+      "number": 184,
+      "title": "Chương 184: Bố trí cạm bẫy",
+      "file": "chapters/0184.json"
+    },
+    {
+      "number": 185,
+      "title": "Chương 185: Chờ đợi",
+      "file": "chapters/0185.json"
+    },
+    {
+      "number": 186,
+      "title": "Chương 186: Phát triển dị năng",
+      "file": "chapters/0186.json"
+    },
+    {
+      "number": 187,
+      "title": "Chương 187: Căn cứ Tây Sơn",
+      "file": "chapters/0187.json"
+    },
+    {
+      "number": 188,
+      "title": "Chương 188: Từ Xuân Lôi phát hiện bí mật",
+      "file": "chapters/0188.json"
+    },
+    {
+      "number": 189,
+      "title": "Chương 189: Lòng người không đáy, rắn muốn nuốt voi",
+      "file": "chapters/0189.json"
+    },
+    {
+      "number": 190,
+      "title": "Chương 190: Uy lực của cạm bẫy",
+      "file": "chapters/0190.json"
+    },
+    {
+      "number": 191,
+      "title": "Chương 191: Tham lam là thuốc độc xuyên ruột",
+      "file": "chapters/0191.json"
+    },
+    {
+      "number": 192,
+      "title": "Chương 192: Tộc nhân của ngươi đang bay trên trời",
+      "file": "chapters/0192.json"
+    },
+    {
+      "number": 193,
+      "title": "Chương 193: Thợ săn và mũi tên lạnh",
+      "file": "chapters/0193.json"
+    },
+    {
+      "number": 194,
+      "title": "Chương 194: Truy kích trong bão tuyết",
+      "file": "chapters/0194.json"
+    },
+    {
+      "number": 195,
+      "title": "Chương 195: Băng vỡ",
+      "file": "chapters/0195.json"
+    },
+    {
+      "number": 196,
+      "title": "Chương 196: Anh hùng hay là kẻ hèn nhát?",
+      "file": "chapters/0196.json"
+    },
+    {
+      "number": 197,
+      "title": "Chương 197: Sự giác ngộ của Từ Xuân Lôi",
+      "file": "chapters/0197.json"
+    },
+    {
+      "number": 198,
+      "title": "Chương 198: Đàm phán",
+      "file": "chapters/0198.json"
+    },
+    {
+      "number": 199,
+      "title": "Chương 199: Gối đùi",
+      "file": "chapters/0199.json"
+    },
+    {
+      "number": 200,
+      "title": "Chương 200: Vương Béo - đứa cháu hiếu thảo",
+      "file": "chapters/0200.json"
+    },
+    {
+      "number": 201,
+      "title": "Chương 201: Đầu hàng",
+      "file": "chapters/0201.json"
+    },
+    {
+      "number": 202,
+      "title": "Chương 202: Công cụ nhân tốt nhất",
+      "file": "chapters/0202.json"
+    },
+    {
+      "number": 203,
+      "title": "Chương 203: Ngươi đúng là một thiên tài nhỏ",
+      "file": "chapters/0203.json"
+    },
+    {
+      "number": 204,
+      "title": "Chương 204: Tuế nguyệt tĩnh hảo",
+      "file": "chapters/0204.json"
+    },
+    {
+      "number": 205,
+      "title": "Chương 205: Bí mật của Dương Tư Nhã",
+      "file": "chapters/0205.json"
+    },
+    {
+      "number": 206,
+      "title": "Chương 206: Nữ hacker thiên tài",
+      "file": "chapters/0206.json"
+    },
+    {
+      "number": 207,
+      "title": "Chương 207: Quái vật",
+      "file": "chapters/0207.json"
+    },
+    {
+      "number": 208,
+      "title": "Chương 208: Ba dị nhân",
+      "file": "chapters/0208.json"
+    },
+    {
+      "number": 209,
+      "title": "Chương 209: Học viện Thiên Thanh",
+      "file": "chapters/0209.json"
+    },
+    {
+      "number": 210,
+      "title": "Chương 210: Người sống sót",
+      "file": "chapters/0210.json"
+    },
+    {
+      "number": 211,
+      "title": "Chương 211: Bắt nạt",
+      "file": "chapters/0211.json"
+    },
+    {
+      "number": 212,
+      "title": "Chương 212: Đến giờ ăn rồi",
+      "file": "chapters/0212.json"
+    },
+    {
+      "number": 213,
+      "title": "Chương 213: Đường đao và nữ võ giả",
+      "file": "chapters/0213.json"
+    },
+    {
+      "number": 214,
+      "title": "Chương 214: Sinh vật biến dị",
+      "file": "chapters/0214.json"
+    },
+    {
+      "number": 215,
+      "title": "Chương 215: Đường hầm trong tuyết",
+      "file": "chapters/0215.json"
+    },
+    {
+      "number": 216,
+      "title": "Chương 216: Quyết chiến một mất một còn",
+      "file": "chapters/0216.json"
+    },
+    {
+      "number": 217,
+      "title": "Chương 217: Minh tưởng",
+      "file": "chapters/0217.json"
+    },
+    {
+      "number": 218,
+      "title": "Chương 218: Việc không liên quan mình, treo cao không hỏi",
+      "file": "chapters/0218.json"
+    },
+    {
+      "number": 219,
+      "title": "Chương 219: Cô gái bại liệt",
+      "file": "chapters/0219.json"
+    },
+    {
+      "number": 220,
+      "title": "Chương 220: Dựa vào cái gì các ngươi là hy vọng của quốc gia?",
+      "file": "chapters/0220.json"
+    },
+    {
+      "number": 221,
+      "title": "Chương 221: Các ngươi hoàn toàn vô dụng",
+      "file": "chapters/0221.json"
+    },
+    {
+      "number": 222,
+      "title": "Chương 222: Không yếu đuối như vẻ bề ngoài",
+      "file": "chapters/0222.json"
+    },
+    {
+      "number": 223,
+      "title": "Chương 223: Mục tiêu là anh đó, anh trai",
+      "file": "chapters/0223.json"
+    },
+    {
+      "number": 224,
+      "title": "Chương 224: Cả hai đều là nhân tài",
+      "file": "chapters/0224.json"
+    },
+    {
+      "number": 225,
+      "title": "Chương 225: Bậc thầy cơ khí",
+      "file": "chapters/0225.json"
+    },
+    {
+      "number": 226,
+      "title": "Chương 226: Phong vân biến ảo",
+      "file": "chapters/0226.json"
+    },
+    {
+      "number": 227,
+      "title": "Chương 227: Mèo",
+      "file": "chapters/0227.json"
+    },
+    {
+      "number": 228,
+      "title": "Chương 228: Nuôi dưỡng tình cảm",
+      "file": "chapters/0228.json"
+    },
+    {
+      "number": 229,
+      "title": "Chương 229: Người từ căn cứ Tây Sơn",
+      "file": "chapters/0229.json"
+    },
+    {
+      "number": 230,
+      "title": "Chương 230: Tiến vào căn cứ",
+      "file": "chapters/0230.json"
+    },
+    {
+      "number": 231,
+      "title": "Chương 231: Không có thiên đường",
+      "file": "chapters/0231.json"
+    },
+    {
+      "number": 232,
+      "title": "Chương 232: Tổ chức",
+      "file": "chapters/0232.json"
+    },
+    {
+      "number": 233,
+      "title": "Chương 233: Buổi họp sáng",
+      "file": "chapters/0233.json"
+    },
+    {
+      "number": 234,
+      "title": "Chương 234: Nhận nuôi một chú mèo",
+      "file": "chapters/0234.json"
+    },
+    {
+      "number": 235,
+      "title": "Chương 235: Kẻ xâm nhập mạng",
+      "file": "chapters/0235.json"
+    },
+    {
+      "number": 236,
+      "title": "Chương 236: Người anh tốt",
+      "file": "chapters/0236.json"
+    },
+    {
+      "number": 237,
+      "title": "Chương 237: Trinh sát binh",
+      "file": "chapters/0237.json"
+    },
+    {
+      "number": 238,
+      "title": "Chương 238: Đến thăm và chỉ đạo",
+      "file": "chapters/0238.json"
+    },
+    {
+      "number": 239,
+      "title": "Chương 239: Tiết lộ",
+      "file": "chapters/0239.json"
+    },
+    {
+      "number": 240,
+      "title": "Chương 240: Mục tiêu, Trang viên Vân Khuyết",
+      "file": "chapters/0240.json"
     }
   ]
 }
