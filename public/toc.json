@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "01:26 04/12/2026",
-  "version_ts": 1796322380,
-  "total_chapters": 609,
+  "updated_at": "01:58 04/12/2026",
+  "version_ts": 1796324289,
+  "total_chapters": 669,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -3053,6 +3053,306 @@
       "number": 609,
       "title": "Chương 609: Ngưng luyện hư không",
       "file": "chapters/0609.json"
+    },
+    {
+      "number": 610,
+      "title": "Chương 610: Sư tử vồ thỏ",
+      "file": "chapters/0610.json"
+    },
+    {
+      "number": 611,
+      "title": "Chương 611: Vây quét Thực Nguyệt",
+      "file": "chapters/0611.json"
+    },
+    {
+      "number": 612,
+      "title": "Chương 612: Siêu điện từ pháo",
+      "file": "chapters/0612.json"
+    },
+    {
+      "number": 613,
+      "title": "Chương 613: Triều Hổ",
+      "file": "chapters/0613.json"
+    },
+    {
+      "number": 614,
+      "title": "Chương 614: Liêm Dìu",
+      "file": "chapters/0614.json"
+    },
+    {
+      "number": 615,
+      "title": "Chương 615: Toàn diệt",
+      "file": "chapters/0615.json"
+    },
+    {
+      "number": 616,
+      "title": "Chương 616: Cục diện chiến đấu khó tin",
+      "file": "chapters/0616.json"
+    },
+    {
+      "number": 617,
+      "title": "Chương 617: Sự kỳ quái của thành phố Thiên Hải",
+      "file": "chapters/0617.json"
+    },
+    {
+      "number": 618,
+      "title": "Chương 618: Triệu tập",
+      "file": "chapters/0618.json"
+    },
+    {
+      "number": 619,
+      "title": "Chương 619: Nghi vấn của Lương Duyệt",
+      "file": "chapters/0619.json"
+    },
+    {
+      "number": 620,
+      "title": "Chương 620: Một tiếng",
+      "file": "chapters/0620.json"
+    },
+    {
+      "number": 621,
+      "title": "Chương 621: Nghi vân",
+      "file": "chapters/0621.json"
+    },
+    {
+      "number": 622,
+      "title": "Chương 622: Sự khiêu khích của Phượng Hoàng Viện",
+      "file": "chapters/0622.json"
+    },
+    {
+      "number": 623,
+      "title": "Chương 623: Hội nghị cao cấp",
+      "file": "chapters/0623.json"
+    },
+    {
+      "number": 624,
+      "title": "Chương 624: Sống chung một phòng",
+      "file": "chapters/0624.json"
+    },
+    {
+      "number": 625,
+      "title": "Chương 625: Tim đập thình thịch",
+      "file": "chapters/0625.json"
+    },
+    {
+      "number": 626,
+      "title": "Chương 626: Cặp đôi kỳ lạ",
+      "file": "chapters/0626.json"
+    },
+    {
+      "number": 627,
+      "title": "Chương 627: Vẫn là mở họp",
+      "file": "chapters/0627.json"
+    },
+    {
+      "number": 628,
+      "title": "Chương 628: Phái Đổ bộ",
+      "file": "chapters/0628.json"
+    },
+    {
+      "number": 629,
+      "title": "Chương 629: Mười Ba Người Trực Nguyệt",
+      "file": "chapters/0629.json"
+    },
+    {
+      "number": 630,
+      "title": "Chương 630: Đội ba",
+      "file": "chapters/0630.json"
+    },
+    {
+      "number": 631,
+      "title": "Chương 631: Đội ngũ bất hòa",
+      "file": "chapters/0631.json"
+    },
+    {
+      "number": 632,
+      "title": "Chương 632: Vũ công băng",
+      "file": "chapters/0632.json"
+    },
+    {
+      "number": 633,
+      "title": "Chương 633: Quyền lực",
+      "file": "chapters/0633.json"
+    },
+    {
+      "number": 634,
+      "title": "Chương 634: Tài liệu nghiên cứu",
+      "file": "chapters/0634.json"
+    },
+    {
+      "number": 635,
+      "title": "Chương 635: Tác chiến tuyến ba",
+      "file": "chapters/0635.json"
+    },
+    {
+      "number": 636,
+      "title": "Chương 636: Giang Ninh thị thất thủ",
+      "file": "chapters/0636.json"
+    },
+    {
+      "number": 637,
+      "title": "Chương 637: Ta nói vài lời",
+      "file": "chapters/0637.json"
+    },
+    {
+      "number": 638,
+      "title": "Chương 638: Động viên lần cuối",
+      "file": "chapters/0638.json"
+    },
+    {
+      "number": 639,
+      "title": "Chương 639: Định vào lúc nửa đêm",
+      "file": "chapters/0639.json"
+    },
+    {
+      "number": 640,
+      "title": "Chương 640: Lĩnh vực khí",
+      "file": "chapters/0640.json"
+    },
+    {
+      "number": 641,
+      "title": "Chương 641: Hữu quốc hữu gia, thất phu hữu trách",
+      "file": "chapters/0641.json"
+    },
+    {
+      "number": 642,
+      "title": "Chương 642: Trực thăng vũ trang",
+      "file": "chapters/0642.json"
+    },
+    {
+      "number": 643,
+      "title": "Chương 643: Xuất kích",
+      "file": "chapters/0643.json"
+    },
+    {
+      "number": 644,
+      "title": "Chương 644: Biển lửa",
+      "file": "chapters/0644.json"
+    },
+    {
+      "number": 645,
+      "title": "Chương 645: Hồn Thú",
+      "file": "chapters/0645.json"
+    },
+    {
+      "number": 646,
+      "title": "Chương 646: Trận chiến, bắt đầu!",
+      "file": "chapters/0646.json"
+    },
+    {
+      "number": 647,
+      "title": "Chương 647: Đối thủ của các ngươi chỉ có một",
+      "file": "chapters/0647.json"
+    },
+    {
+      "number": 648,
+      "title": "Chương 648: Vô pháp dự tri",
+      "file": "chapters/0648.json"
+    },
+    {
+      "number": 649,
+      "title": "Chương 649: Phân thân",
+      "file": "chapters/0649.json"
+    },
+    {
+      "number": 650,
+      "title": "Chương 650: Địa hành tiên",
+      "file": "chapters/0650.json"
+    },
+    {
+      "number": 651,
+      "title": "Chương 651: Hạ Linh Linh",
+      "file": "chapters/0651.json"
+    },
+    {
+      "number": 652,
+      "title": "Chương 652: Chơi chữ \"ổn định là trên hết\"",
+      "file": "chapters/0652.json"
+    },
+    {
+      "number": 653,
+      "title": "Chương 653: Chia tay",
+      "file": "chapters/0653.json"
+    },
+    {
+      "number": 654,
+      "title": "Chương 654: Tiểu đội Thiên神, xuất trận!",
+      "file": "chapters/0654.json"
+    },
+    {
+      "number": 655,
+      "title": "Chương 655: Cương thi",
+      "file": "chapters/0655.json"
+    },
+    {
+      "number": 656,
+      "title": "Chương 656: Bách Bộ Thần Quyền",
+      "file": "chapters/0656.json"
+    },
+    {
+      "number": 657,
+      "title": "Chương 657: Mồi nhử",
+      "file": "chapters/0657.json"
+    },
+    {
+      "number": 658,
+      "title": "Chương 658: Lưỡng đoạn",
+      "file": "chapters/0658.json"
+    },
+    {
+      "number": 659,
+      "title": "Chương 659: Quẻ tượng biến mất",
+      "file": "chapters/0659.json"
+    },
+    {
+      "number": 660,
+      "title": "Chương 660: Truy sát",
+      "file": "chapters/0660.json"
+    },
+    {
+      "number": 661,
+      "title": "Chương 661: Tác chiến trong điểm chỉ huy chớp nhoáng",
+      "file": "chapters/0661.json"
+    },
+    {
+      "number": 662,
+      "title": "Chương 662: Khiến tất cả mọi người bất ngờ",
+      "file": "chapters/0662.json"
+    },
+    {
+      "number": 663,
+      "title": "Chương 663: Vương gặp vương",
+      "file": "chapters/0663.json"
+    },
+    {
+      "number": 664,
+      "title": "Chương 664: Tuyết Phiêu Nhân间",
+      "file": "chapters/0664.json"
+    },
+    {
+      "number": 665,
+      "title": "Chương 665: Tuyết Sơn Lôi Điện Chuẩn",
+      "file": "chapters/0665.json"
+    },
+    {
+      "number": 666,
+      "title": "Chương 666: Đạo của sức mạnh",
+      "file": "chapters/0666.json"
+    },
+    {
+      "number": 667,
+      "title": "Chương 667: Liêu Hồng Lôi đối đầu Thần Cung Tự Thành一郎",
+      "file": "chapters/0667.json"
+    },
+    {
+      "number": 668,
+      "title": "Chương 668: Hạt nhân chú thuật",
+      "file": "chapters/0668.json"
+    },
+    {
+      "number": 669,
+      "title": "Chương 669: Ngươi đã chết",
+      "file": "chapters/0669.json"
     }
   ]
 }
