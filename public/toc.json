@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "01:58 04/12/2026",
-  "version_ts": 1796324289,
-  "total_chapters": 669,
+  "updated_at": "02:10 04/12/2026",
+  "version_ts": 1796325059,
+  "total_chapters": 695,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -3353,6 +3353,136 @@
       "number": 669,
       "title": "Chương 669: Ngươi đã chết",
       "file": "chapters/0669.json"
+    },
+    {
+      "number": 670,
+      "title": "Chương 670: Bọ ngựa bắt ve, chim sẻ chau sau",
+      "file": "chapters/0670.json"
+    },
+    {
+      "number": 671,
+      "title": "Chương 671: Dọa lui",
+      "file": "chapters/0671.json"
+    },
+    {
+      "number": 672,
+      "title": "Chương 672: Tứ sát thu quan",
+      "file": "chapters/0672.json"
+    },
+    {
+      "number": 673,
+      "title": "Chương 673: Khải Hoàn Quang Minh",
+      "file": "chapters/0673.json"
+    },
+    {
+      "number": 674,
+      "title": "Chương 674: Bất tử",
+      "file": "chapters/0674.json"
+    },
+    {
+      "number": 675,
+      "title": "Chương 675: Đại Tu Di Huyễn Cảnh",
+      "file": "chapters/0675.json"
+    },
+    {
+      "number": 676,
+      "title": "Chương 676: Minh ngộ",
+      "file": "chapters/0676.json"
+    },
+    {
+      "number": 677,
+      "title": "Chương 677: Thảm liệt",
+      "file": "chapters/0677.json"
+    },
+    {
+      "number": 678,
+      "title": "Chương 678: Ái Tình Tử Thần",
+      "file": "chapters/0678.json"
+    },
+    {
+      "number": 679,
+      "title": "Chương 679: Duy trì cục diện",
+      "file": "chapters/0679.json"
+    },
+    {
+      "number": 680,
+      "title": "Chương 680: Thẻ tích điểm",
+      "file": "chapters/0680.json"
+    },
+    {
+      "number": 681,
+      "title": "Chương 681: Biệt thự độc lập",
+      "file": "chapters/0681.json"
+    },
+    {
+      "number": 682,
+      "title": "Chương 682: Trò chơi nguy hiểm",
+      "file": "chapters/0682.json"
+    },
+    {
+      "number": 683,
+      "title": "Chương 683: Hy vọng duy nhất",
+      "file": "chapters/0683.json"
+    },
+    {
+      "number": 684,
+      "title": "Chương 684: Cục diện bất ổn",
+      "file": "chapters/0684.json"
+    },
+    {
+      "number": 685,
+      "title": "Chương 685: Không ở trong luân hồi",
+      "file": "chapters/0685.json"
+    },
+    {
+      "number": 686,
+      "title": "Chương 686: Thiên Cẩu",
+      "file": "chapters/0686.json"
+    },
+    {
+      "number": 687,
+      "title": "Chương 687: Chỉ muốn nằm lì",
+      "file": "chapters/0687.json"
+    },
+    {
+      "number": 688,
+      "title": "Chương 688: Thuốc gen",
+      "file": "chapters/0688.json"
+    },
+    {
+      "number": 689,
+      "title": "Chương 689: Đổi lấy",
+      "file": "chapters/0689.json"
+    },
+    {
+      "number": 690,
+      "title": "Chương 690: Luân Hồi Tiểu Đội",
+      "file": "chapters/0690.json"
+    },
+    {
+      "number": 691,
+      "title": "Chương 691: Cao Trường Không",
+      "file": "chapters/0691.json"
+    },
+    {
+      "number": 692,
+      "title": "Chương 692: Sơ hội",
+      "file": "chapters/0692.json"
+    },
+    {
+      "number": 693,
+      "title": "Chương 693: Sự cân bằng",
+      "file": "chapters/0693.json"
+    },
+    {
+      "number": 694,
+      "title": "Chương 694: Chỉ cần giá cả công đạo",
+      "file": "chapters/0694.json"
+    },
+    {
+      "number": 695,
+      "title": "Chương 695: Hân Hân giác ngộ",
+      "file": "chapters/0695.json"
     }
   ]
 }
