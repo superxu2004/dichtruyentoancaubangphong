@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "13:28 03/12/2026",
-  "version_ts": 1796279309,
-  "total_chapters": 349,
+  "updated_at": "13:33 03/12/2026",
+  "version_ts": 1796279626,
+  "total_chapters": 358,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -1753,6 +1753,51 @@
       "number": 349,
       "title": "Chương 349: Chờ đợi một chữ duyên",
       "file": "chapters/0349.json"
+    },
+    {
+      "number": 350,
+      "title": "Chương 350: Bất ngờ không?",
+      "file": "chapters/0350.json"
+    },
+    {
+      "number": 351,
+      "title": "Chương 351: Lương Duyệt sụp đổ",
+      "file": "chapters/0351.json"
+    },
+    {
+      "number": 352,
+      "title": "Chương 352: Chấp niệm của Lương Duyệt",
+      "file": "chapters/0352.json"
+    },
+    {
+      "number": 353,
+      "title": "Chương 353: Ra ngoài tìm kiếm vật liệu xây dựng",
+      "file": "chapters/0353.json"
+    },
+    {
+      "number": 354,
+      "title": "Chương 354: Xâm nhập",
+      "file": "chapters/0354.json"
+    },
+    {
+      "number": 355,
+      "title": "Chương 355: Căn cứ Dương Thịnh",
+      "file": "chapters/0355.json"
+    },
+    {
+      "number": 356,
+      "title": "Chương 356: Cỗ xe không thể dừng lại",
+      "file": "chapters/0356.json"
+    },
+    {
+      "number": 357,
+      "title": "Chương 357: Tuyến phòng thủ hỏa lực",
+      "file": "chapters/0357.json"
+    },
+    {
+      "number": 358,
+      "title": "Chương 358: Điện thoại vệ tinh",
+      "file": "chapters/0358.json"
     }
   ]
 }
