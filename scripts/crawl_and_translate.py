@@ -51,15 +51,15 @@ def parse_dir(html, url, bid):
     soup = BeautifulSoup(html, "html.parser")
     el = soup.select_one("h1, .title, .book-title, title")
     title = re.sub(r"[-_|｜].*$", "", el.get_text(strip=True)).strip() if el else ""
-    pat = re.compile(rf"/{re.escape(bid)}/(\d+)(?:_(\d+))?\.html$")
+    p1 = re.compile(rf"/{re.escape(bid)}/\d+_\d+\.html$")
+    p2 = re.compile(rf"/{re.escape(bid)}/\d+\.html$")
     box = soup.select_one("ul.all, .chaplist, .listmain") or soup
-    for root in (box, soup):
+    for root, pat in ((box, p1), (soup, p1), (box, p2), (soup, p2)):
         chaps, seen = [], set()
         for a in root.find_all("a", href=True):
             u = urljoin(url, a["href"].strip()).split("#")[0].split("?")[0]
-            m = pat.search(u)
-            if m and m.group(1) not in seen:
-                seen.add(m.group(1))
+            if pat.search(u) and u not in seen:
+                seen.add(u)
                 chaps.append({"url": u, "title": a.get_text(strip=True)})
         if len(chaps) >= 2:
             return title, chaps
@@ -79,21 +79,21 @@ def get_paras(soup):
     return [x.strip() for x in lines if len(x.strip()) > 1 and not JUNK.search(x)]
 
 
-def next_part(html, soup, cur, bid, cid, idx, total, prefix, visited, known):
-    pat = re.compile(rf"^/{re.escape(bid)}/{re.escape(cid)}(?:[_-](\d+))?\.html$")
+def next_part(html, soup, cur, bid, stem_path, fname, idx, total, stem_url, visited, known):
+    sub_pat = re.compile(rf"^{re.escape(stem_path)}[_-](\d+)\.html$")
     cands = []
     for t in soup.find_all(["a", "link"], href=True):
         h = t["href"].strip()
         if h and not h.startswith("javascript:"):
             u = urljoin(cur, h).split("#")[0].split("?")[0]
             p = urlparse(u).path
-            m = pat.match(p)
+            m = sub_pat.match(p)
             if m and p not in visited:
-                cands.append((int(m.group(1) or 1), u))
-    for rh, ps in re.findall(rf"['\"]([^'\"\s]*?{re.escape(cid)}[_-](\d+)\.html)['\"]", html):
+                cands.append((int(m.group(1)), u))
+    for rh, ps in re.findall(rf"['\"]([^'\"\s]*?{re.escape(fname)}[_-](\d+)\.html)['\"]", html):
         u = urljoin(cur, rh).split("#")[0].split("?")[0]
         p = urlparse(u).path
-        if p not in visited and pat.match(p):
+        if p not in visited and sub_pat.match(p):
             cands.append((int(ps), u))
     if cands:
         cands.sort()
@@ -103,22 +103,23 @@ def next_part(html, soup, cur, bid, cid, idx, total, prefix, visited, known):
         return cands[0][1]
     for a in soup.find_all("a", href=True):
         rel = " ".join(a.get("rel") or []).lower()
-        if "next" in rel or re.search(r"下一[頁页部分]|下[頁页]|繼續閱讀|继续阅读", a.get_text(strip=True)):
+        txt = a.get_text(strip=True)
+        if "next" in rel or re.search(r"下一[頁页章]|下[頁页]|繼續閱讀|继续阅读", txt):
             u = urljoin(cur, a["href"].strip()).split("#")[0].split("?")[0]
             p = urlparse(u).path
-            if p and p not in visited and p not in known and not p.endswith(("/dir", "/")):
+            if p.startswith(f"/{bid}/") and p.endswith(".html") and p not in visited and p not in known:
                 return u
     if idx < total:
-        u = f"{prefix}_{idx + 1}.html"
+        u = f"{stem_url}_{idx + 1}.html"
         if urlparse(u).path not in visited:
             return u
     return None
 
 
 def fetch_chap(f, first_url, fb_title, bid, known):
-    m = re.search(rf"/{re.escape(bid)}/(\d+)", first_url)
-    cid = m.group(1) if m else ""
-    prefix = re.sub(r"(_\d+)?\.html$", "", first_url)
+    stem_url = re.sub(r"\.html$", "", first_url)
+    stem_path = urlparse(stem_url).path
+    fname = stem_path.rsplit("/", 1)[-1]
     title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", fb_title).strip()
     cur, ref, paras, visited, idx, total = first_url, f"https://www.novel543.com/{bid}/dir", [], set(), 1, 1
     while cur and idx <= 15:
@@ -146,7 +147,7 @@ def fetch_chap(f, first_url, fb_title, bid, known):
         if idx > 1 and not p:
             break
         paras.extend(p)
-        nxt = next_part(html, soup, cur, bid, cid, idx, total, prefix, visited, known)
+        nxt = next_part(html, soup, cur, bid, stem_path, fname, idx, total, stem_url, visited, known)
         if not nxt:
             break
         ref, cur, idx = cur, nxt, idx + 1
@@ -163,7 +164,7 @@ class Translator:
         self.model = self.models[0]
 
     def _models(self):
-        skip = ("embedding", "imagen", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research")
+        skip = ("embedding", "imagen", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma")
         found = []
         try:
             for m in self.c.models.list():
@@ -173,20 +174,24 @@ class Translator:
                     found.append(n)
         except Exception:
             pass
-        sc = lambda x: 0 if "hydrogen" in x.lower() else 1 if "3.5-flash" in x.lower() else 2 if "3-flash" in x.lower() else 3 if "flash" in x.lower() else 4
-        cands = list(dict.fromkeys(sorted(found, key=sc) + ["hydrogen", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3-flash-preview"]))
+        def sc(x):
+            l = x.lower()
+            return 0 if "flash-lite" in l else 1 if ("2.5-flash" in l or "3-flash" in l) else 2 if "flash" in l else 3
+        cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"]))[:8]
         ok, bak = [], []
         for c in cands:
             try:
                 r = self.c.models.generate_content(model=c, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
                 if r and (r.text or "").strip():
                     ok.append(c)
+                    if len(ok) >= 2:
+                        break
             except Exception as e:
                 if any(k in str(e).lower() for k in ("503", "unavailable", "high demand")):
                     bak.append(c)
         res = ok + [m for m in bak if m not in ok]
         if not res:
-            raise RuntimeError("Không có model khả dụng.")
+            raise RuntimeError(f"Không có model khả dụng trong {cands}")
         print(f"[Model] Chính: {res[0]} | Dự phòng: {res[1:]}")
         return res
 
@@ -268,11 +273,13 @@ def main():
     st.setdefault("last_context", "")
     CHAPS.mkdir(parents=True, exist_ok=True)
     tr = Translator(os.environ["GEMINI_API_KEY"].strip(), glos)
-    quota_hit, done = False, 0
+    quota_hit, done, pending, rem = False, 0, [], 0
 
     with Fetcher() as f:
         r_book, all_ch = parse_dir(f.get(args.url), args.url, bid)
         print(f"Truyện: '{r_book}' | Tổng chương: {len(all_ch)}")
+        if not all_ch:
+            raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
         if not META.exists():
             vb = tr.ask(f"Dịch tên tiểu thuyết này sang tiếng Việt (chỉ trả về tên):\n\n{r_book}", temp=0.2).splitlines()[0].strip() if r_book else f"Truyện {bid}"
             META.write_text(json.dumps({"id": f"novel543-{bid}", "title": vb, "author": "Đang cập nhật", "description": f"Bản dịch tự động từ {args.url}", "source_url": args.url}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -303,6 +310,8 @@ def main():
 
     if done > 0:
         subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
+    elif pending:
+        raise RuntimeError("Không dịch được chương nào trong lượt này (xem log phía trên).")
     if rem > 0 and not quota_hit and args.limit > 5:
         FLAG.write_text(str(rem), encoding="utf-8")
 
