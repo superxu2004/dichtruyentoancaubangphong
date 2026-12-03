@@ -4,15 +4,20 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "11:47 03/12/2026",
-  "version_ts": 1796273237,
-  "total_chapters": 1,
+  "updated_at": "11:54 03/12/2026",
+  "version_ts": 1796273652,
+  "total_chapters": 2,
   "epub_url": "truyen.epub",
   "chapters": [
     {
       "number": 1,
       "title": "Chương 3305: Mầm mống tai họa của Chứng cứ Bá Vương (2)",
       "file": "chapters/0001.json"
+    },
+    {
+      "number": 2,
+      "title": "Chương 1: Sau ngày tận thế, ta đã trọng sinh",
+      "file": "chapters/0002.json"
     }
   ]
 }
