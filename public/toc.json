@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "03:23 05/12/2026",
-  "version_ts": 1796415831,
-  "total_chapters": 1850,
+  "updated_at": "03:29 05/12/2026",
+  "version_ts": 1796416164,
+  "total_chapters": 1855,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9258,6 +9258,31 @@
       "number": 1850,
       "title": "Chương 1850: Tích huyết trùng sinh",
       "file": "chapters/1850.json"
+    },
+    {
+      "number": 1851,
+      "title": "Chương 1851: Giết không chết? Ngươi thảm rồi",
+      "file": "chapters/1851.json"
+    },
+    {
+      "number": 1852,
+      "title": "Chương 1852: Màn ảo thuật hat-trick",
+      "file": "chapters/1852.json"
+    },
+    {
+      "number": 1853,
+      "title": "Chương 1853: Tàng hồn",
+      "file": "chapters/1853.json"
+    },
+    {
+      "number": 1854,
+      "title": "Chương 1854: Sự trả thù của Đặng的神通 (Sự trả thù của lão Đặng)",
+      "file": "chapters/1854.json"
+    },
+    {
+      "number": 1855,
+      "title": "Chương 1855: Mực nhuộm tầng mây",
+      "file": "chapters/1855.json"
     }
   ]
 }
