@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "01:43 05/12/2026",
-  "version_ts": 1796409789,
-  "total_chapters": 1608,
+  "updated_at": "01:56 05/12/2026",
+  "version_ts": 1796410606,
+  "total_chapters": 1668,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -8048,6 +8048,306 @@
       "number": 1608,
       "title": "Chương 1608: Chưởng Ngự Vũ Trang",
       "file": "chapters/1608.json"
+    },
+    {
+      "number": 1609,
+      "title": "Chương 1607: Đợi đã lâu",
+      "file": "chapters/1609.json"
+    },
+    {
+      "number": 1610,
+      "title": "Chương 1608: Súng bắn tỉa phòng thủ thành phố",
+      "file": "chapters/1610.json"
+    },
+    {
+      "number": 1611,
+      "title": "Chương 1611: Một phát bắn tỉa",
+      "file": "chapters/1611.json"
+    },
+    {
+      "number": 1612,
+      "title": "Chương 1612: Dẫn động lôi đình",
+      "file": "chapters/1612.json"
+    },
+    {
+      "number": 1613,
+      "title": "Chương 1613: Trận chiến bảo vệ thành Thiên Hải",
+      "file": "chapters/1613.json"
+    },
+    {
+      "number": 1614,
+      "title": "Chương 1612: Phòng ngừa chu đáo",
+      "file": "chapters/1614.json"
+    },
+    {
+      "number": 1615,
+      "title": "Chương 1613: Đế quốc Ô Loan",
+      "file": "chapters/1615.json"
+    },
+    {
+      "number": 1616,
+      "title": "Chương 1616: Sự sợ hãi của Ngân Giáp",
+      "file": "chapters/1616.json"
+    },
+    {
+      "number": 1617,
+      "title": "Chương 1615: Hắc khí",
+      "file": "chapters/1617.json"
+    },
+    {
+      "number": 1618,
+      "title": "Chương 1618: Vây quét Ngân Giáp",
+      "file": "chapters/1618.json"
+    },
+    {
+      "number": 1619,
+      "title": "Chương 1619: Chiến cuộc nguy cấp",
+      "file": "chapters/1619.json"
+    },
+    {
+      "number": 1620,
+      "title": "Chương 1620: Thanh Long đối đầu Hắc Bạch Thống Lĩnh",
+      "file": "chapters/1620.json"
+    },
+    {
+      "number": 1621,
+      "title": "Chương 1619: Ai không phải là thiên tài?",
+      "file": "chapters/1621.json"
+    },
+    {
+      "number": 1622,
+      "title": "Chương 1620: Quân Đạo Sát Quyền",
+      "file": "chapters/1622.json"
+    },
+    {
+      "number": 1623,
+      "title": "Chương 1623: Tuyệt Địa Thiên Thông",
+      "file": "chapters/1623.json"
+    },
+    {
+      "number": 1624,
+      "title": "Chương 1622: Rút quân",
+      "file": "chapters/1624.json"
+    },
+    {
+      "number": 1625,
+      "title": "Chương 1625: Thiên thời địa lợi",
+      "file": "chapters/1625.json"
+    },
+    {
+      "number": 1626,
+      "title": "Chương 1624: Thiên Lang Tinh",
+      "file": "chapters/1626.json"
+    },
+    {
+      "number": 1627,
+      "title": "Chương 1627: Tránh né mũi nhọn",
+      "file": "chapters/1627.json"
+    },
+    {
+      "number": 1628,
+      "title": "Chương 1626: Xi Vưu",
+      "file": "chapters/1628.json"
+    },
+    {
+      "number": 1629,
+      "title": "Chương 1627: Bên bờ vực diệt vong",
+      "file": "chapters/1629.json"
+    },
+    {
+      "number": 1630,
+      "title": "Chương 1630: Chiến báo",
+      "file": "chapters/1630.json"
+    },
+    {
+      "number": 1631,
+      "title": "Chương 1629: Không thể nào, tuyệt đối không thể nào!",
+      "file": "chapters/1631.json"
+    },
+    {
+      "number": 1632,
+      "title": "Chương 1630: Áp lực",
+      "file": "chapters/1632.json"
+    },
+    {
+      "number": 1633,
+      "title": "Chương 1633: Chạy trốn là sự chuẩn bị tất yếu",
+      "file": "chapters/1633.json"
+    },
+    {
+      "number": 1634,
+      "title": "Chương 1634: Không liên quan",
+      "file": "chapters/1634.json"
+    },
+    {
+      "number": 1635,
+      "title": "Chương 1635: Thiên Tiệp Tinh",
+      "file": "chapters/1635.json"
+    },
+    {
+      "number": 1636,
+      "title": "Chương 1636: Cầu viện toàn cầu",
+      "file": "chapters/1636.json"
+    },
+    {
+      "number": 1637,
+      "title": "Chương 1637: Chúng Thần Điện",
+      "file": "chapters/1637.json"
+    },
+    {
+      "number": 1638,
+      "title": "Chương 1636: Quân Chính Giáo Đình",
+      "file": "chapters/1638.json"
+    },
+    {
+      "number": 1639,
+      "title": "Chương 1637: Đồng",
+      "file": "chapters/1639.json"
+    },
+    {
+      "number": 1640,
+      "title": "Chương 1638: Món quà của tổ chức Đồng",
+      "file": "chapters/1640.json"
+    },
+    {
+      "number": 1641,
+      "title": "Chương 1639: Kiếm trong cây tiến hóa",
+      "file": "chapters/1641.json"
+    },
+    {
+      "number": 1642,
+      "title": "Chương 1640: Năng lực của Lý Kiếm",
+      "file": "chapters/1642.json"
+    },
+    {
+      "number": 1643,
+      "title": "Chương 1641: Các bên tiếp viện",
+      "file": "chapters/1643.json"
+    },
+    {
+      "number": 1644,
+      "title": "Chương 1644: Chia sẻ công nghệ vũ khí",
+      "file": "chapters/1644.json"
+    },
+    {
+      "number": 1645,
+      "title": "Chương 1643: Nghi thức nhập hội",
+      "file": "chapters/1645.json"
+    },
+    {
+      "number": 1646,
+      "title": "Chương 1646: Đón người",
+      "file": "chapters/1646.json"
+    },
+    {
+      "number": 1647,
+      "title": "Chương 1645: Tam Thập Lục Thiên Cương cùng xuất hiện",
+      "file": "chapters/1647.json"
+    },
+    {
+      "number": 1648,
+      "title": "Chương 1646: Sự giằng xé của Từ béo",
+      "file": "chapters/1648.json"
+    },
+    {
+      "number": 1649,
+      "title": "Chương 1649: Newton",
+      "file": "chapters/1649.json"
+    },
+    {
+      "number": 1650,
+      "title": "Chương 1648: Nước hoa",
+      "file": "chapters/1650.json"
+    },
+    {
+      "number": 1651,
+      "title": "Chương 1651: Ếch [Ngoại truyện]",
+      "file": "chapters/1651.json"
+    },
+    {
+      "number": 1652,
+      "title": "Chương 1652: Mượn đầu ngươi dùng một chút",
+      "file": "chapters/1652.json"
+    },
+    {
+      "number": 1653,
+      "title": "Chương 1651: Kẻ nằm vùng ở Thịnh Kinh",
+      "file": "chapters/1653.json"
+    },
+    {
+      "number": 1654,
+      "title": "Chương 1652: Tấn công thành Thịnh Kinh",
+      "file": "chapters/1654.json"
+    },
+    {
+      "number": 1655,
+      "title": "Chương 1655: U Ảnh Diệt Đường",
+      "file": "chapters/1655.json"
+    },
+    {
+      "number": 1656,
+      "title": "Chương 1654: Lĩnh vực Địa Thần",
+      "file": "chapters/1656.json"
+    },
+    {
+      "number": 1657,
+      "title": "Chương 1655: Vô Thường đòi mạng",
+      "file": "chapters/1657.json"
+    },
+    {
+      "number": 1658,
+      "title": "Chương 1656: Tận cùng luân hồi",
+      "file": "chapters/1658.json"
+    },
+    {
+      "number": 1659,
+      "title": "Chương 1657: Địa Ngục Đạo",
+      "file": "chapters/1659.json"
+    },
+    {
+      "number": 1660,
+      "title": "Chương 1660: Chung quyết",
+      "file": "chapters/1660.json"
+    },
+    {
+      "number": 1661,
+      "title": "Chương 1659: Nguy cơ mất nước",
+      "file": "chapters/1661.json"
+    },
+    {
+      "number": 1662,
+      "title": "Chương 1662: Đại Long Miêu có lời muốn nói",
+      "file": "chapters/1662.json"
+    },
+    {
+      "number": 1663,
+      "title": "Chương 1661: Thông tin về tộc Ô Loan",
+      "file": "chapters/1663.json"
+    },
+    {
+      "number": 1664,
+      "title": "Chương 1662: Môi trường",
+      "file": "chapters/1664.json"
+    },
+    {
+      "number": 1665,
+      "title": "Chương 1663: Lão già",
+      "file": "chapters/1665.json"
+    },
+    {
+      "number": 1666,
+      "title": "Chương 1664: Viện quân đến nơi",
+      "file": "chapters/1666.json"
+    },
+    {
+      "number": 1667,
+      "title": "Chương 1665: Bồn địa đất đỏ",
+      "file": "chapters/1667.json"
+    },
+    {
+      "number": 1668,
+      "title": "Chương 1666: Điều binh khiển tướng",
+      "file": "chapters/1668.json"
     }
   ]
 }
