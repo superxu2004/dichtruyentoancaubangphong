@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "10:38 04/12/2026",
-  "version_ts": 1796355528,
-  "total_chapters": 755,
+  "updated_at": "10:54 04/12/2026",
+  "version_ts": 1796356495,
+  "total_chapters": 815,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -3783,6 +3783,306 @@
       "number": 755,
       "title": "Chương 755: Ngươi thật khó giết làm sao",
       "file": "chapters/0755.json"
+    },
+    {
+      "number": 756,
+      "title": "Chương 756: Cao thủ ở phía sau",
+      "file": "chapters/0756.json"
+    },
+    {
+      "number": 757,
+      "title": "Chương 757: Thiên sứ dục vọng",
+      "file": "chapters/0757.json"
+    },
+    {
+      "number": 758,
+      "title": "Chương 758: Mãnh thú thoát lồng",
+      "file": "chapters/0758.json"
+    },
+    {
+      "number": 759,
+      "title": "Chương 759: Nhân gian thất cách",
+      "file": "chapters/0759.json"
+    },
+    {
+      "number": 760,
+      "title": "Chương 760: Sự kết thúc của Thực Nguyệt",
+      "file": "chapters/0760.json"
+    },
+    {
+      "number": 761,
+      "title": "Chương 761: Chưa từng có ai sinh ra đã ở trên cao",
+      "file": "chapters/0761.json"
+    },
+    {
+      "number": 762,
+      "title": "Chương 762: Revolution",
+      "file": "chapters/0762.json"
+    },
+    {
+      "number": 763,
+      "title": "Chương 763: Sát hướng trung tâm chỉ huy [Thêm chương 1]",
+      "file": "chapters/0763.json"
+    },
+    {
+      "number": 764,
+      "title": "Chương 764: Chém nát mọi phòng ngự",
+      "file": "chapters/0764.json"
+    },
+    {
+      "number": 765,
+      "title": "Chương 765: Ngươi đi giết Cao Trường Không đi",
+      "file": "chapters/0765.json"
+    },
+    {
+      "number": 766,
+      "title": "Chương 766: Đại nghĩa và sự giả tạo",
+      "file": "chapters/0766.json"
+    },
+    {
+      "number": 767,
+      "title": "Chương 767: Sự trở về của kẻ truy điệu người chết",
+      "file": "chapters/0767.json"
+    },
+    {
+      "number": 768,
+      "title": "Chương 768: Thức tỉnh năng lực mới",
+      "file": "chapters/0768.json"
+    },
+    {
+      "number": 769,
+      "title": "Chương 769: Vá nồi",
+      "file": "chapters/0769.json"
+    },
+    {
+      "number": 770,
+      "title": "Chương 770: Cứu thế chủ",
+      "file": "chapters/0770.json"
+    },
+    {
+      "number": 771,
+      "title": "Chương 771: Vang vọng thời gian",
+      "file": "chapters/0771.json"
+    },
+    {
+      "number": 772,
+      "title": "Chương 772: Đại Diệt Yên La",
+      "file": "chapters/0772.json"
+    },
+    {
+      "number": 773,
+      "title": "Chương 773: Máy chém địa ngục",
+      "file": "chapters/0773.json"
+    },
+    {
+      "number": 774,
+      "title": "Chương 774: Môi giới",
+      "file": "chapters/0774.json"
+    },
+    {
+      "number": 775,
+      "title": "Chương 775: Thanh trừng",
+      "file": "chapters/0775.json"
+    },
+    {
+      "number": 776,
+      "title": "Chương 776: Thần tượng",
+      "file": "chapters/0776.json"
+    },
+    {
+      "number": 777,
+      "title": "Chương 777: Đối thoại với Chu Chính",
+      "file": "chapters/0777.json"
+    },
+    {
+      "number": 778,
+      "title": "Chương 778: Giới hạn kinh người",
+      "file": "chapters/0778.json"
+    },
+    {
+      "number": 779,
+      "title": "Chương 779: Chuẩn bị ra biển du ngoạn",
+      "file": "chapters/0779.json"
+    },
+    {
+      "number": 780,
+      "title": "Chương 780: Bí ẩn của biển sâu",
+      "file": "chapters/0780.json"
+    },
+    {
+      "number": 781,
+      "title": "Chương 781: Quái vật biển",
+      "file": "chapters/0781.json"
+    },
+    {
+      "number": 782,
+      "title": "Chương 782: Những ngày tháng an nhàn",
+      "file": "chapters/0782.json"
+    },
+    {
+      "number": 783,
+      "title": "Chương 783: Giải thích về việc tặng quà và thưởng",
+      "file": "chapters/0783.json"
+    },
+    {
+      "number": 784,
+      "title": "Chương 784: Chu Vân Tước",
+      "file": "chapters/0784.json"
+    },
+    {
+      "number": 785,
+      "title": "Chương 785: Nhiệm vụ mới",
+      "file": "chapters/0785.json"
+    },
+    {
+      "number": 786,
+      "title": "Chương 786: Nguồn gốc của thần",
+      "file": "chapters/0786.json"
+    },
+    {
+      "number": 787,
+      "title": "Chương 787: Kẻ kéo chân",
+      "file": "chapters/0787.json"
+    },
+    {
+      "number": 788,
+      "title": "Chương 788: Sự so sánh đáng sợ nhất",
+      "file": "chapters/0788.json"
+    },
+    {
+      "number": 789,
+      "title": "Chương 788: Chu Vân Tước không tự nhiên",
+      "file": "chapters/0789.json"
+    },
+    {
+      "number": 790,
+      "title": "Chương 789: Chuẩn bị xuất hải",
+      "file": "chapters/0790.json"
+    },
+    {
+      "number": 791,
+      "title": "Chương 791: Thủy lôi",
+      "file": "chapters/0791.json"
+    },
+    {
+      "number": 792,
+      "title": "Chương 792: Hải tặc Nhật Bản",
+      "file": "chapters/0792.json"
+    },
+    {
+      "number": 793,
+      "title": "Chương 792: Hạm đội Đại dương Columbia",
+      "file": "chapters/0793.json"
+    },
+    {
+      "number": 794,
+      "title": "Chương 793: Nước Nam Thác",
+      "file": "chapters/0794.json"
+    },
+    {
+      "number": 795,
+      "title": "Chương 794: Tất cả đều không phải người",
+      "file": "chapters/0795.json"
+    },
+    {
+      "number": 796,
+      "title": "Chương 796: Chính ngươi gọi là thần à?",
+      "file": "chapters/0796.json"
+    },
+    {
+      "number": 797,
+      "title": "Chương 796: Kẻ đạo đức giả",
+      "file": "chapters/0797.json"
+    },
+    {
+      "number": 798,
+      "title": "Chương 798: Chẳng rơi nổi một giọt nước mắt",
+      "file": "chapters/0798.json"
+    },
+    {
+      "number": 799,
+      "title": "Chương 798: Hải quân Mã Lai",
+      "file": "chapters/0799.json"
+    },
+    {
+      "number": 800,
+      "title": "Chương 799: Một không làm thì thôi, đã làm phải làm đến cùng",
+      "file": "chapters/0800.json"
+    },
+    {
+      "number": 801,
+      "title": "Chương 801: Ông nói gà bà nói vịt",
+      "file": "chapters/0801.json"
+    },
+    {
+      "number": 802,
+      "title": "Chương 802: Quái thú biển băng",
+      "file": "chapters/0802.json"
+    },
+    {
+      "number": 803,
+      "title": "Chương 803: Đừng lại gần đây",
+      "file": "chapters/0803.json"
+    },
+    {
+      "number": 804,
+      "title": "Chương 804: Đảo Nham Lưu",
+      "file": "chapters/0804.json"
+    },
+    {
+      "number": 805,
+      "title": "Chương 805: Ngươi sắp chết rồi",
+      "file": "chapters/0805.json"
+    },
+    {
+      "number": 806,
+      "title": "Chương 805: Tuyết Lang 【Chúc mừng Quốc khánh!】",
+      "file": "chapters/0806.json"
+    },
+    {
+      "number": 807,
+      "title": "Chương 806: Những người sống sót trên đảo Nham Lưu",
+      "file": "chapters/0807.json"
+    },
+    {
+      "number": 808,
+      "title": "Chương 808: Tranh chấp của đoàn Nham Lưu",
+      "file": "chapters/0808.json"
+    },
+    {
+      "number": 809,
+      "title": "Chương 809: Bể tắm suối nước nóng",
+      "file": "chapters/0809.json"
+    },
+    {
+      "number": 810,
+      "title": "Chương 810: Tiểu Trương, tôi phải phê bình cậu vài câu",
+      "file": "chapters/0810.json"
+    },
+    {
+      "number": 811,
+      "title": "Chương 811: Nhà máy thực phẩm",
+      "file": "chapters/0811.json"
+    },
+    {
+      "number": 812,
+      "title": "Chương 812: Những người tị nạn",
+      "file": "chapters/0812.json"
+    },
+    {
+      "number": 813,
+      "title": "Chương 812: Quy tắc của ta chính là quy tắc",
+      "file": "chapters/0813.json"
+    },
+    {
+      "number": 814,
+      "title": "Chương 814: Sàng lọc",
+      "file": "chapters/0814.json"
+    },
+    {
+      "number": 815,
+      "title": "Chương 814: Rồng đen cũng là rồng",
+      "file": "chapters/0815.json"
     }
   ]
 }
