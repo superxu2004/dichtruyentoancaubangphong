@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:53 05/12/2026",
-  "version_ts": 1796414021,
-  "total_chapters": 1817,
+  "updated_at": "02:56 05/12/2026",
+  "version_ts": 1796414169,
+  "total_chapters": 1819,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9093,6 +9093,16 @@
       "number": 1817,
       "title": "Chương 1815: Trojan xâm nhập",
       "file": "chapters/1817.json"
+    },
+    {
+      "number": 1818,
+      "title": "Chương 1816: Tòa án thần thánh Rome",
+      "file": "chapters/1818.json"
+    },
+    {
+      "number": 1819,
+      "title": "Chương 1819: Sáu cánh",
+      "file": "chapters/1819.json"
     }
   ]
 }
