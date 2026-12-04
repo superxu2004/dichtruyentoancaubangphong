@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "01:29 05/12/2026",
-  "version_ts": 1796408944,
-  "total_chapters": 1548,
+  "updated_at": "01:43 05/12/2026",
+  "version_ts": 1796409789,
+  "total_chapters": 1608,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -7748,6 +7748,306 @@
       "number": 1548,
       "title": "Chương 1546: Kẻ triệu hồi",
       "file": "chapters/1548.json"
+    },
+    {
+      "number": 1549,
+      "title": "Chương 1549: Quỷ quái",
+      "file": "chapters/1549.json"
+    },
+    {
+      "number": 1550,
+      "title": "Chương 1548: Băng Luân Bạo",
+      "file": "chapters/1550.json"
+    },
+    {
+      "number": 1551,
+      "title": "Chương 1549: Thiên Đĩnh Ám Tinh",
+      "file": "chapters/1551.json"
+    },
+    {
+      "number": 1552,
+      "title": "Chương 1550: Chân · Tuyệt đối phòng ngự",
+      "file": "chapters/1552.json"
+    },
+    {
+      "number": 1553,
+      "title": "Chương 1553: Thiên uy cuồn cuộn",
+      "file": "chapters/1553.json"
+    },
+    {
+      "number": 1554,
+      "title": "Chương 1554: Khí tức quen thuộc",
+      "file": "chapters/1554.json"
+    },
+    {
+      "number": 1555,
+      "title": "Chương 1555: Yêu cầu từ phía Thịnh Kinh",
+      "file": "chapters/1555.json"
+    },
+    {
+      "number": 1556,
+      "title": "Chương 1554: Hóa Ngô Vi Vương",
+      "file": "chapters/1556.json"
+    },
+    {
+      "number": 1557,
+      "title": "Chương 1555: Hội nghị quốc tế",
+      "file": "chapters/1557.json"
+    },
+    {
+      "number": 1558,
+      "title": "Chương 1556: Nỗi lo của Tần Khải Công",
+      "file": "chapters/1558.json"
+    },
+    {
+      "number": 1559,
+      "title": "Chương 1557: Một con rối nhỏ",
+      "file": "chapters/1559.json"
+    },
+    {
+      "number": 1560,
+      "title": "Chương 1558: Cảnh cáo",
+      "file": "chapters/1560.json"
+    },
+    {
+      "number": 1561,
+      "title": "Chương 1559: Trương Dịch phẫn nộ",
+      "file": "chapters/1561.json"
+    },
+    {
+      "number": 1562,
+      "title": "Chương 1562: Thái độ của Trương Dịch",
+      "file": "chapters/1562.json"
+    },
+    {
+      "number": 1563,
+      "title": "Chương 1561: Ta đã đánh giá sai thực lực của hắn",
+      "file": "chapters/1563.json"
+    },
+    {
+      "number": 1564,
+      "title": "Chương 1562: Sự rèn luyện của Cao Thiên Vũ",
+      "file": "chapters/1564.json"
+    },
+    {
+      "number": 1565,
+      "title": "Chương 1565: Càn quét mạch khoáng Nguyên Thạch",
+      "file": "chapters/1565.json"
+    },
+    {
+      "number": 1566,
+      "title": "Chương 1566: Cho Tông Nhạc ta một chút thể diện",
+      "file": "chapters/1566.json"
+    },
+    {
+      "number": 1567,
+      "title": "Chương 1565: Khoảng cách giữa ngươi và ta",
+      "file": "chapters/1567.json"
+    },
+    {
+      "number": 1568,
+      "title": "Chương 1566: Thuyết khách của các đại khu",
+      "file": "chapters/1568.json"
+    },
+    {
+      "number": 1569,
+      "title": "Chương 1567: Khẩu chiến",
+      "file": "chapters/1569.json"
+    },
+    {
+      "number": 1570,
+      "title": "Chương 1568: Từ nhiệm",
+      "file": "chapters/1570.json"
+    },
+    {
+      "number": 1571,
+      "title": "Chương 1569: Kế hoạch Pháo đài Thiên Hải",
+      "file": "chapters/1571.json"
+    },
+    {
+      "number": 1572,
+      "title": "Chương 1570: Đội quân Phục Ảnh",
+      "file": "chapters/1572.json"
+    },
+    {
+      "number": 1573,
+      "title": "Chương 1571: Bài học đầu tiên",
+      "file": "chapters/1573.json"
+    },
+    {
+      "number": 1574,
+      "title": "Chương 1574: Vì vinh quang chí cao",
+      "file": "chapters/1574.json"
+    },
+    {
+      "number": 1575,
+      "title": "Chương 1573: Thu nạp nhân khẩu",
+      "file": "chapters/1575.json"
+    },
+    {
+      "number": 1576,
+      "title": "Chương 1574: Thí nghiệm của bọn họ",
+      "file": "chapters/1576.json"
+    },
+    {
+      "number": 1577,
+      "title": "Chương 1575: Kiểm tra thành quả huấn luyện",
+      "file": "chapters/1577.json"
+    },
+    {
+      "number": 1578,
+      "title": "Chương 1576: Phục Ảnh đối chiến",
+      "file": "chapters/1578.json"
+    },
+    {
+      "number": 1579,
+      "title": "Chương 1577: Kiểm nghiệm lòng trung thành",
+      "file": "chapters/1579.json"
+    },
+    {
+      "number": 1580,
+      "title": "Chương 1578: Kẻ tiềm phục",
+      "file": "chapters/1580.json"
+    },
+    {
+      "number": 1581,
+      "title": "Chương 1581: Kẻ địch mạnh bí ẩn",
+      "file": "chapters/1581.json"
+    },
+    {
+      "number": 1582,
+      "title": "Chương 1582: Vũ khí Thiên Duy",
+      "file": "chapters/1582.json"
+    },
+    {
+      "number": 1583,
+      "title": "Chương 1583: Không phải người",
+      "file": "chapters/1583.json"
+    },
+    {
+      "number": 1584,
+      "title": "Chương 1582: Hắn rốt cuộc là ai?",
+      "file": "chapters/1584.json"
+    },
+    {
+      "number": 1585,
+      "title": "Chương 1585: Nghi vấn về người dưới lòng đất",
+      "file": "chapters/1585.json"
+    },
+    {
+      "number": 1586,
+      "title": "Chương 1586: Cảnh báo cho các đại khu",
+      "file": "chapters/1586.json"
+    },
+    {
+      "number": 1587,
+      "title": "Chương 1585: Nghiêm trận dĩ đãi",
+      "file": "chapters/1587.json"
+    },
+    {
+      "number": 1588,
+      "title": "Chương 1588: Giáp Bạc",
+      "file": "chapters/1588.json"
+    },
+    {
+      "number": 1589,
+      "title": "Chương 1587: Máu tươi",
+      "file": "chapters/1589.json"
+    },
+    {
+      "number": 1590,
+      "title": "Chương 1590: Không chịu nổi một đòn",
+      "file": "chapters/1590.json"
+    },
+    {
+      "number": 1591,
+      "title": "Chương 1589: Sự khinh miệt của chủng tộc thượng đẳng",
+      "file": "chapters/1591.json"
+    },
+    {
+      "number": 1592,
+      "title": "Chương 1592: Huyền Quang Pháo",
+      "file": "chapters/1592.json"
+    },
+    {
+      "number": 1593,
+      "title": "Chương 1591: Vũ khí Thiên Cơ",
+      "file": "chapters/1593.json"
+    },
+    {
+      "number": 1594,
+      "title": "Chương 1594: Cự thú",
+      "file": "chapters/1594.json"
+    },
+    {
+      "number": 1595,
+      "title": "Chương 1595: Càn quét Hạm đội Đại Dương",
+      "file": "chapters/1595.json"
+    },
+    {
+      "number": 1596,
+      "title": "Chương 1596: Sản phẩm thất bại",
+      "file": "chapters/1596.json"
+    },
+    {
+      "number": 1597,
+      "title": "Chương 1597: Tập kích Hoa Tư Quốc",
+      "file": "chapters/1597.json"
+    },
+    {
+      "number": 1598,
+      "title": "Chương 1596: Cự Nhận",
+      "file": "chapters/1598.json"
+    },
+    {
+      "number": 1599,
+      "title": "Chương 1599: Thống lĩnh Hắc Bạch",
+      "file": "chapters/1599.json"
+    },
+    {
+      "number": 1600,
+      "title": "Chương 1598: Quạ Tai Ươ đối đầu Băng Sương Cực Hàn",
+      "file": "chapters/1600.json"
+    },
+    {
+      "number": 1601,
+      "title": "Chương 1599: Phần Thiên",
+      "file": "chapters/1601.json"
+    },
+    {
+      "number": 1602,
+      "title": "Chương 1600: Viện quân",
+      "file": "chapters/1602.json"
+    },
+    {
+      "number": 1603,
+      "title": "Chương 1603: Hắc Đế",
+      "file": "chapters/1603.json"
+    },
+    {
+      "number": 1604,
+      "title": "Chương 1602: Khói mù xâm lấn",
+      "file": "chapters/1604.json"
+    },
+    {
+      "number": 1605,
+      "title": "Chương 1605: Toàn thành giới nghiêm",
+      "file": "chapters/1605.json"
+    },
+    {
+      "number": 1606,
+      "title": "Chương 1604: Khói mù đối đầu Lý Trường Cung",
+      "file": "chapters/1606.json"
+    },
+    {
+      "number": 1607,
+      "title": "Chương 1605: Binh Chủ",
+      "file": "chapters/1607.json"
+    },
+    {
+      "number": 1608,
+      "title": "Chương 1608: Chưởng Ngự Vũ Trang",
+      "file": "chapters/1608.json"
     }
   ]
 }
