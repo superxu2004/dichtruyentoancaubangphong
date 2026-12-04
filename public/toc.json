@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "11:09 04/12/2026",
-  "version_ts": 1796357346,
-  "total_chapters": 875,
+  "updated_at": "11:22 04/12/2026",
+  "version_ts": 1796358125,
+  "total_chapters": 935,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -4383,6 +4383,306 @@
       "number": 875,
       "title": "Chương 875: Xâu thịt nướng",
       "file": "chapters/0875.json"
+    },
+    {
+      "number": 876,
+      "title": "Chương 876: John Cartiles",
+      "file": "chapters/0876.json"
+    },
+    {
+      "number": 877,
+      "title": "Chương 876: Ngự trị vạn linh [Cộng 1]",
+      "file": "chapters/0877.json"
+    },
+    {
+      "number": 878,
+      "title": "Chương 878: Douglas",
+      "file": "chapters/0878.json"
+    },
+    {
+      "number": 879,
+      "title": "Chương 878: Tiểu đội Tường Vi",
+      "file": "chapters/0879.json"
+    },
+    {
+      "number": 880,
+      "title": "Chương 880: Hợp tác giữa các đại khu",
+      "file": "chapters/0880.json"
+    },
+    {
+      "number": 881,
+      "title": "Chương 881: Chu Du",
+      "file": "chapters/0881.json"
+    },
+    {
+      "number": 882,
+      "title": "Chương 882: Trên đường đào vong",
+      "file": "chapters/0882.json"
+    },
+    {
+      "number": 883,
+      "title": "Chương 883: An ủi lòng người",
+      "file": "chapters/0883.json"
+    },
+    {
+      "number": 884,
+      "title": "Chương 883: Vùng biển thần bí",
+      "file": "chapters/0884.json"
+    },
+    {
+      "number": 885,
+      "title": "Chương 885: Cá quái dị",
+      "file": "chapters/0885.json"
+    },
+    {
+      "number": 886,
+      "title": "Chương 886: Tu Di · Tam Thiên Thế Giới",
+      "file": "chapters/0886.json"
+    },
+    {
+      "number": 887,
+      "title": "Chương 886: Ngươi không ngờ tới chứ",
+      "file": "chapters/0887.json"
+    },
+    {
+      "number": 888,
+      "title": "Chương 888: Thăng cấp【+1】",
+      "file": "chapters/0888.json"
+    },
+    {
+      "number": 889,
+      "title": "Chương 888: Nhân ngư",
+      "file": "chapters/0889.json"
+    },
+    {
+      "number": 890,
+      "title": "Chương 890: Cái chết quỷ dị",
+      "file": "chapters/0890.json"
+    },
+    {
+      "number": 891,
+      "title": "Chương 891: Quái vật dưới biển",
+      "file": "chapters/0891.json"
+    },
+    {
+      "number": 892,
+      "title": "Chương 892: Hôm nay là sinh nhật tôi",
+      "file": "chapters/0892.json"
+    },
+    {
+      "number": 893,
+      "title": "Chương 893: Ký sinh vật",
+      "file": "chapters/0893.json"
+    },
+    {
+      "number": 894,
+      "title": "Chương 894: Vận may",
+      "file": "chapters/0894.json"
+    },
+    {
+      "number": 895,
+      "title": "Chương 895: Hải dương chi chủ, truy bắt",
+      "file": "chapters/0895.json"
+    },
+    {
+      "number": 896,
+      "title": "Chương 896: Đảo nhỏ, rừng trái cây",
+      "file": "chapters/0896.json"
+    },
+    {
+      "number": 897,
+      "title": "Chương 896: Quả trắng và thổ dân",
+      "file": "chapters/0897.json"
+    },
+    {
+      "number": 898,
+      "title": "Chương 898: Trùng",
+      "file": "chapters/0898.json"
+    },
+    {
+      "number": 899,
+      "title": "Chương 898: Tiếp cận biển Phồn Tinh",
+      "file": "chapters/0899.json"
+    },
+    {
+      "number": 900,
+      "title": "Chương 899: Ngươi thực sự muốn tàn nhẫn như vậy sao?",
+      "file": "chapters/0900.json"
+    },
+    {
+      "number": 901,
+      "title": "Chương 900: Tránh ra, tránh ra!",
+      "file": "chapters/0901.json"
+    },
+    {
+      "number": 902,
+      "title": "Chương 902: Trở về đất liền",
+      "file": "chapters/0902.json"
+    },
+    {
+      "number": 903,
+      "title": "Chương 903: Đều đang tiến bộ",
+      "file": "chapters/0903.json"
+    },
+    {
+      "number": 904,
+      "title": "Chương 904: Nâng cấp trang bị【+2】",
+      "file": "chapters/0904.json"
+    },
+    {
+      "number": 905,
+      "title": "Chương 905: Tiền thưởng trên biển",
+      "file": "chapters/0905.json"
+    },
+    {
+      "number": 906,
+      "title": "Chương 906: Đội Một",
+      "file": "chapters/0906.json"
+    },
+    {
+      "number": 907,
+      "title": "Chương 907: Ni Lộc Đặc",
+      "file": "chapters/0907.json"
+    },
+    {
+      "number": 908,
+      "title": "Chương 908: Vây giết Trương Dịch",
+      "file": "chapters/0908.json"
+    },
+    {
+      "number": 909,
+      "title": "Chương 909: Đe dọa vô hiệu",
+      "file": "chapters/0909.json"
+    },
+    {
+      "number": 910,
+      "title": "Chương 910: 2 triệu chữ, muốn tâm sự với mọi người về những chuyện gần đây",
+      "file": "chapters/0910.json"
+    },
+    {
+      "number": 911,
+      "title": "Chương 911: Cân nhắc lợi hại",
+      "file": "chapters/0911.json"
+    },
+    {
+      "number": 912,
+      "title": "Chương 912: Lôi Thần Thủy Mẫu",
+      "file": "chapters/0912.json"
+    },
+    {
+      "number": 913,
+      "title": "Chương 911: Động vật thân mềm",
+      "file": "chapters/0913.json"
+    },
+    {
+      "number": 914,
+      "title": "Chương 912: Kim Cương Giáp Long",
+      "file": "chapters/0914.json"
+    },
+    {
+      "number": 915,
+      "title": "Chương 915: Hải Thị Thận Long",
+      "file": "chapters/0915.json"
+    },
+    {
+      "number": 916,
+      "title": "Chương 916: Đánh lui Thiên Long Vương",
+      "file": "chapters/0916.json"
+    },
+    {
+      "number": 917,
+      "title": "Chương 915: Thỉnh cầu của Quảng Hàn",
+      "file": "chapters/0917.json"
+    },
+    {
+      "number": 918,
+      "title": "Chương 918: Nguy hiểm, sắp ập đến",
+      "file": "chapters/0918.json"
+    },
+    {
+      "number": 919,
+      "title": "Chương 917: Quyền lực tuyệt đối",
+      "file": "chapters/0919.json"
+    },
+    {
+      "number": 920,
+      "title": "Chương 920: Chúa tể bão tố",
+      "file": "chapters/0920.json"
+    },
+    {
+      "number": 921,
+      "title": "Chương 921: Mời các ngươi đi uống trà",
+      "file": "chapters/0921.json"
+    },
+    {
+      "number": 922,
+      "title": "Chương 922: Hợp chất số 3",
+      "file": "chapters/0922.json"
+    },
+    {
+      "number": 923,
+      "title": "Chương 923: Trở thành tù binh",
+      "file": "chapters/0923.json"
+    },
+    {
+      "number": 924,
+      "title": "Chương 924: Lời bộc bạch của Trương Dịch",
+      "file": "chapters/0924.json"
+    },
+    {
+      "number": 925,
+      "title": "Chương 923: Hắn quá đáng sợ",
+      "file": "chapters/0925.json"
+    },
+    {
+      "number": 926,
+      "title": "Chương 926: Thuốc nói thật",
+      "file": "chapters/0926.json"
+    },
+    {
+      "number": 927,
+      "title": "Chương 925: Trò chơi đánh cờ giao tiếp giữa các đại khu",
+      "file": "chapters/0927.json"
+    },
+    {
+      "number": 928,
+      "title": "Chương 928: Tứ Linh",
+      "file": "chapters/0928.json"
+    },
+    {
+      "number": 929,
+      "title": "Chương 929: Ly gián",
+      "file": "chapters/0929.json"
+    },
+    {
+      "number": 930,
+      "title": "Chương 930: Những thay đổi tinh vi tại thành phố Bão Tuyết",
+      "file": "chapters/0930.json"
+    },
+    {
+      "number": 931,
+      "title": "Chương 931: Dân số gia tăng",
+      "file": "chapters/0931.json"
+    },
+    {
+      "number": 932,
+      "title": "Chương 932: Nghỉ ngơi một thời gian",
+      "file": "chapters/0932.json"
+    },
+    {
+      "number": 933,
+      "title": "Chương 933: Triệu hồi",
+      "file": "chapters/0933.json"
+    },
+    {
+      "number": 934,
+      "title": "Chương 934: Ta sẽ hành động theo cách của một con sói đơn độc",
+      "file": "chapters/0934.json"
+    },
+    {
+      "number": 935,
+      "title": "Chương 933: Hội nghị tác chiến hành động tại Đảo Sao",
+      "file": "chapters/0935.json"
     }
   ]
 }
