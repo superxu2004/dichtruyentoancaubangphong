@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "23:03 04/12/2026",
-  "version_ts": 1796400193,
-  "total_chapters": 1251,
+  "updated_at": "23:40 04/12/2026",
+  "version_ts": 1796402403,
+  "total_chapters": 1308,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -6263,6 +6263,291 @@
       "number": 1251,
       "title": "Chương 1251: Tiến về Tuyết Vực",
       "file": "chapters/1251.json"
+    },
+    {
+      "number": 1252,
+      "title": "Chương 1250: Tuyết Sơn Lớn",
+      "file": "chapters/1252.json"
+    },
+    {
+      "number": 1253,
+      "title": "Chương 1251: Người chuyển sơn",
+      "file": "chapters/1253.json"
+    },
+    {
+      "number": 1254,
+      "title": "Chương 1252: Quân phản kháng",
+      "file": "chapters/1254.json"
+    },
+    {
+      "number": 1255,
+      "title": "Chương 1253: Đao nhanh",
+      "file": "chapters/1255.json"
+    },
+    {
+      "number": 1256,
+      "title": "Chương 1254: Hắc Viêm",
+      "file": "chapters/1256.json"
+    },
+    {
+      "number": 1257,
+      "title": "Chương 1255: Thành Tát Lạp",
+      "file": "chapters/1257.json"
+    },
+    {
+      "number": 1258,
+      "title": "Chương 1256: Nhà Paji",
+      "file": "chapters/1258.json"
+    },
+    {
+      "number": 1259,
+      "title": "Chương 1259: Mỹ nhân kế",
+      "file": "chapters/1259.json"
+    },
+    {
+      "number": 1260,
+      "title": "Chương 1260: Nghi vân kinh hiện",
+      "file": "chapters/1260.json"
+    },
+    {
+      "number": 1261,
+      "title": "Chương 1261: Vật tế",
+      "file": "chapters/1261.json"
+    },
+    {
+      "number": 1262,
+      "title": "Chương 1262: Ngươi phải chuộc tội",
+      "file": "chapters/1262.json"
+    },
+    {
+      "number": 1263,
+      "title": "Chương 1261: Tựa như sương mù",
+      "file": "chapters/1263.json"
+    },
+    {
+      "number": 1264,
+      "title": "Chương 1264: Món ngon vùng tuyết vực",
+      "file": "chapters/1264.json"
+    },
+    {
+      "number": 1265,
+      "title": "Chương 1265: À, cậu ăn thật đấy à?",
+      "file": "chapters/1265.json"
+    },
+    {
+      "number": 1266,
+      "title": "Chương 1266: Thứ Tôi Muốn Nhất Định Phải Lấy Đi",
+      "file": "chapters/1266.json"
+    },
+    {
+      "number": 1267,
+      "title": "Chương 1267: Thăm dò trong đêm [Chương thêm]",
+      "file": "chapters/1267.json"
+    },
+    {
+      "number": 1268,
+      "title": "Chương 1268: Đêm thám Đại Tuyết Sơn",
+      "file": "chapters/1268.json"
+    },
+    {
+      "number": 1269,
+      "title": "Chương 1269: Lối vào Ma Quốc",
+      "file": "chapters/1269.json"
+    },
+    {
+      "number": 1270,
+      "title": "Chương 1270: Năm vị Epsilon",
+      "file": "chapters/1270.json"
+    },
+    {
+      "number": 1271,
+      "title": "Chương 1271: Trận chiến đỉnh cao",
+      "file": "chapters/1271.json"
+    },
+    {
+      "number": 1272,
+      "title": "Chương 1272: Huyết hà",
+      "file": "chapters/1272.json"
+    },
+    {
+      "number": 1273,
+      "title": "Chương 1271: Nuôi dưỡng",
+      "file": "chapters/1273.json"
+    },
+    {
+      "number": 1274,
+      "title": "Chương 1272: Tuyết Lang Trác Mã",
+      "file": "chapters/1274.json"
+    },
+    {
+      "number": 1275,
+      "title": "Chương 1273: Nộ Mục Kim剛",
+      "file": "chapters/1275.json"
+    },
+    {
+      "number": 1276,
+      "title": "Chương 1276: Lương Duyệt ra tay",
+      "file": "chapters/1276.json"
+    },
+    {
+      "number": 1277,
+      "title": "Chương 1275: Cứu người",
+      "file": "chapters/1277.json"
+    },
+    {
+      "number": 1278,
+      "title": "Chương 1276: Lực lượng kháng chiến cẩn trọng",
+      "file": "chapters/1278.json"
+    },
+    {
+      "number": 1279,
+      "title": "Chương 1277: Yêu cầu quá đáng",
+      "file": "chapters/1279.json"
+    },
+    {
+      "number": 1280,
+      "title": "Chương 1280: Không thể nào là người của Trương Dịch làm",
+      "file": "chapters/1280.json"
+    },
+    {
+      "number": 1281,
+      "title": "Chương 1281: Yashelangtai Deji",
+      "file": "chapters/1281.json"
+    },
+    {
+      "number": 1282,
+      "title": "Chương 1282: Âm mưu của Đức Cát",
+      "file": "chapters/1282.json"
+    },
+    {
+      "number": 1283,
+      "title": "Chương 1283: Mưu đoạt",
+      "file": "chapters/1283.json"
+    },
+    {
+      "number": 1284,
+      "title": "Chương 1284: Điệu hổ ly sơn",
+      "file": "chapters/1284.json"
+    },
+    {
+      "number": 1285,
+      "title": "Chương 1285: Trương Dịch, ngươi là ác ma!",
+      "file": "chapters/1285.json"
+    },
+    {
+      "number": 1286,
+      "title": "Chương 1286: Hàng yêu trừ ma",
+      "file": "chapters/1286.json"
+    },
+    {
+      "number": 1287,
+      "title": "Chương 1287: Đừng gọi ta là ác ma",
+      "file": "chapters/1287.json"
+    },
+    {
+      "number": 1288,
+      "title": "Chương 1288: Khai chiến tại Tăng Gia Tự",
+      "file": "chapters/1288.json"
+    },
+    {
+      "number": 1289,
+      "title": "Chương 1287: Hai tay chuẩn bị",
+      "file": "chapters/1289.json"
+    },
+    {
+      "number": 1290,
+      "title": "Chương 1288: Hình xăm Satan",
+      "file": "chapters/1290.json"
+    },
+    {
+      "number": 1291,
+      "title": "Chương 1289: Cuộc chiến của các Thổ ty",
+      "file": "chapters/1291.json"
+    },
+    {
+      "number": 1292,
+      "title": "Chương 1292: Ba chọi ba, đấu luân phiên",
+      "file": "chapters/1292.json"
+    },
+    {
+      "number": 1293,
+      "title": "Chương 1293: Kim Cương",
+      "file": "chapters/1293.json"
+    },
+    {
+      "number": 1294,
+      "title": "Chương 1294: Bát Tí Kim Cương đối Nộ Mục Kim Cương",
+      "file": "chapters/1294.json"
+    },
+    {
+      "number": 1295,
+      "title": "Chương 1295: Thất bại trận đầu",
+      "file": "chapters/1295.json"
+    },
+    {
+      "number": 1296,
+      "title": "Chương 1296: Đòn chí mạng",
+      "file": "chapters/1296.json"
+    },
+    {
+      "number": 1297,
+      "title": "Chương 1295: Phật Đăng Di Lặc",
+      "file": "chapters/1297.json"
+    },
+    {
+      "number": 1298,
+      "title": "Chương 1296: Quả cầu lửa",
+      "file": "chapters/1298.json"
+    },
+    {
+      "number": 1299,
+      "title": "Chương 1299: Khí linh",
+      "file": "chapters/1299.json"
+    },
+    {
+      "number": 1300,
+      "title": "Chương 1300: Người thông minh",
+      "file": "chapters/1300.json"
+    },
+    {
+      "number": 1301,
+      "title": "Chương 1301: Lương Duyệt xuất trận",
+      "file": "chapters/1301.json"
+    },
+    {
+      "number": 1302,
+      "title": "Chương 1302: Dây nano",
+      "file": "chapters/1302.json"
+    },
+    {
+      "number": 1303,
+      "title": "Chương 1303: Ngao khuyển tuyết vực",
+      "file": "chapters/1303.json"
+    },
+    {
+      "number": 1304,
+      "title": "Chương 1304: Phật quang phổ chiếu",
+      "file": "chapters/1304.json"
+    },
+    {
+      "number": 1305,
+      "title": "Chương 1305: Như Lai nghìn tay",
+      "file": "chapters/1305.json"
+    },
+    {
+      "number": 1306,
+      "title": "Chương 1304: Giằng co",
+      "file": "chapters/1306.json"
+    },
+    {
+      "number": 1307,
+      "title": "Chương 1307: Kiêu thủ",
+      "file": "chapters/1307.json"
+    },
+    {
+      "number": 1308,
+      "title": "Chương 1308: Thân phận của hắn",
+      "file": "chapters/1308.json"
     }
   ]
 }
