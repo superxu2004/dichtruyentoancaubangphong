@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:10 04/12/2026",
-  "version_ts": 1796325059,
-  "total_chapters": 695,
+  "updated_at": "10:38 04/12/2026",
+  "version_ts": 1796355528,
+  "total_chapters": 755,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -3483,6 +3483,306 @@
       "number": 695,
       "title": "Chương 695: Hân Hân giác ngộ",
       "file": "chapters/0695.json"
+    },
+    {
+      "number": 696,
+      "title": "Chương 696: Ta quá muốn tiến bộ rồi",
+      "file": "chapters/0696.json"
+    },
+    {
+      "number": 697,
+      "title": "Chương 697: Dục Thiên Sứ",
+      "file": "chapters/0697.json"
+    },
+    {
+      "number": 698,
+      "title": "Chương 698: Dương Hân Hân xin xuất chiến",
+      "file": "chapters/0698.json"
+    },
+    {
+      "number": 699,
+      "title": "Chương 699: Đề phòng từ trước",
+      "file": "chapters/0699.json"
+    },
+    {
+      "number": 700,
+      "title": "Chương 700: Dã vọng",
+      "file": "chapters/0700.json"
+    },
+    {
+      "number": 701,
+      "title": "Chương 701: Thiên Long Hải Tặc Đoàn",
+      "file": "chapters/0701.json"
+    },
+    {
+      "number": 702,
+      "title": "Chương 702: Thuyết khách",
+      "file": "chapters/0702.json"
+    },
+    {
+      "number": 703,
+      "title": "Chương 703: Hải tặc và Lãng nhân",
+      "file": "chapters/0703.json"
+    },
+    {
+      "number": 704,
+      "title": "Chương 704: Kanute",
+      "file": "chapters/0704.json"
+    },
+    {
+      "number": 705,
+      "title": "Chương 705: Phú lệ đường hoàng",
+      "file": "chapters/0705.json"
+    },
+    {
+      "number": 706,
+      "title": "Chương 706: Quà tặng của Đặng Viễn Bá",
+      "file": "chapters/0706.json"
+    },
+    {
+      "number": 707,
+      "title": "Chương 707: Mục đích của Đặng Viễn Bá",
+      "file": "chapters/0707.json"
+    },
+    {
+      "number": 708,
+      "title": "Chương 708: Thí nghiệm cường hóa",
+      "file": "chapters/0708.json"
+    },
+    {
+      "number": 709,
+      "title": "Chương 709: Lương Duyệt nguyện đi",
+      "file": "chapters/0709.json"
+    },
+    {
+      "number": 710,
+      "title": "Chương 710: Không giới hạn",
+      "file": "chapters/0710.json"
+    },
+    {
+      "number": 711,
+      "title": "Chương 711: Mật danh 【Hỗn Độn】",
+      "file": "chapters/0711.json"
+    },
+    {
+      "number": 712,
+      "title": "Chương 712: Kẻ bất tử và Kẻ tiên tri",
+      "file": "chapters/0712.json"
+    },
+    {
+      "number": 713,
+      "title": "Chương 713: Di ngôn của Đặng Thần Thông",
+      "file": "chapters/0713.json"
+    },
+    {
+      "number": 714,
+      "title": "Chương 714: Dục tốc bất đạt",
+      "file": "chapters/0714.json"
+    },
+    {
+      "number": 715,
+      "title": "Chương 715: Người giúp đỡ",
+      "file": "chapters/0715.json"
+    },
+    {
+      "number": 716,
+      "title": "Chương 716: Ta chọn Trương Dịch làm người phát ngôn",
+      "file": "chapters/0716.json"
+    },
+    {
+      "number": 717,
+      "title": "Chương 717: Trận chiến không thể thua",
+      "file": "chapters/0717.json"
+    },
+    {
+      "number": 718,
+      "title": "Chương 718: Chết tức là luân hồi",
+      "file": "chapters/0718.json"
+    },
+    {
+      "number": 719,
+      "title": "Chương 719: Thăm dò lẫn nhau",
+      "file": "chapters/0719.json"
+    },
+    {
+      "number": 720,
+      "title": "Chương 720: Nơi thần linh trú ngụ",
+      "file": "chapters/0720.json"
+    },
+    {
+      "number": 721,
+      "title": "Chương 721: Lương Duyệt mới",
+      "file": "chapters/0721.json"
+    },
+    {
+      "number": 722,
+      "title": "Chương 722: Khiêu khích",
+      "file": "chapters/0722.json"
+    },
+    {
+      "number": 723,
+      "title": "Chương 723: Khiêu chiến",
+      "file": "chapters/0723.json"
+    },
+    {
+      "number": 724,
+      "title": "Chương 724: Ba đánh một",
+      "file": "chapters/0724.json"
+    },
+    {
+      "number": 725,
+      "title": "Chương 725: Tuyệt đối phòng ngự",
+      "file": "chapters/0725.json"
+    },
+    {
+      "number": 726,
+      "title": "Chương 726: Thật khiến người ta đau đầu",
+      "file": "chapters/0726.json"
+    },
+    {
+      "number": 727,
+      "title": "Chương 727: Chỉ số dị năng",
+      "file": "chapters/0727.json"
+    },
+    {
+      "number": 728,
+      "title": "Chương 728: Cấp phó đội mới",
+      "file": "chapters/0728.json"
+    },
+    {
+      "number": 729,
+      "title": "Chương 729: Họ đến rồi",
+      "file": "chapters/0729.json"
+    },
+    {
+      "number": 730,
+      "title": "Chương 730: Hành động",
+      "file": "chapters/0730.json"
+    },
+    {
+      "number": 731,
+      "title": "Chương 731: Ba đường địch quân",
+      "file": "chapters/0731.json"
+    },
+    {
+      "number": 732,
+      "title": "Chương 732: Kiếm chỉ Thiên Hải",
+      "file": "chapters/0732.json"
+    },
+    {
+      "number": 733,
+      "title": "Chương 733: Tiến về chiến trường",
+      "file": "chapters/0733.json"
+    },
+    {
+      "number": 734,
+      "title": "Chương 734: Hải tặc",
+      "file": "chapters/0734.json"
+    },
+    {
+      "number": 735,
+      "title": "Chương 735: Thẳng tiến cảng Triều Vũ",
+      "file": "chapters/0735.json"
+    },
+    {
+      "number": 736,
+      "title": "Chương 736: Chướng ngại",
+      "file": "chapters/0736.json"
+    },
+    {
+      "number": 737,
+      "title": "Chương 737: Họa địa vi lao",
+      "file": "chapters/0737.json"
+    },
+    {
+      "number": 738,
+      "title": "Chương 738: Bẫy rập nguy hiểm",
+      "file": "chapters/0738.json"
+    },
+    {
+      "number": 739,
+      "title": "Chương 739: Vây săn",
+      "file": "chapters/0739.json"
+    },
+    {
+      "number": 740,
+      "title": "Chương 740: Nơi đây là sân nhà của ta",
+      "file": "chapters/0740.json"
+    },
+    {
+      "number": 741,
+      "title": "Chương 741: Đại hỗn chiến",
+      "file": "chapters/0741.json"
+    },
+    {
+      "number": 742,
+      "title": "Chương 742: Đấu thủ của mỗi người",
+      "file": "chapters/0742.json"
+    },
+    {
+      "number": 743,
+      "title": "Chương 743: Phục Ma Nghiệp Viêm",
+      "file": "chapters/0743.json"
+    },
+    {
+      "number": 744,
+      "title": "Chương 744: Đằng không",
+      "file": "chapters/0744.json"
+    },
+    {
+      "number": 745,
+      "title": "Chương 745: Trao đổi con tin",
+      "file": "chapters/0745.json"
+    },
+    {
+      "number": 746,
+      "title": "Chương 746: Vỏ bọc toàn kim loại",
+      "file": "chapters/0746.json"
+    },
+    {
+      "number": 747,
+      "title": "Chương 747: Cuộc đối đầu cuồng bạo",
+      "file": "chapters/0747.json"
+    },
+    {
+      "number": 748,
+      "title": "Chương 748: Võ giả và đao",
+      "file": "chapters/0748.json"
+    },
+    {
+      "number": 749,
+      "title": "Chương 749: Cao thủ võ lâm tranh một chiêu",
+      "file": "chapters/0749.json"
+    },
+    {
+      "number": 750,
+      "title": "Chương 750: Đôi cánh thiên sứ",
+      "file": "chapters/0750.json"
+    },
+    {
+      "number": 751,
+      "title": "Chương 751: Vây giết Khả Nỗ Đặc",
+      "file": "chapters/0751.json"
+    },
+    {
+      "number": 752,
+      "title": "Chương 752: Quê Thác Tang và Sơn Chai",
+      "file": "chapters/0752.json"
+    },
+    {
+      "number": 753,
+      "title": "Chương 753: Thú bị vây",
+      "file": "chapters/0753.json"
+    },
+    {
+      "number": 754,
+      "title": "Chương 754: Mở ra, giết!",
+      "file": "chapters/0754.json"
+    },
+    {
+      "number": 755,
+      "title": "Chương 755: Ngươi thật khó giết làm sao",
+      "file": "chapters/0755.json"
     }
   ]
 }
