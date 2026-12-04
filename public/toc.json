@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "03:13 05/12/2026",
-  "version_ts": 1796415189,
-  "total_chapters": 1840,
+  "updated_at": "03:15 05/12/2026",
+  "version_ts": 1796415305,
+  "total_chapters": 1841,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9208,6 +9208,11 @@
       "number": 1840,
       "title": "Chương 1840: Một bước",
       "file": "chapters/1840.json"
+    },
+    {
+      "number": 1841,
+      "title": "Chương 1841: Vây công một người",
+      "file": "chapters/1841.json"
     }
   ]
 }
