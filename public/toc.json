@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "03:19 05/12/2026",
-  "version_ts": 1796415591,
-  "total_chapters": 1845,
+  "updated_at": "03:23 05/12/2026",
+  "version_ts": 1796415831,
+  "total_chapters": 1850,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9233,6 +9233,31 @@
       "number": 1845,
       "title": "Chương 1843: Nan đề xe điện",
       "file": "chapters/1845.json"
+    },
+    {
+      "number": 1846,
+      "title": "Chương 1844: Góc nhìn tư duy",
+      "file": "chapters/1846.json"
+    },
+    {
+      "number": 1847,
+      "title": "Chương 1847: Lấy dưới vượt trên?",
+      "file": "chapters/1847.json"
+    },
+    {
+      "number": 1848,
+      "title": "Chương 1848: Khoảng cách",
+      "file": "chapters/1848.json"
+    },
+    {
+      "number": 1849,
+      "title": "Chương 1849: Trận chiến một chọi một",
+      "file": "chapters/1849.json"
+    },
+    {
+      "number": 1850,
+      "title": "Chương 1850: Tích huyết trùng sinh",
+      "file": "chapters/1850.json"
     }
   ]
 }
