@@ -168,67 +168,84 @@ def fetch_chap(f, first_url, fb_title, bid, known):
 
 
 class Translator:
-    def __init__(self, key, glos):
-        self.c = genai.Client(api_key=key)
+    def __init__(self, keys, glos):
         self.glos = glos
-        self.models = self._models()
-        self.model = self.models[0]
+        self.pool = self._build_pool(keys)
+        self.idx = 0
 
-    def _models(self):
+    def _build_pool(self, keys):
         skip = ("embedding", "imagen", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma")
-        found = []
-        try:
-            for m in self.c.models.list():
-                n = getattr(m, "name", "") or ""
-                acts = getattr(m, "supported_actions", None) or []
-                if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
-                    found.append(n)
-        except Exception:
-            pass
-        sc = lambda x: 0 if "flash-lite" in x.lower() else 1 if ("2.5-flash" in x.lower() or "3-flash" in x.lower()) else 2 if "flash" in x.lower() else 3
-        cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"]))[:8]
-        ok, bak = [], []
-        for c in cands:
+        pool, saw_quota = [], False
+        for ki, key in enumerate(keys, 1):
+            c, found = genai.Client(api_key=key), []
             try:
-                r = self.c.models.generate_content(model=c, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
-                if r and (r.text or "").strip():
-                    ok.append(c)
-                    if len(ok) >= 2:
-                        break
-            except Exception as e:
-                if any(k in str(e).lower() for k in ("503", "unavailable", "high demand")):
-                    bak.append(c)
-        res = ok + [m for m in bak if m not in ok]
-        if not res:
-            raise RuntimeError(f"Không có model khả dụng trong {cands}")
-        print(f"[Model] Chính: {res[0]} | Dự phòng: {res[1:]}")
-        return res
+                for m in c.models.list():
+                    n = getattr(m, "name", "") or ""
+                    acts = getattr(m, "supported_actions", None) or []
+                    if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
+                        found.append(n)
+            except Exception:
+                pass
+            sc = lambda x: 0 if "flash-lite" in x.lower() else 1 if ("2.5-flash" in x.lower() or "3-flash" in x.lower()) else 2 if "flash" in x.lower() else 3
+            cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]))[:10]
+            ok, bak = [], []
+            for m_name in cands:
+                try:
+                    r = c.models.generate_content(model=m_name, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
+                    if r and (r.text or "").strip():
+                        ok.append(m_name)
+                        if len(ok) >= 5:
+                            break
+                except Exception as e:
+                    msg = str(e).lower()
+                    if any(k in msg for k in ("429", "resource_exhausted", "quota")):
+                        saw_quota = True
+                    elif any(k in msg for k in ("503", "unavailable", "high demand")):
+                        bak.append(m_name)
+            for m_name in ok + [m for m in bak if m not in ok]:
+                pool.append((c, f"Key#{ki}", m_name))
+        if not pool:
+            if saw_quota:
+                raise StopBatch("Tất cả Key/Model đều đang hết hạn mức ngày.", True)
+            raise RuntimeError("Không tìm thấy Key/Model khả dụng.")
+        print("[Pool] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
+        return pool
 
     def ask(self, prompt, sys_msg=None, temp=0.35):
         cfg = types.GenerateContentConfig(system_instruction=sys_msg, temperature=temp)
-        for i in range(1, 6):
-            try:
-                r = self.c.models.generate_content(model=self.model, contents=prompt, config=cfg)
-                return (r.text or "").strip()
-            except Exception as e:
-                msg = str(e).lower()
-                if any(k in msg for k in ("429", "resource_exhausted", "quota")):
-                    if i < 3:
-                        time.sleep(i * 20)
-                        continue
-                    raise StopBatch("Hết hạn mức ngày.", True) from e
-                if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded")):
-                    if i < 5:
-                        time.sleep(i * 15)
-                        if i >= 2 and len(self.models) > 1:
-                            self.model = self.models[(self.models.index(self.model) + 1) % len(self.models)]
-                            print(f"  [Đổi model] -> {self.model}")
-                        continue
-                    raise StopBatch("Máy chủ quá tải 503.", False) from e
-                if i == 5:
-                    raise
-                time.sleep(4 * i)
-        return ""
+        tried = 0
+        while self.pool:
+            c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
+            for i in range(1, 4):
+                try:
+                    r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
+                    return (r.text or "").strip()
+                except Exception as e:
+                    msg = str(e).lower()
+                    if any(k in msg for k in ("429", "resource_exhausted", "quota")):
+                        if i == 1 and "day" not in msg and "limit: 0" not in msg:
+                            time.sleep(15)
+                            continue
+                        print(f"  [Hết quota] Bỏ {k_lbl}:{m_name} -> chuyển sang cặp kế tiếp")
+                        self.pool.pop(self.idx % len(self.pool))
+                        if self.pool:
+                            self.idx %= len(self.pool)
+                        break
+                    if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded")):
+                        if i < 3:
+                            time.sleep(i * 12)
+                            continue
+                        tried += 1
+                        if tried >= len(self.pool) * 2:
+                            raise StopBatch("Máy chủ quá tải 503.", False) from e
+                        self.idx = (self.idx + 1) % len(self.pool)
+                        _, nk, nm = self.pool[self.idx]
+                        print(f"  [Đổi do 503] -> {nk}:{nm}")
+                        break
+                    if i == 3:
+                        raise
+                    time.sleep(4 * i)
+        raise StopBatch("Tất cả Key/Model đều đã hết hạn mức ngày.", True)
 
     def trans_chap(self, num, r_title, r_text, ctx=""):
         rules = "\n".join(f"- {r}" for r in self.glos.get("style_rules", []))
@@ -237,7 +254,7 @@ class Translator:
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 2500:
+            if cur and clen + len(p) > 4000:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
@@ -288,17 +305,20 @@ def main():
         if not all_ch:
             raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
         pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
-        has_new = "true" if pending else "false"
         print(f"Kiểm tra nhanh: Tổng {len(all_ch)} chương | Chưa dịch: {len(pending)}")
-        gh_out = os.getenv("GITHUB_OUTPUT")
-        if gh_out:
-            with open(gh_out, "a", encoding="utf-8") as fh:
-                fh.write(f"has_new={has_new}\n")
+        if os.getenv("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                fh.write(f"has_new={'true' if pending else 'false'}\n")
         return
 
     CHAPS.mkdir(parents=True, exist_ok=True)
-    tr = Translator(os.environ["GEMINI_API_KEY"].strip(), glos)
+    keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
     quota_hit, done, pending, rem = False, 0, [], 0
+    try:
+        tr = Translator(keys, glos)
+    except StopBatch as sb:
+        print(f"[Tạm dừng] {sb}")
+        return
 
     with Fetcher() as f:
         r_book, all_ch = parse_dir(f.get(args.url), args.url, bid)
@@ -334,7 +354,7 @@ def main():
 
     if done > 0:
         subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
-    elif pending:
+    elif pending and not quota_hit:
         raise RuntimeError("Không dịch được chương nào trong lượt này.")
     if rem > 0 and not quota_hit and args.limit > 5:
         FLAG.write_text(str(rem), encoding="utf-8")
