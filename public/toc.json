@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "03:11 05/12/2026",
-  "version_ts": 1796415075,
-  "total_chapters": 1839,
+  "updated_at": "03:13 05/12/2026",
+  "version_ts": 1796415189,
+  "total_chapters": 1840,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9203,6 +9203,11 @@
       "number": 1839,
       "title": "Chương 1839: Đệ nhất Ma thần",
       "file": "chapters/1839.json"
+    },
+    {
+      "number": 1840,
+      "title": "Chương 1840: Một bước",
+      "file": "chapters/1840.json"
     }
   ]
 }
