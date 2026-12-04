@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:57 05/12/2026",
-  "version_ts": 1796414270,
-  "total_chapters": 1820,
+  "updated_at": "03:11 05/12/2026",
+  "version_ts": 1796415075,
+  "total_chapters": 1839,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9108,6 +9108,101 @@
       "number": 1820,
       "title": "Chương 1820: Thiên khốc đảo diệt",
       "file": "chapters/1820.json"
+    },
+    {
+      "number": 1821,
+      "title": "Chương 1821: Tình yêu co giãn tự do",
+      "file": "chapters/1821.json"
+    },
+    {
+      "number": 1822,
+      "title": "Chương 1820: Nữ hoàng quân hỏa",
+      "file": "chapters/1822.json"
+    },
+    {
+      "number": 1823,
+      "title": "Chương 1823: Song chủ giáo",
+      "file": "chapters/1823.json"
+    },
+    {
+      "number": 1824,
+      "title": "Chương 1824: Chiến trường của Ma thần",
+      "file": "chapters/1824.json"
+    },
+    {
+      "number": 1825,
+      "title": "Chương 1825: Asgard và Bát Bộ Chúng",
+      "file": "chapters/1825.json"
+    },
+    {
+      "number": 1826,
+      "title": "Chương 1824: Kẻ phản trắc",
+      "file": "chapters/1826.json"
+    },
+    {
+      "number": 1827,
+      "title": "Chương 1827: Lời giải thích thừa thãi",
+      "file": "chapters/1827.json"
+    },
+    {
+      "number": 1828,
+      "title": "Chương 1826: Platos và Carag",
+      "file": "chapters/1828.json"
+    },
+    {
+      "number": 1829,
+      "title": "Chương 1827: Tuyệt đối linh độ",
+      "file": "chapters/1829.json"
+    },
+    {
+      "number": 1830,
+      "title": "Chương 1830: Hỗn Độn A Mông, cứu ta với",
+      "file": "chapters/1830.json"
+    },
+    {
+      "number": 1831,
+      "title": "Chương 1831: Miễn cưỡng",
+      "file": "chapters/1831.json"
+    },
+    {
+      "number": 1832,
+      "title": "Chương 1832: Năng lực của dị tộc niệm sư cường đại",
+      "file": "chapters/1832.json"
+    },
+    {
+      "number": 1833,
+      "title": "Chương 1833: Đọa Thiên Khôi Lỗi",
+      "file": "chapters/1833.json"
+    },
+    {
+      "number": 1834,
+      "title": "Chương 1834: Huynh và đệ",
+      "file": "chapters/1834.json"
+    },
+    {
+      "number": 1835,
+      "title": "Chương 1835: Hồn về cõi phất",
+      "file": "chapters/1835.json"
+    },
+    {
+      "number": 1836,
+      "title": "Chương 1834: Chernobyl",
+      "file": "chapters/1836.json"
+    },
+    {
+      "number": 1837,
+      "title": "Chương 1837: Tập kết tại Chernobyl",
+      "file": "chapters/1837.json"
+    },
+    {
+      "number": 1838,
+      "title": "Chương 1838: Mỗi hiển thần thông",
+      "file": "chapters/1838.json"
+    },
+    {
+      "number": 1839,
+      "title": "Chương 1839: Đệ nhất Ma thần",
+      "file": "chapters/1839.json"
     }
   ]
 }
