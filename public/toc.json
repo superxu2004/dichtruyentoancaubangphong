@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:11 05/12/2026",
-  "version_ts": 1796411477,
-  "total_chapters": 1717,
+  "updated_at": "02:24 05/12/2026",
+  "version_ts": 1796412271,
+  "total_chapters": 1757,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -8593,6 +8593,206 @@
       "number": 1717,
       "title": "Chương 1717: Kế hoạch của chú Vưu",
       "file": "chapters/1717.json"
+    },
+    {
+      "number": 1718,
+      "title": "Chương 1716: Cải tạo cơ khí",
+      "file": "chapters/1718.json"
+    },
+    {
+      "number": 1719,
+      "title": "Chương 1717: Xung đột tại Đại khu Tây Nam",
+      "file": "chapters/1719.json"
+    },
+    {
+      "number": 1720,
+      "title": "Chương 1720: Có đánh hay không?",
+      "file": "chapters/1720.json"
+    },
+    {
+      "number": 1721,
+      "title": "Chương 1721: Để ta làm",
+      "file": "chapters/1721.json"
+    },
+    {
+      "number": 1722,
+      "title": "Chương 1722: Phục Ảnh tập hợp",
+      "file": "chapters/1722.json"
+    },
+    {
+      "number": 1723,
+      "title": "Chương 1721: Thần Luyện",
+      "file": "chapters/1723.json"
+    },
+    {
+      "number": 1724,
+      "title": "Chương 1724: Phục Ảnh xuất kích",
+      "file": "chapters/1724.json"
+    },
+    {
+      "number": 1725,
+      "title": "Chương 1725: Phục Ảnh xuất kích 2",
+      "file": "chapters/1725.json"
+    },
+    {
+      "number": 1726,
+      "title": "Chương 1724: Dạ Xoa",
+      "file": "chapters/1726.json"
+    },
+    {
+      "number": 1727,
+      "title": "Chương 1725: Huyễn Âm Chướng",
+      "file": "chapters/1727.json"
+    },
+    {
+      "number": 1728,
+      "title": "Chương 1728: Âm luật đồng điệu",
+      "file": "chapters/1728.json"
+    },
+    {
+      "number": 1729,
+      "title": "Chương 1727: Truy đuổi về phía biên giới",
+      "file": "chapters/1729.json"
+    },
+    {
+      "number": 1730,
+      "title": "Chương 1730: Dạ Xoa nửa thân",
+      "file": "chapters/1730.json"
+    },
+    {
+      "number": 1731,
+      "title": "Chương 1731: Thành phố Kanan",
+      "file": "chapters/1731.json"
+    },
+    {
+      "number": 1732,
+      "title": "Chương 1732: Thần miếu Jagannath",
+      "file": "chapters/1732.json"
+    },
+    {
+      "number": 1733,
+      "title": "Chương 1733: Quân Bạch Tượng",
+      "file": "chapters/1733.json"
+    },
+    {
+      "number": 1734,
+      "title": "Chương 1732: Karma Khan",
+      "file": "chapters/1734.json"
+    },
+    {
+      "number": 1735,
+      "title": "Chương 1735: Thật là đáng tiếc",
+      "file": "chapters/1735.json"
+    },
+    {
+      "number": 1736,
+      "title": "Chương 1736: Để ta giúp các ngươi",
+      "file": "chapters/1736.json"
+    },
+    {
+      "number": 1737,
+      "title": "Chương 1737: Nhà tiên tri",
+      "file": "chapters/1737.json"
+    },
+    {
+      "number": 1738,
+      "title": "Chương 1738: Khúc dạo đầu thời gian",
+      "file": "chapters/1738.json"
+    },
+    {
+      "number": 1739,
+      "title": "Chương 1739: Lẫn nhau bạo phá",
+      "file": "chapters/1739.json"
+    },
+    {
+      "number": 1740,
+      "title": "Chương 1740: Thế Tôn Thiên La Tán",
+      "file": "chapters/1740.json"
+    },
+    {
+      "number": 1741,
+      "title": "Chương 1741: Pháp tướng tam thế thân",
+      "file": "chapters/1741.json"
+    },
+    {
+      "number": 1742,
+      "title": "Chương 1742: Thần cung Vishnu",
+      "file": "chapters/1742.json"
+    },
+    {
+      "number": 1743,
+      "title": "Chương 1743: Vô pháp phòng禦",
+      "file": "chapters/1743.json"
+    },
+    {
+      "number": 1744,
+      "title": "Chương 1744: Vũ khí nhân quả luật",
+      "file": "chapters/1744.json"
+    },
+    {
+      "number": 1745,
+      "title": "Chương 1743: Tiên kiến và phản tiên kiến",
+      "file": "chapters/1745.json"
+    },
+    {
+      "number": 1746,
+      "title": "Chương 1746: Dự trữ vô hạn",
+      "file": "chapters/1746.json"
+    },
+    {
+      "number": 1747,
+      "title": "Chương 1745: Diệu Kiến Thần Luân",
+      "file": "chapters/1747.json"
+    },
+    {
+      "number": 1748,
+      "title": "Chương 1748: Thất Bảo Kim Giai",
+      "file": "chapters/1748.json"
+    },
+    {
+      "number": 1749,
+      "title": "Chương 1749: Không ngừng thử nghiệm",
+      "file": "chapters/1749.json"
+    },
+    {
+      "number": 1750,
+      "title": "Chương 1750: Ta cận chiến rất yếu, thật đấy",
+      "file": "chapters/1750.json"
+    },
+    {
+      "number": 1751,
+      "title": "Chương 1751: Ta là một người yêu hòa bình",
+      "file": "chapters/1751.json"
+    },
+    {
+      "number": 1752,
+      "title": "Chương 1750: Toàn thế giới đều biết, hắn gọi Hỗn Mang",
+      "file": "chapters/1752.json"
+    },
+    {
+      "number": 1753,
+      "title": "Chương 1753: Con đường phi thăng cơ khí",
+      "file": "chapters/1753.json"
+    },
+    {
+      "number": 1754,
+      "title": "Chương 1754: Tấm bia đá Na-cai",
+      "file": "chapters/1754.json"
+    },
+    {
+      "number": 1755,
+      "title": "Chương 1755: Bản chất của sự tiến hóa",
+      "file": "chapters/1755.json"
+    },
+    {
+      "number": 1756,
+      "title": "Chương 1756: Sát Lục Duy Nhất",
+      "file": "chapters/1756.json"
+    },
+    {
+      "number": 1757,
+      "title": "Chương 1757: Đòi hỏi kỹ thuật",
+      "file": "chapters/1757.json"
     }
   ]
 }
