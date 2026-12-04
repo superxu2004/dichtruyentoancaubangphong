@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:56 05/12/2026",
-  "version_ts": 1796414169,
-  "total_chapters": 1819,
+  "updated_at": "02:57 05/12/2026",
+  "version_ts": 1796414270,
+  "total_chapters": 1820,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9103,6 +9103,11 @@
       "number": 1819,
       "title": "Chương 1819: Sáu cánh",
       "file": "chapters/1819.json"
+    },
+    {
+      "number": 1820,
+      "title": "Chương 1820: Thiên khốc đảo diệt",
+      "file": "chapters/1820.json"
     }
   ]
 }
