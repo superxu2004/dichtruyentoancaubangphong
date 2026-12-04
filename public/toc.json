@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "11:22 04/12/2026",
-  "version_ts": 1796358125,
-  "total_chapters": 935,
+  "updated_at": "11:36 04/12/2026",
+  "version_ts": 1796358982,
+  "total_chapters": 995,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -4683,6 +4683,306 @@
       "number": 935,
       "title": "Chương 933: Hội nghị tác chiến hành động tại Đảo Sao",
       "file": "chapters/0935.json"
+    },
+    {
+      "number": 936,
+      "title": "Chương 934: Từ chối lập đội",
+      "file": "chapters/0936.json"
+    },
+    {
+      "number": 937,
+      "title": "Chương 937: Ta chỉ tin tưởng chính mình",
+      "file": "chapters/0937.json"
+    },
+    {
+      "number": 938,
+      "title": "Chương 936: Tập kết binh lực",
+      "file": "chapters/0938.json"
+    },
+    {
+      "number": 939,
+      "title": "Chương 939: Phô diễn nắm đấm",
+      "file": "chapters/0939.json"
+    },
+    {
+      "number": 940,
+      "title": "Chương 940: Ta nợ ngươi chắc?",
+      "file": "chapters/0940.json"
+    },
+    {
+      "number": 941,
+      "title": "Chương 941: Đặt chân đến Tinh Đảo",
+      "file": "chapters/0941.json"
+    },
+    {
+      "number": 942,
+      "title": "Chương 940: Ta rất giỏi chạy trốn",
+      "file": "chapters/0942.json"
+    },
+    {
+      "number": 943,
+      "title": "Chương 941: Xuất phát đến đảo Tinh",
+      "file": "chapters/0943.json"
+    },
+    {
+      "number": 944,
+      "title": "Chương 944: Bắt đầu săn bắn",
+      "file": "chapters/0944.json"
+    },
+    {
+      "number": 945,
+      "title": "Chương 945: Thứ ta muốn, người khác không ngờ tới",
+      "file": "chapters/0945.json"
+    },
+    {
+      "number": 946,
+      "title": "Chương 946: Tâm thần",
+      "file": "chapters/0946.json"
+    },
+    {
+      "number": 947,
+      "title": "Chương 947: Tiểu đội Tân La",
+      "file": "chapters/0947.json"
+    },
+    {
+      "number": 948,
+      "title": "Chương 946: Xuyên thấu",
+      "file": "chapters/0948.json"
+    },
+    {
+      "number": 949,
+      "title": "Chương 949: Tiểu tinh linh",
+      "file": "chapters/0949.json"
+    },
+    {
+      "number": 950,
+      "title": "Chương 948: Thần bí và khủng bố",
+      "file": "chapters/0950.json"
+    },
+    {
+      "number": 951,
+      "title": "Chương 949: Khói mù",
+      "file": "chapters/0951.json"
+    },
+    {
+      "number": 952,
+      "title": "Chương 952: Thôn phệ tất cả",
+      "file": "chapters/0952.json"
+    },
+    {
+      "number": 953,
+      "title": "Chương 951: Một ngày diệt hai đội",
+      "file": "chapters/0953.json"
+    },
+    {
+      "number": 954,
+      "title": "Chương 952: Hermit Boone",
+      "file": "chapters/0954.json"
+    },
+    {
+      "number": 955,
+      "title": "Chương 953: Đây chính là Nguồn gốc của Thần?",
+      "file": "chapters/0955.json"
+    },
+    {
+      "number": 956,
+      "title": "Chương 956: Táp Bội Nhĩ · Ai Lợi Á Tư",
+      "file": "chapters/0956.json"
+    },
+    {
+      "number": 957,
+      "title": "Chương 955: Cự Thần Nạp Đốc Công",
+      "file": "chapters/0957.json"
+    },
+    {
+      "number": 958,
+      "title": "Chương 958: Nhà ta cũng khá là giàu có",
+      "file": "chapters/0958.json"
+    },
+    {
+      "number": 959,
+      "title": "Chương 959: Quyết đấu quý tộc",
+      "file": "chapters/0959.json"
+    },
+    {
+      "number": 960,
+      "title": "Chương 960: Cẩn thận phía sau ngươi",
+      "file": "chapters/0960.json"
+    },
+    {
+      "number": 961,
+      "title": "Chương 961: Con chó đố kỵ",
+      "file": "chapters/0961.json"
+    },
+    {
+      "number": 962,
+      "title": "Chương 962: Kẻ truy sát",
+      "file": "chapters/0962.json"
+    },
+    {
+      "number": 963,
+      "title": "Chương 963: Sấm rền âm thầm",
+      "file": "chapters/0963.json"
+    },
+    {
+      "number": 964,
+      "title": "Chương 964: Lôi Thần Thor",
+      "file": "chapters/0964.json"
+    },
+    {
+      "number": 965,
+      "title": "Chương 965: Lôi Thần Chi Chùy",
+      "file": "chapters/0965.json"
+    },
+    {
+      "number": 966,
+      "title": "Chương 966: Thế giới trong gương",
+      "file": "chapters/0966.json"
+    },
+    {
+      "number": 967,
+      "title": "Chương 965: Thu thập tình báo",
+      "file": "chapters/0967.json"
+    },
+    {
+      "number": 968,
+      "title": "Chương 966: Độ khó của việc thăng cấp",
+      "file": "chapters/0968.json"
+    },
+    {
+      "number": 969,
+      "title": "Chương 969: Uller",
+      "file": "chapters/0969.json"
+    },
+    {
+      "number": 970,
+      "title": "Chương 970: Billy Nhóc Con",
+      "file": "chapters/0970.json"
+    },
+    {
+      "number": 971,
+      "title": "Chương 969: Vận mệnh",
+      "file": "chapters/0971.json"
+    },
+    {
+      "number": 972,
+      "title": "Chương 970: Khóa mục tiêu",
+      "file": "chapters/0972.json"
+    },
+    {
+      "number": 973,
+      "title": "Chương 973: Lục mang tinh vận mệnh",
+      "file": "chapters/0973.json"
+    },
+    {
+      "number": 974,
+      "title": "Chương 972: Mũi tên bạc, đạn bạc",
+      "file": "chapters/0974.json"
+    },
+    {
+      "number": 975,
+      "title": "Chương 973: Thuần phục chim ưng",
+      "file": "chapters/0975.json"
+    },
+    {
+      "number": 976,
+      "title": "Chương 976: Thăm dò giới hạn năng lực",
+      "file": "chapters/0976.json"
+    },
+    {
+      "number": 977,
+      "title": "Chương 975: Bầy sói",
+      "file": "chapters/0977.json"
+    },
+    {
+      "number": 978,
+      "title": "Chương 976: Hợp chất X",
+      "file": "chapters/0978.json"
+    },
+    {
+      "number": 979,
+      "title": "Chương 979: Ngươi muốn liều mạng sao?",
+      "file": "chapters/0979.json"
+    },
+    {
+      "number": 980,
+      "title": "Chương 980: Thế giới trong gương mười hai tầng",
+      "file": "chapters/0980.json"
+    },
+    {
+      "number": 981,
+      "title": "Chương 981: Quần tinh vẫn lạc",
+      "file": "chapters/0981.json"
+    },
+    {
+      "number": 982,
+      "title": "Chương 982: Người trong gương",
+      "file": "chapters/0982.json"
+    },
+    {
+      "number": 983,
+      "title": "Chương 983: Mở cửa, thả Hoa Hoa!",
+      "file": "chapters/0983.json"
+    },
+    {
+      "number": 984,
+      "title": "Chương 984: Hắn lại mạnh mẽ đến thế!",
+      "file": "chapters/0984.json"
+    },
+    {
+      "number": 985,
+      "title": "Chương 983: Hy sinh vinh quang",
+      "file": "chapters/0985.json"
+    },
+    {
+      "number": 986,
+      "title": "Chương 986: Ánh mắt đổ dồn về phía hắn",
+      "file": "chapters/0986.json"
+    },
+    {
+      "number": 987,
+      "title": "Chương 985: Phong vân khắp nơi",
+      "file": "chapters/0987.json"
+    },
+    {
+      "number": 988,
+      "title": "Chương 986: Thanh Long",
+      "file": "chapters/0988.json"
+    },
+    {
+      "number": 989,
+      "title": "Chương 987: Kim Hy Triệt",
+      "file": "chapters/0989.json"
+    },
+    {
+      "number": 990,
+      "title": "Chương 990: Cự Lực",
+      "file": "chapters/0990.json"
+    },
+    {
+      "number": 991,
+      "title": "Chương 989: Sáo Trúc Biển Sương",
+      "file": "chapters/0991.json"
+    },
+    {
+      "number": 992,
+      "title": "Chương 992: Vạn vật điều hòa",
+      "file": "chapters/0992.json"
+    },
+    {
+      "number": 993,
+      "title": "Chương 991: Quỷ Thần Tử Thủ",
+      "file": "chapters/0993.json"
+    },
+    {
+      "number": 994,
+      "title": "Chương 992: Hải tặc đoàn",
+      "file": "chapters/0994.json"
+    },
+    {
+      "number": 995,
+      "title": "Chương 995: Hec-si-tơ (Hersist)",
+      "file": "chapters/0995.json"
     }
   ]
 }
