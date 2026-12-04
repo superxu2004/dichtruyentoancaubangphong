@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "11:36 04/12/2026",
-  "version_ts": 1796358982,
-  "total_chapters": 995,
+  "updated_at": "11:48 04/12/2026",
+  "version_ts": 1796359703,
+  "total_chapters": 1055,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -4983,6 +4983,306 @@
       "number": 995,
       "title": "Chương 995: Hec-si-tơ (Hersist)",
       "file": "chapters/0995.json"
+    },
+    {
+      "number": 996,
+      "title": "Chương 994: Gieo rắc ôn dịch",
+      "file": "chapters/0996.json"
+    },
+    {
+      "number": 997,
+      "title": "Chương 995: Song Long, Địa Ngục Mã",
+      "file": "chapters/0997.json"
+    },
+    {
+      "number": 998,
+      "title": "Chương 996: U Minh Vong Linh",
+      "file": "chapters/0998.json"
+    },
+    {
+      "number": 999,
+      "title": "Chương 997: Tiềm Long Tại Uyên",
+      "file": "chapters/0999.json"
+    },
+    {
+      "number": 1000,
+      "title": "Chương 998: Phải biết cách ngụy trang",
+      "file": "chapters/1000.json"
+    },
+    {
+      "number": 1001,
+      "title": "Chương 999: Medusa",
+      "file": "chapters/1001.json"
+    },
+    {
+      "number": 1002,
+      "title": "Chương 1000: Đại Thần Hồng Hoàn",
+      "file": "chapters/1002.json"
+    },
+    {
+      "number": 1003,
+      "title": "Chương 1003: Ta là Đặng Thần Thông",
+      "file": "chapters/1003.json"
+    },
+    {
+      "number": 1004,
+      "title": "Chương 1002: Ta đã nhìn thấu",
+      "file": "chapters/1004.json"
+    },
+    {
+      "number": 1005,
+      "title": "Chương 1005: Thiên Tùng Vân Kiếm",
+      "file": "chapters/1005.json"
+    },
+    {
+      "number": 1006,
+      "title": "Chương 1006: Tam Thần Khí",
+      "file": "chapters/1006.json"
+    },
+    {
+      "number": 1007,
+      "title": "Chương 1005: Ba chọi một",
+      "file": "chapters/1007.json"
+    },
+    {
+      "number": 1008,
+      "title": "Chương 1008: Con Mắt Nữ Yêu",
+      "file": "chapters/1008.json"
+    },
+    {
+      "number": 1009,
+      "title": "Chương 1007: Đến từ trong bóng tối",
+      "file": "chapters/1009.json"
+    },
+    {
+      "number": 1010,
+      "title": "Chương 1008: Những điều ngươi không biết",
+      "file": "chapters/1010.json"
+    },
+    {
+      "number": 1011,
+      "title": "Chương 1011: Tiêu diệt một người",
+      "file": "chapters/1011.json"
+    },
+    {
+      "number": 1012,
+      "title": "Chương 1012: Vũ khí của ngươi thật dễ dùng",
+      "file": "chapters/1012.json"
+    },
+    {
+      "number": 1013,
+      "title": "Chương 1013: Chân ngôn",
+      "file": "chapters/1013.json"
+    },
+    {
+      "number": 1014,
+      "title": "Chương 1012: Kế hoạch của Chu Chính",
+      "file": "chapters/1014.json"
+    },
+    {
+      "number": 1015,
+      "title": "Chương 1013: Công lao ngất trời",
+      "file": "chapters/1015.json"
+    },
+    {
+      "number": 1016,
+      "title": "Chương 1016: Cục diện chiến trường do một người tạo ra",
+      "file": "chapters/1016.json"
+    },
+    {
+      "number": 1017,
+      "title": "Chương 1015: Tang Hồn",
+      "file": "chapters/1017.json"
+    },
+    {
+      "number": 1018,
+      "title": "Chương 1016: Có quái vật",
+      "file": "chapters/1018.json"
+    },
+    {
+      "number": 1019,
+      "title": "Chương 1017: Đội Ác Ma",
+      "file": "chapters/1019.json"
+    },
+    {
+      "number": 1020,
+      "title": "Chương 1020: Iga",
+      "file": "chapters/1020.json"
+    },
+    {
+      "number": 1021,
+      "title": "Chương 1021: Bát Kỳ Đại Xà",
+      "file": "chapters/1021.json"
+    },
+    {
+      "number": 1022,
+      "title": "Chương 1022: Đại Dực Thiên Ma",
+      "file": "chapters/1022.json"
+    },
+    {
+      "number": 1023,
+      "title": "Chương 1021: Toàn thể rút lui",
+      "file": "chapters/1023.json"
+    },
+    {
+      "number": 1024,
+      "title": "Chương 1024: Bản thể ác ma",
+      "file": "chapters/1024.json"
+    },
+    {
+      "number": 1025,
+      "title": "Chương 1023: Với ta thì có liên quan gì?",
+      "file": "chapters/1025.json"
+    },
+    {
+      "number": 1026,
+      "title": "Chương 1026: Chu Tước và Bạch Hổ",
+      "file": "chapters/1026.json"
+    },
+    {
+      "number": 1027,
+      "title": "Chương 1025: Hành động riêng lẻ",
+      "file": "chapters/1027.json"
+    },
+    {
+      "number": 1028,
+      "title": "Chương 1026: Chu Tước Băng Ngục",
+      "file": "chapters/1028.json"
+    },
+    {
+      "number": 1029,
+      "title": "Chương 1029: Súng lục bạc",
+      "file": "chapters/1029.json"
+    },
+    {
+      "number": 1030,
+      "title": "Chương 1030: Quy không",
+      "file": "chapters/1030.json"
+    },
+    {
+      "number": 1031,
+      "title": "Chương 1031: Ngươi phải sống sót",
+      "file": "chapters/1031.json"
+    },
+    {
+      "number": 1032,
+      "title": "Chương 1032: Khôi lỗi sư",
+      "file": "chapters/1032.json"
+    },
+    {
+      "number": 1033,
+      "title": "Chương 1033: Săn bắt đại long miêu",
+      "file": "chapters/1033.json"
+    },
+    {
+      "number": 1034,
+      "title": "Chương 1034: Cuồng chiến sĩ",
+      "file": "chapters/1034.json"
+    },
+    {
+      "number": 1035,
+      "title": "Chương 1033: Nhục thân cường hãn",
+      "file": "chapters/1035.json"
+    },
+    {
+      "number": 1036,
+      "title": "Chương 1036: Khắc chế thuộc tính",
+      "file": "chapters/1036.json"
+    },
+    {
+      "number": 1037,
+      "title": "Chương 1035: Con mèo thổi sáo",
+      "file": "chapters/1037.json"
+    },
+    {
+      "number": 1038,
+      "title": "Chương 1038: Tang Hồn xuất động",
+      "file": "chapters/1038.json"
+    },
+    {
+      "number": 1039,
+      "title": "Chương 1037: Truy, Đào",
+      "file": "chapters/1039.json"
+    },
+    {
+      "number": 1040,
+      "title": "Chương 1040: Ta ra lệnh",
+      "file": "chapters/1040.json"
+    },
+    {
+      "number": 1041,
+      "title": "Chương 1039: Đã lâu không gặp",
+      "file": "chapters/1041.json"
+    },
+    {
+      "number": 1042,
+      "title": "Chương 1040: Khó xử? Vậy thì đừng xử nữa!",
+      "file": "chapters/1042.json"
+    },
+    {
+      "number": 1043,
+      "title": "Chương 1043: Máy xúc mang nhãn hiệu Tang Hồn",
+      "file": "chapters/1043.json"
+    },
+    {
+      "number": 1044,
+      "title": "Chương 1044: Nguồn gốc của thần xuất hiện!",
+      "file": "chapters/1044.json"
+    },
+    {
+      "number": 1045,
+      "title": "Chương 1045: Phá hủy Thần chi nguyên",
+      "file": "chapters/1045.json"
+    },
+    {
+      "number": 1046,
+      "title": "Chương 1046: Nhược Thủy Lưu Ly Long Thần",
+      "file": "chapters/1046.json"
+    },
+    {
+      "number": 1047,
+      "title": "Chương 1047: Tử Thủ Hạp",
+      "file": "chapters/1047.json"
+    },
+    {
+      "number": 1048,
+      "title": "Chương 1046: Ba vị Epsilon",
+      "file": "chapters/1048.json"
+    },
+    {
+      "number": 1049,
+      "title": "Chương 1047: Ba Hùng Tranh Sát",
+      "file": "chapters/1049.json"
+    },
+    {
+      "number": 1050,
+      "title": "Chương 1050: Một trò đùa",
+      "file": "chapters/1050.json"
+    },
+    {
+      "number": 1051,
+      "title": "Chương 1051: Hôm nay chơi rất vui",
+      "file": "chapters/1051.json"
+    },
+    {
+      "number": 1052,
+      "title": "Chương 1050: Lừa gạt tất cả mọi người",
+      "file": "chapters/1052.json"
+    },
+    {
+      "number": 1053,
+      "title": "Chương 1051: Hải Dương Chi Chủ xuất thủ",
+      "file": "chapters/1053.json"
+    },
+    {
+      "number": 1054,
+      "title": "Chương 1054: Đây chính là khoảng cách giữa ta và các ngươi",
+      "file": "chapters/1054.json"
+    },
+    {
+      "number": 1055,
+      "title": "Chương 1053: Đây chính là, phòng ngự tuyệt đối",
+      "file": "chapters/1055.json"
     }
   ]
 }
