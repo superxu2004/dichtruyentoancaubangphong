@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "03:15 05/12/2026",
-  "version_ts": 1796415305,
-  "total_chapters": 1841,
+  "updated_at": "03:18 05/12/2026",
+  "version_ts": 1796415489,
+  "total_chapters": 1844,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9213,6 +9213,21 @@
       "number": 1841,
       "title": "Chương 1841: Vây công một người",
       "file": "chapters/1841.json"
+    },
+    {
+      "number": 1842,
+      "title": "Chương 1840: Cửa ánh sáng thần thánh",
+      "file": "chapters/1842.json"
+    },
+    {
+      "number": 1843,
+      "title": "Chương 1843: Tham gia màn khảo thí vinh quang đi",
+      "file": "chapters/1843.json"
+    },
+    {
+      "number": 1844,
+      "title": "Chương 1844: Thể tư niệm trù tính thông tin",
+      "file": "chapters/1844.json"
     }
   ]
 }
