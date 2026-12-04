@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "23:40 04/12/2026",
-  "version_ts": 1796402403,
-  "total_chapters": 1308,
+  "updated_at": "00:12 05/12/2026",
+  "version_ts": 1796404339,
+  "total_chapters": 1368,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -6548,6 +6548,306 @@
       "number": 1308,
       "title": "Chương 1308: Thân phận của hắn",
       "file": "chapters/1308.json"
+    },
+    {
+      "number": 1309,
+      "title": "Chương 1309: Phong tục địa phương",
+      "file": "chapters/1309.json"
+    },
+    {
+      "number": 1310,
+      "title": "Chương 1308: Nhật ký người điên",
+      "file": "chapters/1310.json"
+    },
+    {
+      "number": 1311,
+      "title": "Chương 1311: Trước đài và sau màn",
+      "file": "chapters/1311.json"
+    },
+    {
+      "number": 1312,
+      "title": "Chương 1312: Những cường giả thế giới",
+      "file": "chapters/1312.json"
+    },
+    {
+      "number": 1313,
+      "title": "Chương 1313: Ca Lâu La",
+      "file": "chapters/1313.json"
+    },
+    {
+      "number": 1314,
+      "title": "Chương 1312: Doanh trại quân kháng chiến",
+      "file": "chapters/1314.json"
+    },
+    {
+      "number": 1315,
+      "title": "Chương 1315: Cầu viện",
+      "file": "chapters/1315.json"
+    },
+    {
+      "number": 1316,
+      "title": "Chương 1316: Hắn là Tuyết Sơn Thần Ưng",
+      "file": "chapters/1316.json"
+    },
+    {
+      "number": 1317,
+      "title": "Chương 1315: Gặp thì đã sao",
+      "file": "chapters/1317.json"
+    },
+    {
+      "number": 1318,
+      "title": "Chương 1318: Truyền Chiêu Pháp Hội khai mạc",
+      "file": "chapters/1318.json"
+    },
+    {
+      "number": 1319,
+      "title": "Chương 1319: Tái ngộ Táng Chủ",
+      "file": "chapters/1319.json"
+    },
+    {
+      "number": 1320,
+      "title": "Chương 1318: Thuần túy",
+      "file": "chapters/1320.json"
+    },
+    {
+      "number": 1321,
+      "title": "Chương 1321: Tế điển",
+      "file": "chapters/1321.json"
+    },
+    {
+      "number": 1322,
+      "title": "Chương 1320: Nghi thức Thiên táng",
+      "file": "chapters/1322.json"
+    },
+    {
+      "number": 1323,
+      "title": "Chương 1321: Cướp pháp trường",
+      "file": "chapters/1323.json"
+    },
+    {
+      "number": 1324,
+      "title": "Chương 1322: Lăng trì",
+      "file": "chapters/1324.json"
+    },
+    {
+      "number": 1325,
+      "title": "Chương 1323: Nhân trù",
+      "file": "chapters/1325.json"
+    },
+    {
+      "number": 1326,
+      "title": "Chương 1326: “Chiến thắng”",
+      "file": "chapters/1326.json"
+    },
+    {
+      "number": 1327,
+      "title": "Chương 1327: Ta đói rồi",
+      "file": "chapters/1327.json"
+    },
+    {
+      "number": 1328,
+      "title": "Chương 1328: Hướng về doanh trại của quân kháng chiến",
+      "file": "chapters/1328.json"
+    },
+    {
+      "number": 1329,
+      "title": "Chương 1329: Đối mặt với Tuyết Sơn Thần Ưng",
+      "file": "chapters/1329.json"
+    },
+    {
+      "number": 1330,
+      "title": "Chương 1330: Anh em",
+      "file": "chapters/1330.json"
+    },
+    {
+      "number": 1331,
+      "title": "Chương 1331: Bất Liệt Điên Ni Á",
+      "file": "chapters/1331.json"
+    },
+    {
+      "number": 1332,
+      "title": "Chương 1332: Đại gia, chúng ta làm bạn đi",
+      "file": "chapters/1332.json"
+    },
+    {
+      "number": 1333,
+      "title": "Chương 1333: Gặp lại Chu Vân Tước",
+      "file": "chapters/1333.json"
+    },
+    {
+      "number": 1334,
+      "title": "Chương 1334: Đạo sư Từ",
+      "file": "chapters/1334.json"
+    },
+    {
+      "number": 1335,
+      "title": "Chương 1333: Vương Cương ở lại",
+      "file": "chapters/1335.json"
+    },
+    {
+      "number": 1336,
+      "title": "Chương 1334: Ngươi đi làm giúp ta một việc",
+      "file": "chapters/1336.json"
+    },
+    {
+      "number": 1337,
+      "title": "Chương 1337: Mỹ nhân quan",
+      "file": "chapters/1337.json"
+    },
+    {
+      "number": 1338,
+      "title": "Chương 1336: Tu hành",
+      "file": "chapters/1338.json"
+    },
+    {
+      "number": 1339,
+      "title": "Chương 1337: Đại quân tập kết",
+      "file": "chapters/1339.json"
+    },
+    {
+      "number": 1340,
+      "title": "Chương 1338: Bạch cốt thành sơn",
+      "file": "chapters/1340.json"
+    },
+    {
+      "number": 1341,
+      "title": "Chương 1341: Biển Máu",
+      "file": "chapters/1341.json"
+    },
+    {
+      "number": 1342,
+      "title": "Chương 1342: Thi thể quỷ ba mắt",
+      "file": "chapters/1342.json"
+    },
+    {
+      "number": 1343,
+      "title": "Chương 1343: Ma dân",
+      "file": "chapters/1343.json"
+    },
+    {
+      "number": 1344,
+      "title": "Chương 1344: Cổ thành Ma Quốc",
+      "file": "chapters/1344.json"
+    },
+    {
+      "number": 1345,
+      "title": "Chương 1343: Lão nhân bên bờ biển",
+      "file": "chapters/1345.json"
+    },
+    {
+      "number": 1346,
+      "title": "Chương 1346: Thần bắn tỉa tái xuất",
+      "file": "chapters/1346.json"
+    },
+    {
+      "number": 1347,
+      "title": "Chương 1345: Người thứ hai",
+      "file": "chapters/1347.json"
+    },
+    {
+      "number": 1348,
+      "title": "Chương 1348: Mời chư vị ra tay",
+      "file": "chapters/1348.json"
+    },
+    {
+      "number": 1349,
+      "title": "Chương 1349: Diệt tuyệt",
+      "file": "chapters/1349.json"
+    },
+    {
+      "number": 1350,
+      "title": "Chương 1350: Đối địch",
+      "file": "chapters/1350.json"
+    },
+    {
+      "number": 1351,
+      "title": "Chương 1349: Bài ngửa",
+      "file": "chapters/1351.json"
+    },
+    {
+      "number": 1352,
+      "title": "Chương 1352: Bắn tỉa tầm siêu xa",
+      "file": "chapters/1352.json"
+    },
+    {
+      "number": 1353,
+      "title": "Chương 1353: Đạn siêu cấp",
+      "file": "chapters/1353.json"
+    },
+    {
+      "number": 1354,
+      "title": "Chương 1354: Kiếm Thuẫn",
+      "file": "chapters/1354.json"
+    },
+    {
+      "number": 1355,
+      "title": "Chương 1355: Không nói đạo lý",
+      "file": "chapters/1355.json"
+    },
+    {
+      "number": 1356,
+      "title": "Chương 1356: Ma Uyên",
+      "file": "chapters/1356.json"
+    },
+    {
+      "number": 1357,
+      "title": "Chương 1355: Dưới vực sâu ma quỷ",
+      "file": "chapters/1357.json"
+    },
+    {
+      "number": 1358,
+      "title": "Chương 1356: Đâu Suất Thiên",
+      "file": "chapters/1358.json"
+    },
+    {
+      "number": 1359,
+      "title": "Chương 1359: Viện tâm thần",
+      "file": "chapters/1359.json"
+    },
+    {
+      "number": 1360,
+      "title": "Chương 1360: Không thể trốn chạy không gian",
+      "file": "chapters/1360.json"
+    },
+    {
+      "number": 1361,
+      "title": "Chương 1361: Hợp tác tạm thời",
+      "file": "chapters/1361.json"
+    },
+    {
+      "number": 1362,
+      "title": "Chương 1362: Bóng đen quỷ dị",
+      "file": "chapters/1362.json"
+    },
+    {
+      "number": 1363,
+      "title": "Chương 1361: Đồng hóa",
+      "file": "chapters/1363.json"
+    },
+    {
+      "number": 1364,
+      "title": "Chương 1362: Vô Hạn",
+      "file": "chapters/1364.json"
+    },
+    {
+      "number": 1365,
+      "title": "Chương 1365: Mũi tên Cupid",
+      "file": "chapters/1365.json"
+    },
+    {
+      "number": 1366,
+      "title": "Chương 1366: Người quan sát",
+      "file": "chapters/1366.json"
+    },
+    {
+      "number": 1367,
+      "title": "Chương 1367: Không gian gấp nếp",
+      "file": "chapters/1367.json"
+    },
+    {
+      "number": 1368,
+      "title": "Chương 1366: Bắt giữ Ba Tư",
+      "file": "chapters/1368.json"
     }
   ]
 }
