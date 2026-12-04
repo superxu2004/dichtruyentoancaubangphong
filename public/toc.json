@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:12 04/12/2026",
-  "version_ts": 1796361165,
-  "total_chapters": 1175,
+  "updated_at": "12:20 04/12/2026",
+  "version_ts": 1796361647,
+  "total_chapters": 1184,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -5883,6 +5883,51 @@
       "number": 1175,
       "title": "Chương 1173: Thiên tài và cơ hội",
       "file": "chapters/1175.json"
+    },
+    {
+      "number": 1176,
+      "title": "Chương 1174: Trước khi đến Tần Lĩnh",
+      "file": "chapters/1176.json"
+    },
+    {
+      "number": 1177,
+      "title": "Chương 1175: Lời mời của Paji Gesang",
+      "file": "chapters/1177.json"
+    },
+    {
+      "number": 1178,
+      "title": "Chương 1176: Xuân Lôi xin xuất chiến",
+      "file": "chapters/1178.json"
+    },
+    {
+      "number": 1179,
+      "title": "Chương 1179: Điểm tướng",
+      "file": "chapters/1179.json"
+    },
+    {
+      "number": 1180,
+      "title": "Chương 1178: Trấn Nguyên Tử Tông Nhạc",
+      "file": "chapters/1180.json"
+    },
+    {
+      "number": 1181,
+      "title": "Chương 1181: Thẳng thắn năng lực",
+      "file": "chapters/1181.json"
+    },
+    {
+      "number": 1182,
+      "title": "Chương 1182: Nguyên thạch và bản nguyên",
+      "file": "chapters/1182.json"
+    },
+    {
+      "number": 1183,
+      "title": "Chương 1183: Long Mạch",
+      "file": "chapters/1183.json"
+    },
+    {
+      "number": 1184,
+      "title": "Chương 1184: Dưới đáy vực sâu",
+      "file": "chapters/1184.json"
     }
   ]
 }
