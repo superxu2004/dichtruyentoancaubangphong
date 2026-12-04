@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "10:54 04/12/2026",
-  "version_ts": 1796356495,
-  "total_chapters": 815,
+  "updated_at": "11:09 04/12/2026",
+  "version_ts": 1796357346,
+  "total_chapters": 875,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -4083,6 +4083,306 @@
       "number": 815,
       "title": "Chương 814: Rồng đen cũng là rồng",
       "file": "chapters/0815.json"
+    },
+    {
+      "number": 816,
+      "title": "Chương 815: Ngươi thanh cao, ngươi thật vĩ đại",
+      "file": "chapters/0816.json"
+    },
+    {
+      "number": 817,
+      "title": "Chương 817: Chúng sinh tướng nơi bến cảng",
+      "file": "chapters/0817.json"
+    },
+    {
+      "number": 818,
+      "title": "Chương 818: Dũng cảm gánh vác trách nhiệm",
+      "file": "chapters/0818.json"
+    },
+    {
+      "number": 819,
+      "title": "Chương 819: Chăm trẻ khó khăn",
+      "file": "chapters/0819.json"
+    },
+    {
+      "number": 820,
+      "title": "Chương 820: Ở nơi khác",
+      "file": "chapters/0820.json"
+    },
+    {
+      "number": 821,
+      "title": "Chương 820: Gây thêm phiền phức",
+      "file": "chapters/0821.json"
+    },
+    {
+      "number": 822,
+      "title": "Chương 822: Ta sợ mình không nhịn được",
+      "file": "chapters/0822.json"
+    },
+    {
+      "number": 823,
+      "title": "Chương 822: Biết ơn",
+      "file": "chapters/0823.json"
+    },
+    {
+      "number": 824,
+      "title": "Chương 824: Đều là nhân tài",
+      "file": "chapters/0824.json"
+    },
+    {
+      "number": 825,
+      "title": "Chương 824: Vây Long",
+      "file": "chapters/0825.json"
+    },
+    {
+      "number": 826,
+      "title": "Chương 826: Lưu Chính Nam",
+      "file": "chapters/0826.json"
+    },
+    {
+      "number": 827,
+      "title": "Chương 827: Yamada Masaminami",
+      "file": "chapters/0827.json"
+    },
+    {
+      "number": 828,
+      "title": "Chương 827: Các người không hiểu sự tàn khốc của thời mạt thế",
+      "file": "chapters/0828.json"
+    },
+    {
+      "number": 829,
+      "title": "Chương 829: Có rất nhiều chuyện ngươi không biết",
+      "file": "chapters/0829.json"
+    },
+    {
+      "number": 830,
+      "title": "Chương 830: Rùa biển đại dương",
+      "file": "chapters/0830.json"
+    },
+    {
+      "number": 831,
+      "title": "Chương 831: Dù sao ta cũng không phải là ác ma",
+      "file": "chapters/0831.json"
+    },
+    {
+      "number": 832,
+      "title": "Chương 831: Ta không nợ bọn họ",
+      "file": "chapters/0832.json"
+    },
+    {
+      "number": 833,
+      "title": "Chương 833: Lòng người hoang mang",
+      "file": "chapters/0833.json"
+    },
+    {
+      "number": 834,
+      "title": "Chương 834: Sự hối lỗi của Tô Noãn Hề",
+      "file": "chapters/0834.json"
+    },
+    {
+      "number": 835,
+      "title": "Chương 835: Bạo loạn ở khoang tàu tầng dưới",
+      "file": "chapters/0835.json"
+    },
+    {
+      "number": 836,
+      "title": "Chương 836: Kẻ trốn vé trên tàu",
+      "file": "chapters/0836.json"
+    },
+    {
+      "number": 837,
+      "title": "Chương 836: Thành toàn",
+      "file": "chapters/0837.json"
+    },
+    {
+      "number": 838,
+      "title": "Chương 838: Hả... tôi sao?",
+      "file": "chapters/0838.json"
+    },
+    {
+      "number": 839,
+      "title": "Chương 838: Chuyện này không liên quan đến ta",
+      "file": "chapters/0839.json"
+    },
+    {
+      "number": 840,
+      "title": "Chương 839: \"Diệu kế\"",
+      "file": "chapters/0840.json"
+    },
+    {
+      "number": 841,
+      "title": "Chương 841: Vấp phải đinh【Cộng 1】",
+      "file": "chapters/0841.json"
+    },
+    {
+      "number": 842,
+      "title": "Chương 842: Tranh đấu",
+      "file": "chapters/0842.json"
+    },
+    {
+      "number": 843,
+      "title": "Chương 843: Ôm đoàn",
+      "file": "chapters/0843.json"
+    },
+    {
+      "number": 844,
+      "title": "Chương 843: Thú dữ bị dồn vào đường cùng",
+      "file": "chapters/0844.json"
+    },
+    {
+      "number": 845,
+      "title": "Chương 844: Thay đổi cách sống",
+      "file": "chapters/0845.json"
+    },
+    {
+      "number": 846,
+      "title": "Chương 846: Tranh dũng đấu hung",
+      "file": "chapters/0846.json"
+    },
+    {
+      "number": 847,
+      "title": "Chương 847: Chiêu binh mãi mã",
+      "file": "chapters/0847.json"
+    },
+    {
+      "number": 848,
+      "title": "Chương 848: Đừng manh động",
+      "file": "chapters/0848.json"
+    },
+    {
+      "number": 849,
+      "title": "Chương 849: Tâm hỏa",
+      "file": "chapters/0849.json"
+    },
+    {
+      "number": 850,
+      "title": "Chương 850: Bên bờ vực tử vong",
+      "file": "chapters/0850.json"
+    },
+    {
+      "number": 851,
+      "title": "Chương 851: Một vụ cá cược",
+      "file": "chapters/0851.json"
+    },
+    {
+      "number": 852,
+      "title": "Chương 851: Bùng nổ",
+      "file": "chapters/0852.json"
+    },
+    {
+      "number": 853,
+      "title": "Chương 853: Kinh hoảng",
+      "file": "chapters/0853.json"
+    },
+    {
+      "number": 854,
+      "title": "Chương 854: Bí mật đó",
+      "file": "chapters/0854.json"
+    },
+    {
+      "number": 855,
+      "title": "Chương 855: Mời tiểu thư Chu giải quyết sự việc",
+      "file": "chapters/0855.json"
+    },
+    {
+      "number": 856,
+      "title": "Chương 855: Ngươi cũng không muốn chuyện này bị bác cả của ngươi biết chứ",
+      "file": "chapters/0856.json"
+    },
+    {
+      "number": 857,
+      "title": "Chương 857: Bạn thân tốt",
+      "file": "chapters/0857.json"
+    },
+    {
+      "number": 858,
+      "title": "Chương 858: Lòng người xao động",
+      "file": "chapters/0858.json"
+    },
+    {
+      "number": 859,
+      "title": "Chương 859: Kẻ nghi ngờ",
+      "file": "chapters/0859.json"
+    },
+    {
+      "number": 860,
+      "title": "Chương 860: Chất vấn",
+      "file": "chapters/0860.json"
+    },
+    {
+      "number": 861,
+      "title": "Chương 861: Kế hoạch tự cứu của đoàn Nham Lưu",
+      "file": "chapters/0861.json"
+    },
+    {
+      "number": 862,
+      "title": "Chương 861: Đánh cắp thiết bị liên lạc",
+      "file": "chapters/0862.json"
+    },
+    {
+      "number": 863,
+      "title": "Chương 862: Kình Long tập kích",
+      "file": "chapters/0863.json"
+    },
+    {
+      "number": 864,
+      "title": "Chương 863: 40 phút",
+      "file": "chapters/0864.json"
+    },
+    {
+      "number": 865,
+      "title": "Chương 864: Tín hiệu",
+      "file": "chapters/0865.json"
+    },
+    {
+      "number": 866,
+      "title": "Chương 866: Hải quân Colombia",
+      "file": "chapters/0866.json"
+    },
+    {
+      "number": 867,
+      "title": "Chương 866: Đẩy trách nhiệm trước",
+      "file": "chapters/0867.json"
+    },
+    {
+      "number": 868,
+      "title": "Chương 868: Chuẩn bị chiến đấu",
+      "file": "chapters/0868.json"
+    },
+    {
+      "number": 869,
+      "title": "Chương 869: Người Mưa",
+      "file": "chapters/0869.json"
+    },
+    {
+      "number": 870,
+      "title": "Chương 869: Lựa chọn khó khăn",
+      "file": "chapters/0870.json"
+    },
+    {
+      "number": 871,
+      "title": "Chương 871: Đầu hàng",
+      "file": "chapters/0871.json"
+    },
+    {
+      "number": 872,
+      "title": "Chương 872: Ta là đội trưởng đội điều tra khu Giang Nam",
+      "file": "chapters/0872.json"
+    },
+    {
+      "number": 873,
+      "title": "Chương 873: Chúa tể đại dương",
+      "file": "chapters/0873.json"
+    },
+    {
+      "number": 874,
+      "title": "Chương 874: Độn nhập bóng tối",
+      "file": "chapters/0874.json"
+    },
+    {
+      "number": 875,
+      "title": "Chương 875: Xâu thịt nướng",
+      "file": "chapters/0875.json"
     }
   ]
 }
