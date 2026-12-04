@@ -174,7 +174,7 @@ class Translator:
         self.idx = 0
 
     def _build_pool(self, keys):
-        skip = ("embedding", "imagen", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma")
+        skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
         pool, saw_quota = [], False
         for ki, key in enumerate(keys, 1):
             c, found = genai.Client(api_key=key), []
@@ -184,25 +184,28 @@ class Translator:
                     acts = getattr(m, "supported_actions", None) or []
                     if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
                         found.append(n)
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
             sc = lambda x: 0 if "flash-lite" in x.lower() else 1 if ("2.5-flash" in x.lower() or "3-flash" in x.lower()) else 2 if "flash" in x.lower() else 3
-            cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]))[:10]
+            cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]))[:6]
             ok, bak = [], []
             for m_name in cands:
                 try:
                     r = c.models.generate_content(model=m_name, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
                     if r and (r.text or "").strip():
                         ok.append(m_name)
-                        if len(ok) >= 5:
+                        if len(ok) >= 4:
                             break
                 except Exception as e:
-                    msg = str(e).lower()
+                    short = str(e).replace("\n", " ")[:140]
+                    msg = short.lower()
+                    print(f"  [Test] Key#{ki}:{m_name} lỗi -> {short}")
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         saw_quota = True
                     elif any(k in msg for k in ("503", "unavailable", "high demand")):
                         bak.append(m_name)
-            for m_name in ok + [m for m in bak if m not in ok]:
+            chosen = ok + [m for m in bak if m not in ok][:2]
+            for m_name in chosen:
                 pool.append((c, f"Key#{ki}", m_name))
         if not pool:
             if saw_quota:
@@ -216,35 +219,36 @@ class Translator:
         tried = 0
         while self.pool:
             c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
-            for i in range(1, 4):
+            for i in range(1, 3):
                 try:
                     r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
                     return (r.text or "").strip()
                 except Exception as e:
-                    msg = str(e).lower()
+                    short = str(e).replace("\n", " ")[:140]
+                    msg = short.lower()
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         if i == 1 and "day" not in msg and "limit: 0" not in msg:
                             time.sleep(15)
                             continue
-                        print(f"  [Hết quota] Bỏ {k_lbl}:{m_name} -> chuyển sang cặp kế tiếp")
+                        print(f"  [Hết quota] Bỏ {k_lbl}:{m_name} ({short})")
                         self.pool.pop(self.idx % len(self.pool))
                         if self.pool:
                             self.idx %= len(self.pool)
                         break
                     if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded")):
-                        if i < 3:
-                            time.sleep(i * 12)
+                        if i < 2:
+                            time.sleep(8)
                             continue
                         tried += 1
-                        if tried >= len(self.pool) * 2:
-                            raise StopBatch("Máy chủ quá tải 503.", False) from e
+                        if tried >= len(self.pool):
+                            raise StopBatch(f"Máy chủ quá tải 503 ({short})", False) from e
                         self.idx = (self.idx + 1) % len(self.pool)
                         _, nk, nm = self.pool[self.idx]
-                        print(f"  [Đổi do 503] -> {nk}:{nm}")
+                        print(f"  [Đổi do 503] {k_lbl}:{m_name} -> {nk}:{nm} | {short}")
                         break
-                    if i == 3:
+                    if i == 2:
                         raise
-                    time.sleep(4 * i)
+                    time.sleep(4)
         raise StopBatch("Tất cả Key/Model đều đã hết hạn mức ngày.", True)
 
     def trans_chap(self, num, r_title, r_text, ctx=""):
@@ -254,7 +258,7 @@ class Translator:
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 4000:
+            if cur and clen + len(p) > 3200:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
