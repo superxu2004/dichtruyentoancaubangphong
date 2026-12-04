@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "02:24 05/12/2026",
-  "version_ts": 1796412271,
-  "total_chapters": 1757,
+  "updated_at": "02:53 05/12/2026",
+  "version_ts": 1796414021,
+  "total_chapters": 1817,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -8793,6 +8793,306 @@
       "number": 1757,
       "title": "Chương 1757: Đòi hỏi kỹ thuật",
       "file": "chapters/1757.json"
+    },
+    {
+      "number": 1758,
+      "title": "Chương 1758: Kẻ mạnh được xây đắp từ những thi hài",
+      "file": "chapters/1758.json"
+    },
+    {
+      "number": 1759,
+      "title": "Chương 1759: Bản chất của năng lượng",
+      "file": "chapters/1759.json"
+    },
+    {
+      "number": 1760,
+      "title": "Chương 1758: Tiếng gọi của Perun",
+      "file": "chapters/1760.json"
+    },
+    {
+      "number": 1761,
+      "title": "Chương 1759: Sự dị động của Fremont",
+      "file": "chapters/1761.json"
+    },
+    {
+      "number": 1762,
+      "title": "Chương 1760: Cơ thể",
+      "file": "chapters/1762.json"
+    },
+    {
+      "number": 1763,
+      "title": "Chương 1763: Văn minh cơ khí",
+      "file": "chapters/1763.json"
+    },
+    {
+      "number": 1764,
+      "title": "Chương 1762: Hang động",
+      "file": "chapters/1764.json"
+    },
+    {
+      "number": 1765,
+      "title": "Chương 1765: Cơ giáp",
+      "file": "chapters/1765.json"
+    },
+    {
+      "number": 1766,
+      "title": "Chương 1766: Cơ giáp (2)",
+      "file": "chapters/1766.json"
+    },
+    {
+      "number": 1767,
+      "title": "Chương 1767: Cơ giáp 3 [Chương gộp 2 trong 1]",
+      "file": "chapters/1767.json"
+    },
+    {
+      "number": 1768,
+      "title": "Chương 1768: Thế giới đảo ảnh",
+      "file": "chapters/1768.json"
+    },
+    {
+      "number": 1769,
+      "title": "Chương 1767: Thất thủ thủ phủ",
+      "file": "chapters/1769.json"
+    },
+    {
+      "number": 1770,
+      "title": "Chương 1770: Mạng lưới tình báo của nhà họ Đặng",
+      "file": "chapters/1770.json"
+    },
+    {
+      "number": 1771,
+      "title": "Chương 1771: Viễn Đông",
+      "file": "chapters/1771.json"
+    },
+    {
+      "number": 1772,
+      "title": "Chương 1770: Đừng đến gần",
+      "file": "chapters/1772.json"
+    },
+    {
+      "number": 1773,
+      "title": "Chương 1771: Cùng đến Fremont",
+      "file": "chapters/1773.json"
+    },
+    {
+      "number": 1774,
+      "title": "Chương 1774: Đặc công 【Linh】",
+      "file": "chapters/1774.json"
+    },
+    {
+      "number": 1775,
+      "title": "Chương 1775: Dạng hình người",
+      "file": "chapters/1775.json"
+    },
+    {
+      "number": 1776,
+      "title": "Chương 1774: Đoàn quân sinh mệnh cơ khí",
+      "file": "chapters/1776.json"
+    },
+    {
+      "number": 1777,
+      "title": "Chương 1775: Tuyết Kiêu",
+      "file": "chapters/1777.json"
+    },
+    {
+      "number": 1778,
+      "title": "Chương 1778: Hạt nhân sinh mệnh máy móc",
+      "file": "chapters/1778.json"
+    },
+    {
+      "number": 1779,
+      "title": "Chương 1777: Công nghệ giúp nền văn minh tiến bộ mấy trăm năm",
+      "file": "chapters/1779.json"
+    },
+    {
+      "number": 1780,
+      "title": "Chương 1780: Ngươi cũng tới",
+      "file": "chapters/1780.json"
+    },
+    {
+      "number": 1781,
+      "title": "Chương 1781: Nhóm trò chuyện chư quốc",
+      "file": "chapters/1781.json"
+    },
+    {
+      "number": 1782,
+      "title": "Chương 1782: Hẹn chiến Vua Arthur",
+      "file": "chapters/1782.json"
+    },
+    {
+      "number": 1783,
+      "title": "Chương 1783: Bạt Đát La thảo phạt quân đoàn cơ khí",
+      "file": "chapters/1783.json"
+    },
+    {
+      "number": 1784,
+      "title": "Chương 1782: Không phải chứ, chúng mạnh đến vậy sao?",
+      "file": "chapters/1784.json"
+    },
+    {
+      "number": 1785,
+      "title": "Chương 1783: Thứ này có duyên với ta",
+      "file": "chapters/1785.json"
+    },
+    {
+      "number": 1786,
+      "title": "Chương 1786: Cấy ghép mã độc",
+      "file": "chapters/1786.json"
+    },
+    {
+      "number": 1787,
+      "title": "Chương 1787: Thành Samaran",
+      "file": "chapters/1787.json"
+    },
+    {
+      "number": 1788,
+      "title": "Chương 1786: Đồ của ta đâu rồi?",
+      "file": "chapters/1788.json"
+    },
+    {
+      "number": 1789,
+      "title": "Chương 1789: Rốt cuộc là ai làm?",
+      "file": "chapters/1789.json"
+    },
+    {
+      "number": 1790,
+      "title": "Chương 1790: Không thổi gió thì cũng mưa",
+      "file": "chapters/1790.json"
+    },
+    {
+      "number": 1791,
+      "title": "Chương 1791: Ngày thất thủ",
+      "file": "chapters/1791.json"
+    },
+    {
+      "number": 1792,
+      "title": "Chương 1792: Tinh thể năng lượng màu đỏ",
+      "file": "chapters/1792.json"
+    },
+    {
+      "number": 1793,
+      "title": "Chương 1793: Mâu phá khiên",
+      "file": "chapters/1793.json"
+    },
+    {
+      "number": 1794,
+      "title": "Chương 1794: Chia ba bảy",
+      "file": "chapters/1794.json"
+    },
+    {
+      "number": 1795,
+      "title": "Chương 1793: Ồ? Lấy tùy ý sao?",
+      "file": "chapters/1795.json"
+    },
+    {
+      "number": 1796,
+      "title": "Chương 1794: Âm thầm chờ đợi",
+      "file": "chapters/1796.json"
+    },
+    {
+      "number": 1797,
+      "title": "Chương 1797: Cực hàn tuyệt cảnh",
+      "file": "chapters/1797.json"
+    },
+    {
+      "number": 1798,
+      "title": "Chương 1798: Chu Sê Bá Hợp",
+      "file": "chapters/1798.json"
+    },
+    {
+      "number": 1799,
+      "title": "Chương 1799: Thập ma thần",
+      "file": "chapters/1799.json"
+    },
+    {
+      "number": 1800,
+      "title": "Chương 1800: Tiếp sức",
+      "file": "chapters/1800.json"
+    },
+    {
+      "number": 1801,
+      "title": "Chương 1801: Không gian chấn động",
+      "file": "chapters/1801.json"
+    },
+    {
+      "number": 1802,
+      "title": "Chương 1802: Ép xung",
+      "file": "chapters/1802.json"
+    },
+    {
+      "number": 1803,
+      "title": "Chương 1803: Phòng thủ và phản kích",
+      "file": "chapters/1803.json"
+    },
+    {
+      "number": 1804,
+      "title": "Chương 1802: Di tích",
+      "file": "chapters/1804.json"
+    },
+    {
+      "number": 1805,
+      "title": "Chương 1805: Ngươi tự đi mà cắt",
+      "file": "chapters/1805.json"
+    },
+    {
+      "number": 1806,
+      "title": "Chương 1806: Kẻ mạnh hơn hắn hãy còn chín người",
+      "file": "chapters/1806.json"
+    },
+    {
+      "number": 1807,
+      "title": "Chương 1807: Lớp vỏ kim loại",
+      "file": "chapters/1807.json"
+    },
+    {
+      "number": 1808,
+      "title": "Chương 1808: Mục tiêu của chúng ta là biển cả sao trời",
+      "file": "chapters/1808.json"
+    },
+    {
+      "number": 1809,
+      "title": "Chương 1807: Sâu bọ",
+      "file": "chapters/1809.json"
+    },
+    {
+      "number": 1810,
+      "title": "Chương 1810: Hội nghị Frimont",
+      "file": "chapters/1810.json"
+    },
+    {
+      "number": 1811,
+      "title": "Chương 1809: Trò chuyện với vua Arthur",
+      "file": "chapters/1811.json"
+    },
+    {
+      "number": 1812,
+      "title": "Chương 1812: Bảo xưởng dưới lòng đất",
+      "file": "chapters/1812.json"
+    },
+    {
+      "number": 1813,
+      "title": "Chương 1813: Ma thần thảo phạt",
+      "file": "chapters/1813.json"
+    },
+    {
+      "number": 1814,
+      "title": "Chương 1814: Hướng thần minh tế tự",
+      "file": "chapters/1814.json"
+    },
+    {
+      "number": 1815,
+      "title": "Chương 1815: Công nghệ của các ngươi dùng rất tốt",
+      "file": "chapters/1815.json"
+    },
+    {
+      "number": 1816,
+      "title": "Chương 1816: Nịch chuyển thời gian",
+      "file": "chapters/1816.json"
+    },
+    {
+      "number": 1817,
+      "title": "Chương 1815: Trojan xâm nhập",
+      "file": "chapters/1817.json"
     }
   ]
 }
