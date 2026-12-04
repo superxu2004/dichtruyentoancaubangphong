@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "11:59 04/12/2026",
-  "version_ts": 1796360395,
-  "total_chapters": 1115,
+  "updated_at": "12:12 04/12/2026",
+  "version_ts": 1796361165,
+  "total_chapters": 1175,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -5583,6 +5583,306 @@
       "number": 1115,
       "title": "Chương 1115: Ta đã cho phép ngươi đi chưa?",
       "file": "chapters/1115.json"
+    },
+    {
+      "number": 1116,
+      "title": "Chương 1116: Kích Diệt Vong",
+      "file": "chapters/1116.json"
+    },
+    {
+      "number": 1117,
+      "title": "Chương 1115: Lời Sấm Truyền",
+      "file": "chapters/1117.json"
+    },
+    {
+      "number": 1118,
+      "title": "Chương 1116: Suy nghĩ của Lục Khả Nhiên",
+      "file": "chapters/1118.json"
+    },
+    {
+      "number": 1119,
+      "title": "Chương 1119: Khoa học chính là sức mạnh",
+      "file": "chapters/1119.json"
+    },
+    {
+      "number": 1120,
+      "title": "Chương 1120: Cảm giác khủng hoảng",
+      "file": "chapters/1120.json"
+    },
+    {
+      "number": 1121,
+      "title": "Chương 1121: Điểm thạch thành kim",
+      "file": "chapters/1121.json"
+    },
+    {
+      "number": 1122,
+      "title": "Chương 1120: Nâng cấp đội ngũ",
+      "file": "chapters/1122.json"
+    },
+    {
+      "number": 1123,
+      "title": "Chương 1121: Vô U Cốc",
+      "file": "chapters/1123.json"
+    },
+    {
+      "number": 1124,
+      "title": "Chương 1124: Khoáng thạch",
+      "file": "chapters/1124.json"
+    },
+    {
+      "number": 1125,
+      "title": "Chương 1125: Trấn Nguyên Tử",
+      "file": "chapters/1125.json"
+    },
+    {
+      "number": 1126,
+      "title": "Chương 1126: Trùng Mẫu",
+      "file": "chapters/1126.json"
+    },
+    {
+      "number": 1127,
+      "title": "Chương 1125: Toàn diện nâng cấp",
+      "file": "chapters/1127.json"
+    },
+    {
+      "number": 1128,
+      "title": "Chương 1126: Sự triệu hoán của Thịnh Kinh",
+      "file": "chapters/1128.json"
+    },
+    {
+      "number": 1129,
+      "title": "Chương 1127: Nguyên",
+      "file": "chapters/1129.json"
+    },
+    {
+      "number": 1130,
+      "title": "Chương 1130: Cùng nhau khai thác",
+      "file": "chapters/1130.json"
+    },
+    {
+      "number": 1131,
+      "title": "Chương 1131: Cờ vua",
+      "file": "chapters/1131.json"
+    },
+    {
+      "number": 1132,
+      "title": "Chương 1132: Đòi người",
+      "file": "chapters/1132.json"
+    },
+    {
+      "number": 1133,
+      "title": "Chương 1131: Kiểm tra Tinh Vệ",
+      "file": "chapters/1133.json"
+    },
+    {
+      "number": 1134,
+      "title": "Chương 1134: Không gian bóng tối",
+      "file": "chapters/1134.json"
+    },
+    {
+      "number": 1135,
+      "title": "Chương 1133: Lời từ biệt với ếch xanh",
+      "file": "chapters/1135.json"
+    },
+    {
+      "number": 1136,
+      "title": "Chương 1134: Quạ",
+      "file": "chapters/1136.json"
+    },
+    {
+      "number": 1137,
+      "title": "Chương 1135: Tây Bắc Vương",
+      "file": "chapters/1137.json"
+    },
+    {
+      "number": 1138,
+      "title": "Chương 1136: Oan gia",
+      "file": "chapters/1138.json"
+    },
+    {
+      "number": 1139,
+      "title": "Chương 1139: Lưỡi dao sắc bén",
+      "file": "chapters/1139.json"
+    },
+    {
+      "number": 1140,
+      "title": "Chương 1138: Lời đồn chỉ là cửa miệng",
+      "file": "chapters/1140.json"
+    },
+    {
+      "number": 1141,
+      "title": "Chương 1139: Vương phủ",
+      "file": "chapters/1141.json"
+    },
+    {
+      "number": 1142,
+      "title": "Chương 1142: Lê Dạng Dạng",
+      "file": "chapters/1142.json"
+    },
+    {
+      "number": 1143,
+      "title": "Chương 1141: Đại khu Tây Nam",
+      "file": "chapters/1143.json"
+    },
+    {
+      "number": 1144,
+      "title": "Chương 1144: Sáu đại khu cùng tới",
+      "file": "chapters/1144.json"
+    },
+    {
+      "number": 1145,
+      "title": "Chương 1143: Bị nhắm tới",
+      "file": "chapters/1145.json"
+    },
+    {
+      "number": 1146,
+      "title": "Chương 1144: Hạ chiến thư",
+      "file": "chapters/1146.json"
+    },
+    {
+      "number": 1147,
+      "title": "Chương 1145: Hội nghị đỉnh cao",
+      "file": "chapters/1147.json"
+    },
+    {
+      "number": 1148,
+      "title": "Chương 1146: Vương trùng và Trùng mẫu",
+      "file": "chapters/1148.json"
+    },
+    {
+      "number": 1149,
+      "title": "Chương 1149: Từng bước ép sát",
+      "file": "chapters/1149.json"
+    },
+    {
+      "number": 1150,
+      "title": "Chương 1148: Ta muốn đánh cược mạng sống với ngươi!",
+      "file": "chapters/1150.json"
+    },
+    {
+      "number": 1151,
+      "title": "Chương 1149: Ta yêu cầu ngươi trả phí ra sân",
+      "file": "chapters/1151.json"
+    },
+    {
+      "number": 1152,
+      "title": "Chương 1152: Ta chính là ý trời",
+      "file": "chapters/1152.json"
+    },
+    {
+      "number": 1153,
+      "title": "Chương 1151: Ngô niệm giai trảm",
+      "file": "chapters/1153.json"
+    },
+    {
+      "number": 1154,
+      "title": "Chương 1152: Ở trên ngươi",
+      "file": "chapters/1154.json"
+    },
+    {
+      "number": 1155,
+      "title": "Chương 1155: Thời không đối không gian",
+      "file": "chapters/1155.json"
+    },
+    {
+      "number": 1156,
+      "title": "Chương 1154: Vua Chiến Tranh",
+      "file": "chapters/1156.json"
+    },
+    {
+      "number": 1157,
+      "title": "Chương 1155: Thiên Hỏa",
+      "file": "chapters/1157.json"
+    },
+    {
+      "number": 1158,
+      "title": "Chương 1158: Phòng ngự gần như hoàn hảo",
+      "file": "chapters/1158.json"
+    },
+    {
+      "number": 1159,
+      "title": "Chương 1159: Cơn mưa lạnh lẽo [Chúc mừng năm mới]",
+      "file": "chapters/1159.json"
+    },
+    {
+      "number": 1160,
+      "title": "Chương 1158: Sự dao động của Lý Trường Cung",
+      "file": "chapters/1160.json"
+    },
+    {
+      "number": 1161,
+      "title": "Chương 1161: Dần dần tan rã",
+      "file": "chapters/1161.json"
+    },
+    {
+      "number": 1162,
+      "title": "Chương 1162: Quần tinh trụy lạc",
+      "file": "chapters/1162.json"
+    },
+    {
+      "number": 1163,
+      "title": "Chương 1161: Sẽ không thế chứ?",
+      "file": "chapters/1163.json"
+    },
+    {
+      "number": 1164,
+      "title": "Chương 1162: Cần tiền hay cần mặt",
+      "file": "chapters/1164.json"
+    },
+    {
+      "number": 1165,
+      "title": "Chương 1163: Bốn biển chấn động, dĩ hòa vi quý",
+      "file": "chapters/1165.json"
+    },
+    {
+      "number": 1166,
+      "title": "Chương 1164: Tìm kiếm cố nhân",
+      "file": "chapters/1166.json"
+    },
+    {
+      "number": 1167,
+      "title": "Chương 1167: Cậu đúng là đói khát rồi",
+      "file": "chapters/1167.json"
+    },
+    {
+      "number": 1168,
+      "title": "Chương 1168: Thua người không thua trận",
+      "file": "chapters/1168.json"
+    },
+    {
+      "number": 1169,
+      "title": "Chương 1169: Cầu nguyện",
+      "file": "chapters/1169.json"
+    },
+    {
+      "number": 1170,
+      "title": "Chương 1170: Dị nhân bẩm sinh",
+      "file": "chapters/1170.json"
+    },
+    {
+      "number": 1171,
+      "title": "Chương 1171: Quá khứ của Hậu Thổ",
+      "file": "chapters/1171.json"
+    },
+    {
+      "number": 1172,
+      "title": "Chương 1172: Bạn học cũ hội ngộ",
+      "file": "chapters/1172.json"
+    },
+    {
+      "number": 1173,
+      "title": "Chương 1173: Vợ chồng phú quý nay",
+      "file": "chapters/1173.json"
+    },
+    {
+      "number": 1174,
+      "title": "Chương 1174: Bệnh kiều",
+      "file": "chapters/1174.json"
+    },
+    {
+      "number": 1175,
+      "title": "Chương 1173: Thiên tài và cơ hội",
+      "file": "chapters/1175.json"
     }
   ]
 }
