@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "12:20 04/12/2026",
-  "version_ts": 1796361647,
-  "total_chapters": 1184,
+  "updated_at": "22:30 04/12/2026",
+  "version_ts": 1796398227,
+  "total_chapters": 1211,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -5928,6 +5928,141 @@
       "number": 1184,
       "title": "Chương 1184: Dưới đáy vực sâu",
       "file": "chapters/1184.json"
+    },
+    {
+      "number": 1185,
+      "title": "Chương 1185: Đàn rết đất",
+      "file": "chapters/1185.json"
+    },
+    {
+      "number": 1186,
+      "title": "Chương 1186: Vũ Trang Dạng Người",
+      "file": "chapters/1186.json"
+    },
+    {
+      "number": 1187,
+      "title": "Chương 1187: Thỉnh Thần",
+      "file": "chapters/1187.json"
+    },
+    {
+      "number": 1188,
+      "title": "Chương 1188: Quạ Tai Ách",
+      "file": "chapters/1188.json"
+    },
+    {
+      "number": 1189,
+      "title": "Chương 1189: Vây sát Trùng Mẫu",
+      "file": "chapters/1189.json"
+    },
+    {
+      "number": 1190,
+      "title": "Chương 1190: Siêu Tốc Tái Sinh",
+      "file": "chapters/1190.json"
+    },
+    {
+      "number": 1191,
+      "title": "Chương 1191: Bị cầm chân",
+      "file": "chapters/1191.json"
+    },
+    {
+      "number": 1192,
+      "title": "Chương 1192: Cầu viện",
+      "file": "chapters/1192.json"
+    },
+    {
+      "number": 1193,
+      "title": "Chương 1193: Bốn Đánh Một",
+      "file": "chapters/1193.json"
+    },
+    {
+      "number": 1194,
+      "title": "Chương 1194: Vương Trùng",
+      "file": "chapters/1194.json"
+    },
+    {
+      "number": 1195,
+      "title": "Chương 1195: Chiến thôi!",
+      "file": "chapters/1195.json"
+    },
+    {
+      "number": 1196,
+      "title": "Chương 1196: Dị thú hung hãn",
+      "file": "chapters/1196.json"
+    },
+    {
+      "number": 1197,
+      "title": "Chương 1197: Vực thẳm hỗn chiến",
+      "file": "chapters/1197.json"
+    },
+    {
+      "number": 1198,
+      "title": "Chương 1198: Cuồng triều rết đất",
+      "file": "chapters/1198.json"
+    },
+    {
+      "number": 1199,
+      "title": "Chương 1199: Mỗi người trổ tài",
+      "file": "chapters/1199.json"
+    },
+    {
+      "number": 1200,
+      "title": "Chương 1200: Chiến đấu, sướng!",
+      "file": "chapters/1200.json"
+    },
+    {
+      "number": 1201,
+      "title": "Chương 1201: Tác chiến liên hợp",
+      "file": "chapters/1201.json"
+    },
+    {
+      "number": 1202,
+      "title": "Chương 1202: Hai con Vương Trùng?",
+      "file": "chapters/1202.json"
+    },
+    {
+      "number": 1203,
+      "title": "Chương 1203: Sóng âm",
+      "file": "chapters/1203.json"
+    },
+    {
+      "number": 1204,
+      "title": "Chương 1204: Khắc địch",
+      "file": "chapters/1204.json"
+    },
+    {
+      "number": 1205,
+      "title": "Chương 1205: Cách Dùng Chính Xác Của Đại Long Mao",
+      "file": "chapters/1205.json"
+    },
+    {
+      "number": 1206,
+      "title": "Chương 1206: Cuồng triều kim loại",
+      "file": "chapters/1206.json"
+    },
+    {
+      "number": 1207,
+      "title": "Chương 1207: Truy vong trục bắc",
+      "file": "chapters/1207.json"
+    },
+    {
+      "number": 1208,
+      "title": "Chương 1206: Chim cắt",
+      "file": "chapters/1208.json"
+    },
+    {
+      "number": 1209,
+      "title": "Chương 1209: Mãnh cầm",
+      "file": "chapters/1209.json"
+    },
+    {
+      "number": 1210,
+      "title": "Chương 1208: Chớp mắt",
+      "file": "chapters/1210.json"
+    },
+    {
+      "number": 1211,
+      "title": "Chương 1211: Thế giới dưới lòng đất",
+      "file": "chapters/1211.json"
     }
   ]
 }
