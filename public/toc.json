@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "22:30 05/12/2026",
-  "version_ts": 1796484618,
-  "total_chapters": 1975,
+  "updated_at": "22:44 05/12/2026",
+  "version_ts": 1796485445,
+  "total_chapters": 2035,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -9883,6 +9883,306 @@
       "number": 1975,
       "title": "Chương 1975: Núi Quốc Hủ",
       "file": "chapters/1975.json"
+    },
+    {
+      "number": 1976,
+      "title": "Chương 1974: Lĩnh vực Nghịch Entropy",
+      "file": "chapters/1976.json"
+    },
+    {
+      "number": 1977,
+      "title": "Chương 1975: Hắc thạch Kaaba",
+      "file": "chapters/1977.json"
+    },
+    {
+      "number": 1978,
+      "title": "Chương 1978: Lĩnh vực Nghịch Entropy (2)",
+      "file": "chapters/1978.json"
+    },
+    {
+      "number": 1979,
+      "title": "Chương 1979: Đạo Nghĩa Kỵ Sĩ",
+      "file": "chapters/1979.json"
+    },
+    {
+      "number": 1980,
+      "title": "Chương 1978: Vực Nhược Thủy",
+      "file": "chapters/1980.json"
+    },
+    {
+      "number": 1981,
+      "title": "Chương 1979: Nhược Thủy Chi Uyên 2",
+      "file": "chapters/1981.json"
+    },
+    {
+      "number": 1982,
+      "title": "Chương 1982: Vực Nhược Thủy (3)",
+      "file": "chapters/1982.json"
+    },
+    {
+      "number": 1983,
+      "title": "Chương 1983: Cảm giác bất thường",
+      "file": "chapters/1983.json"
+    },
+    {
+      "number": 1984,
+      "title": "Chương 1984: Cảm giác không hài hòa (2)",
+      "file": "chapters/1984.json"
+    },
+    {
+      "number": 1985,
+      "title": "Chương 1985: Chặn giết",
+      "file": "chapters/1985.json"
+    },
+    {
+      "number": 1986,
+      "title": "Chương 1986: Người trong bóng tối",
+      "file": "chapters/1986.json"
+    },
+    {
+      "number": 1987,
+      "title": "Chương 1987: Cái giá của kẻ chặn đường",
+      "file": "chapters/1987.json"
+    },
+    {
+      "number": 1988,
+      "title": "Chương 1986: Trương Dịch VS Phá Không (1)",
+      "file": "chapters/1988.json"
+    },
+    {
+      "number": 1989,
+      "title": "Chương 1987: Trương Dịch VS Phá Không (2)",
+      "file": "chapters/1989.json"
+    },
+    {
+      "number": 1990,
+      "title": "Chương 1990: Đao Ý Tử Vong",
+      "file": "chapters/1990.json"
+    },
+    {
+      "number": 1991,
+      "title": "Chương 1991: Quốc gia phá diệt",
+      "file": "chapters/1991.json"
+    },
+    {
+      "number": 1992,
+      "title": "Chương 1992: Quá tải · Ma Thần Khải Giáp",
+      "file": "chapters/1992.json"
+    },
+    {
+      "number": 1993,
+      "title": "Chương 1993: Không tồn tại cảm",
+      "file": "chapters/1993.json"
+    },
+    {
+      "number": 1994,
+      "title": "Chương 1994: Cát Hoằng cứu ta!",
+      "file": "chapters/1994.json"
+    },
+    {
+      "number": 1995,
+      "title": "Chương 1995: Thuyết quả cam thối",
+      "file": "chapters/1995.json"
+    },
+    {
+      "number": 1996,
+      "title": "Chương 1996: Vô Lượng Hạp Quan",
+      "file": "chapters/1996.json"
+    },
+    {
+      "number": 1997,
+      "title": "Chương 1995: Hai đại vương quốc dưới đáy biển",
+      "file": "chapters/1997.json"
+    },
+    {
+      "number": 1998,
+      "title": "Chương 1998: Bắc phong như đao, tàn dương tựa huyết",
+      "file": "chapters/1998.json"
+    },
+    {
+      "number": 1999,
+      "title": "Chương 1999: Đại thế đã định",
+      "file": "chapters/1999.json"
+    },
+    {
+      "number": 2000,
+      "title": "Chương 1998: Thâm Lam",
+      "file": "chapters/2000.json"
+    },
+    {
+      "number": 2001,
+      "title": "Chương 1999: Biển sâu 2",
+      "file": "chapters/2001.json"
+    },
+    {
+      "number": 2002,
+      "title": "Chương 2000: Vương quốc dưới đáy biển",
+      "file": "chapters/2002.json"
+    },
+    {
+      "number": 2003,
+      "title": "Chương 2001: Thế hệ thứ sáu",
+      "file": "chapters/2003.json"
+    },
+    {
+      "number": 2004,
+      "title": "Chương 2004: Một đao cắt đứt",
+      "file": "chapters/2004.json"
+    },
+    {
+      "number": 2005,
+      "title": "Chương 2005: Trăng trong nước",
+      "file": "chapters/2005.json"
+    },
+    {
+      "number": 2006,
+      "title": "Chương 2004: Sự đột phá của Cao Trường Không",
+      "file": "chapters/2006.json"
+    },
+    {
+      "number": 2007,
+      "title": "Chương 2005: Thu thập tình báo Đế quốc Ô Loan",
+      "file": "chapters/2007.json"
+    },
+    {
+      "number": 2008,
+      "title": "Chương 2008: Ý tưởng của chú Vưu",
+      "file": "chapters/2008.json"
+    },
+    {
+      "number": 2009,
+      "title": "Chương 2007: Ta đi dò đường trước",
+      "file": "chapters/2009.json"
+    },
+    {
+      "number": 2010,
+      "title": "Chương 2008: Nước hoa có độc",
+      "file": "chapters/2010.json"
+    },
+    {
+      "number": 2011,
+      "title": "Chương 2011: Chung Sơn",
+      "file": "chapters/2011.json"
+    },
+    {
+      "number": 2012,
+      "title": "Chương 2012: Bích họa thiên sứ",
+      "file": "chapters/2012.json"
+    },
+    {
+      "number": 2013,
+      "title": "Chương 2011: Hiện trạng Đế quốc Ô Loan",
+      "file": "chapters/2013.json"
+    },
+    {
+      "number": 2014,
+      "title": "Chương 2012: Trường Loan",
+      "file": "chapters/2014.json"
+    },
+    {
+      "number": 2015,
+      "title": "Chương 2015: Kẻ gian xảo ác độc",
+      "file": "chapters/2015.json"
+    },
+    {
+      "number": 2016,
+      "title": "Chương 2014: Che giấu sự thật",
+      "file": "chapters/2016.json"
+    },
+    {
+      "number": 2017,
+      "title": "Chương 2015: Nhân danh Thiên Chủ",
+      "file": "chapters/2017.json"
+    },
+    {
+      "number": 2018,
+      "title": "Chương 2018: Hạt giống nghi kỵ",
+      "file": "chapters/2018.json"
+    },
+    {
+      "number": 2019,
+      "title": "Chương 2017: Vượt biển",
+      "file": "chapters/2019.json"
+    },
+    {
+      "number": 2020,
+      "title": "Chương 2020: Bức tượng phục sinh",
+      "file": "chapters/2020.json"
+    },
+    {
+      "number": 2021,
+      "title": "Chương 2019: Bát Quái",
+      "file": "chapters/2021.json"
+    },
+    {
+      "number": 2022,
+      "title": "Chương 2022: Thuật phong ấn cổ xưa",
+      "file": "chapters/2022.json"
+    },
+    {
+      "number": 2023,
+      "title": "Chương 2021: Thiên sứ hai mặt",
+      "file": "chapters/2023.json"
+    },
+    {
+      "number": 2024,
+      "title": "Chương 2022: Triệu hồi trở về",
+      "file": "chapters/2024.json"
+    },
+    {
+      "number": 2025,
+      "title": "Chương 2023: Thân xác Mammon",
+      "file": "chapters/2025.json"
+    },
+    {
+      "number": 2026,
+      "title": "Chương 2024: Trái tim",
+      "file": "chapters/2026.json"
+    },
+    {
+      "number": 2027,
+      "title": "Chương 2025: Dị thế giới",
+      "file": "chapters/2027.json"
+    },
+    {
+      "number": 2028,
+      "title": "Chương 2026: Kiếm và Phép thuật",
+      "file": "chapters/2028.json"
+    },
+    {
+      "number": 2029,
+      "title": "Chương 2027: Cha mẹ gì cơ?",
+      "file": "chapters/2029.json"
+    },
+    {
+      "number": 2030,
+      "title": "Chương 2028: Ma Vương Thành không cho phép bay",
+      "file": "chapters/2030.json"
+    },
+    {
+      "number": 2031,
+      "title": "Chương 2029: Biểu tượng tai ương",
+      "file": "chapters/2031.json"
+    },
+    {
+      "number": 2032,
+      "title": "Chương 2032: Dũng sĩ Trương Dịch",
+      "file": "chapters/2032.json"
+    },
+    {
+      "number": 2033,
+      "title": "Chương 2031: Thánh Kiếm",
+      "file": "chapters/2033.json"
+    },
+    {
+      "number": 2034,
+      "title": "Chương 2032: Dâng lòng trung thành cho dũng giả",
+      "file": "chapters/2034.json"
+    },
+    {
+      "number": 2035,
+      "title": "Chương 2035: Cày quái",
+      "file": "chapters/2035.json"
     }
   ]
 }
