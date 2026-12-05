@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "22:44 05/12/2026",
-  "version_ts": 1796485445,
-  "total_chapters": 2035,
+  "updated_at": "22:57 05/12/2026",
+  "version_ts": 1796486228,
+  "total_chapters": 2095,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -10183,6 +10183,306 @@
       "number": 2035,
       "title": "Chương 2035: Cày quái",
       "file": "chapters/2035.json"
+    },
+    {
+      "number": 2036,
+      "title": "Chương 2036: Nghi vấn là nhân loại",
+      "file": "chapters/2036.json"
+    },
+    {
+      "number": 2037,
+      "title": "Chương 2035: Ta không có loại dục vọng thế tục đó",
+      "file": "chapters/2037.json"
+    },
+    {
+      "number": 2038,
+      "title": "Chương 2036: Tắm hương hoa",
+      "file": "chapters/2038.json"
+    },
+    {
+      "number": 2039,
+      "title": "Chương 2037: Dũng giả trong truyền thuyết",
+      "file": "chapters/2039.json"
+    },
+    {
+      "number": 2040,
+      "title": "Chương 2040: Chân thực và hư ảo",
+      "file": "chapters/2040.json"
+    },
+    {
+      "number": 2041,
+      "title": "Chương 2039: Đoạt lấy thần cách",
+      "file": "chapters/2041.json"
+    },
+    {
+      "number": 2042,
+      "title": "Chương 2042: Ta vẫn luôn khá thông minh",
+      "file": "chapters/2042.json"
+    },
+    {
+      "number": 2043,
+      "title": "Chương 2043: Đại ma đạo sư hệ Không gian",
+      "file": "chapters/2043.json"
+    },
+    {
+      "number": 2044,
+      "title": "Chương 2044: Quân đoàn Ma Vương",
+      "file": "chapters/2044.json"
+    },
+    {
+      "number": 2045,
+      "title": "Chương 2043: Kiếm Thánh Owen",
+      "file": "chapters/2045.json"
+    },
+    {
+      "number": 2046,
+      "title": "Chương 2046: Chỉ thế thôi sao?",
+      "file": "chapters/2046.json"
+    },
+    {
+      "number": 2047,
+      "title": "Chương 2047: Đang vội, lên cùng đi",
+      "file": "chapters/2047.json"
+    },
+    {
+      "number": 2048,
+      "title": "Chương 2048: Thần Ma Pháp",
+      "file": "chapters/2048.json"
+    },
+    {
+      "number": 2049,
+      "title": "Chương 2049: Thành Ma Vương",
+      "file": "chapters/2049.json"
+    },
+    {
+      "number": 2050,
+      "title": "Chương 2050: Khởi thủ siêu vị",
+      "file": "chapters/2050.json"
+    },
+    {
+      "number": 2051,
+      "title": "Chương 2049: Chỉ ngươi gọi là Ma Vương phải không?",
+      "file": "chapters/2051.json"
+    },
+    {
+      "number": 2052,
+      "title": "Chương 2052: Anh hùng nhân tộc",
+      "file": "chapters/2052.json"
+    },
+    {
+      "number": 2053,
+      "title": "Chương 2053: Mamon",
+      "file": "chapters/2053.json"
+    },
+    {
+      "number": 2054,
+      "title": "Chương 2052: Thế giới chân thực và hư ảo",
+      "file": "chapters/2054.json"
+    },
+    {
+      "number": 2055,
+      "title": "Chương 2055: Phá giới!",
+      "file": "chapters/2055.json"
+    },
+    {
+      "number": 2056,
+      "title": "Chương 2054: Hỗn Độn làm tốt lắm",
+      "file": "chapters/2056.json"
+    },
+    {
+      "number": 2057,
+      "title": "Chương 2057: Chia chác",
+      "file": "chapters/2057.json"
+    },
+    {
+      "number": 2058,
+      "title": "Chương 2056: Thi Thần chuyển động",
+      "file": "chapters/2058.json"
+    },
+    {
+      "number": 2059,
+      "title": "Chương 2057: Kiếm chi Kỵ sĩ",
+      "file": "chapters/2059.json"
+    },
+    {
+      "number": 2060,
+      "title": "Chương 2060: Kỵ sĩ nhân gian thể đối đầu Ma Thần khu xác",
+      "file": "chapters/2060.json"
+    },
+    {
+      "number": 2061,
+      "title": "Chương 2059: Cỗ thân xác này có duyên với giáo đình ta",
+      "file": "chapters/2061.json"
+    },
+    {
+      "number": 2062,
+      "title": "Chương 2062: Tội tham lam",
+      "file": "chapters/2062.json"
+    },
+    {
+      "number": 2063,
+      "title": "Chương 2063: Ta là Hỗn Độn, có gì phải sợ",
+      "file": "chapters/2063.json"
+    },
+    {
+      "number": 2064,
+      "title": "Chương 2064: Vũ khí mạnh mẽ nhất",
+      "file": "chapters/2064.json"
+    },
+    {
+      "number": 2065,
+      "title": "Chương 2065: Nhân tộc nội chiến",
+      "file": "chapters/2065.json"
+    },
+    {
+      "number": 2066,
+      "title": "Chương 2066: Bắn tỉa Dương Hân Hân",
+      "file": "chapters/2066.json"
+    },
+    {
+      "number": 2067,
+      "title": "Chương 2065: Virus lây nhiễm vật chất giới",
+      "file": "chapters/2067.json"
+    },
+    {
+      "number": 2068,
+      "title": "Chương 2066: Virus Meme (Chương tặng thêm cho Thuấn Kỳ Tự Nhiên)",
+      "file": "chapters/2068.json"
+    },
+    {
+      "number": 2069,
+      "title": "Chương 2067: Thánh kiếm vật lý",
+      "file": "chapters/2069.json"
+    },
+    {
+      "number": 2070,
+      "title": "Chương 2068: Mọi chuyện đều đã hiểu rõ",
+      "file": "chapters/2070.json"
+    },
+    {
+      "number": 2071,
+      "title": "Chương 2071: Cuộc đấu tranh một mất một còn",
+      "file": "chapters/2071.json"
+    },
+    {
+      "number": 2072,
+      "title": "Chương 2072: Nỗi đau của Tranh Lâu",
+      "file": "chapters/2072.json"
+    },
+    {
+      "number": 2073,
+      "title": "Chương 2071: Đại hải khiếu",
+      "file": "chapters/2073.json"
+    },
+    {
+      "number": 2074,
+      "title": "Chương 2072: Đại tai nạn",
+      "file": "chapters/2074.json"
+    },
+    {
+      "number": 2075,
+      "title": "Chương 2073: Cứu trợ",
+      "file": "chapters/2075.json"
+    },
+    {
+      "number": 2076,
+      "title": "Chương 2076: Không chết không thôi",
+      "file": "chapters/2076.json"
+    },
+    {
+      "number": 2077,
+      "title": "Chương 2075: Chuồn thôi chuồn thôi",
+      "file": "chapters/2077.json"
+    },
+    {
+      "number": 2078,
+      "title": "Chương 2076: Trương Dịch đến Thâm Lam",
+      "file": "chapters/2078.json"
+    },
+    {
+      "number": 2079,
+      "title": "Chương 2077: Gen Drucker",
+      "file": "chapters/2079.json"
+    },
+    {
+      "number": 2080,
+      "title": "Chương 2080: Tin dữ kinh thiên",
+      "file": "chapters/2080.json"
+    },
+    {
+      "number": 2081,
+      "title": "Chương 2081: Không thể quá ba lần",
+      "file": "chapters/2081.json"
+    },
+    {
+      "number": 2082,
+      "title": "Chương 2082: Ta đã trở về",
+      "file": "chapters/2082.json"
+    },
+    {
+      "number": 2083,
+      "title": "Chương 2083: Ta muốn toàn bộ tư liệu về Đế quốc Ô Loan",
+      "file": "chapters/2083.json"
+    },
+    {
+      "number": 2084,
+      "title": "Chương 2084: Hắc Chủ Giáo",
+      "file": "chapters/2084.json"
+    },
+    {
+      "number": 2085,
+      "title": "Chương 2085: Nạp năng lượng là một vấn đề",
+      "file": "chapters/2085.json"
+    },
+    {
+      "number": 2086,
+      "title": "Chương 2086: Chiến tranh là cuộc chơi của tài nguyên",
+      "file": "chapters/2086.json"
+    },
+    {
+      "number": 2087,
+      "title": "Chương 2085: Giả vờ để dụ địch",
+      "file": "chapters/2087.json"
+    },
+    {
+      "number": 2088,
+      "title": "Chương 2088: Kỵ sĩ Nhân Đức",
+      "file": "chapters/2088.json"
+    },
+    {
+      "number": 2089,
+      "title": "Chương 2087: Trở lại thành Bão Tuyết",
+      "file": "chapters/2089.json"
+    },
+    {
+      "number": 2090,
+      "title": "Chương 2088: Ta quá muốn tiến bộ rồi",
+      "file": "chapters/2090.json"
+    },
+    {
+      "number": 2091,
+      "title": "Chương 2089: Ta muốn toàn bộ tài nguyên của thành Bão Tuyết",
+      "file": "chapters/2091.json"
+    },
+    {
+      "number": 2092,
+      "title": "Chương 2090: Nhận thức rõ vị trí của bản thân",
+      "file": "chapters/2092.json"
+    },
+    {
+      "number": 2093,
+      "title": "Chương 2093: Vật tiêu hao",
+      "file": "chapters/2093.json"
+    },
+    {
+      "number": 2094,
+      "title": "Chương 2094: Phương pháp chiến thắng Minh Phủ",
+      "file": "chapters/2094.json"
+    },
+    {
+      "number": 2095,
+      "title": "Chương 2095: Dốc toàn lực quốc gia",
+      "file": "chapters/2095.json"
     }
   ]
 }
