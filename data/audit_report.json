@@ -3,90 +3,37 @@
   "hanzi_titles_found": 37,
   "hanzi_content_chapters_found": 1008,
   "hanzi_content_paragraphs_found": 11505,
-  "instructions": "Kiểm tra text_replacements và title_fixes. Xóa dòng không muốn sửa hoặc thêm cặp mới, lưu rồi chạy mode=apply. Khi chạy apply, hệ thống sẽ tự dịch sạch toàn bộ chữ Hán sót ở cả tiêu đề lẫn nội dung.",
   "text_replacements": {
     "Trương Yết": "Trương Dịch",
-    "Sáng Thế Ký": "Sáng Thế Kỷ",
-    "Sáng thế ký": "Sáng Thế Kỷ",
-    "Sáng Thế Khí": "Sáng Thế Kỷ",
-    "Đu Wa": "Đỗ Oa",
     "Trương Dyk": "Trương Dịch",
     "Trương Yê": "Trương Dịch",
     "Trương Vẩy": "Trương Dịch",
     "Trương Bịch": "Trương Dịch",
-    "Chu Sắt Bá Cách": "Chu Sắc Bá Cách",
+    "Trường Dịch": "Trương Dịch",
+    "Sáng Thế Ký": "Sáng Thế Kỷ",
+    "Sáng thế ký": "Sáng Thế Kỷ",
+    "Sáng Thế Khí": "Sáng Thế Kỷ",
+    "Sáng thế khí": "Sáng Thế Kỷ",
+    "Đu Wa": "Đỗ Oa",
     "Chu Khả Nhiên": "Chu Khả Nhi",
     "Chu Dù": "Chu Du",
-    "Bạch Lãm": "Bạch Lam",
-    "Bạch Lan": "Bạch Lam",
-    "Hắc Kỵ": "Hắc Kỵ Sĩ",
-    "Hắc Chủ": "Hắc Chủ Giáo",
     "Ma Hầu Lô Già": "Ma Hầu La Già",
-    "Ma Thần Khải": "Ma Thần Khải Giáp",
-    "Ma Thần Cơ Thể": "Ma Thần Cơ Giáp",
     "Kim Cang": "Kim Cương",
-    "Thần Sản Sào Nhật": "Thần Sản Sào",
-    "Thần Cung Tự Thành": "Thần Cung Tự",
     "Hoa Xư Quốc": "Hoa Tư Quốc",
     "Hoa Xư": "Hoa Tư",
     "Hoa Hư Quốc": "Hoa Tư Quốc",
-    "Thanh Phục": "Thanh Phủ",
-    "Thanh Bồ": "Thanh Bổ",
-    "Thanh Bộc": "Thanh Bổ",
-    "Thanh Phác": "Thanh Phổ",
-    "Thanh Phố": "Thanh Phổ",
-    "Thánh Điển": "Thánh Điện",
-    "Thánh Peter": "Thánh Phêrô",
-    "Thánh John": "Thánh Gioan",
-    "Địa Ngục Đoạn Đầu": "Địa Ngục Đoạn Đầu Đài",
-    "Long Chi Quốc": "Long Quốc",
-    "Trường Dịch": "Trương Dịch",
-    "Kẻ Cướp Sa Mạc": "Kẻ Cướp Cát",
-    "Hạ Hạ Ngô": "Hạ Ngô",
-    "Cự Thần Đức Lỗ": "Cự Thần Đức Lỗ Khắc",
     "Cự Thần Druck": "Cự Thần Đức Lỗ Khắc",
-    "H Hàn Sơn Tả": "Hàn Sơn Tá",
+    "Hàn Sơn Tả": "Hàn Sơn Tá",
     "Hàn Sơn Tảo": "Hàn Sơn Tá",
-    "Gia Hạ Ngô": "Gia Ngô"
-  },
-  "replacement_notes": {
-    "Trương Yết": "Lỗi đã xác nhận, xuất hiện 638 lần.",
-    "Sáng Thế Ký": "Lỗi đã xác nhận, xuất hiện 2 lần.",
-    "Sáng thế ký": "Lỗi đã xác nhận, xuất hiện 5 lần.",
-    "Sáng Thế Khí": "Lỗi đã xác nhận, xuất hiện 1 lần.",
-    "Đu Wa": "Lỗi đã xác nhận, xuất hiện 27 lần.",
-    "Trương Dyk": "Lỗi gõ phím/dịch sai tên nhân vật chính Trương Dịch",
-    "Trương Yê": "Lỗi thiếu chữ trong tên Trương Dịch",
-    "Trương Vẩy": "Lỗi OCR hoặc dịch sai tên Trương Dịch",
-    "Trương Bịch": "Lỗi dịch sai tên Trương Dịch",
-    "Bạch Lãm": "Lỗi dịch nhầm Hán-Việt của Bạch Lam",
-    "Bạch Lan": "Lỗi dịch nhầm Hán-Việt của Bạch Lam",
-    "Hắc Kỵ": "Lỗi dịch cụt tên Hắc Kỵ Sĩ",
-    "Hắc Chủ": "Lỗi dịch cụt tên Hắc Chủ Giáo",
-    "Ma Hầu Lô Già": "Lỗi dịch sai tên phiên âm Ma Hầu La Già",
-    "Kim Cang": "Lỗi dịch không nhất quán với Kim Cương",
-    "Hoa Xư Quốc": "Lỗi dịch sai tên Hoa Tư Quốc",
-    "Hoa Xư": "Lỗi dịch sai tên Hoa Tư",
-    "Hoa Hư Quốc": "Lỗi dịch sai tên Hoa Tư Quốc",
-    "Thanh Phục": "Lỗi dịch sai âm Hán-Việt Thanh Phủ",
-    "Thanh Bồ": "Lỗi dịch sai âm Hán-Việt Thanh Bổ",
-    "Thánh Điển": "Lỗi dịch nhầm với Thánh Điện",
-    "Thánh Peter": "Lỗi để tên tiếng Anh, cần Việt hóa chuẩn",
-    "Thánh John": "Lỗi để tên tiếng Anh, cần Việt hóa chuẩn",
-    "Trường Dịch": "Lỗi dịch nhầm tên nhân vật chính Trương Dịch",
-    "Kẻ Cướp Sa Mạc": "Lỗi dịch không nhất quán với Kẻ Cướp Cát",
-    "Hạ Hạ Ngô": "Lỗi lặp từ trong tên nhân vật",
-    "Cự Thần Đức Lỗ": "Lỗi dịch cụt tên Đức Lỗ Khắc",
-    "Cự Thần Druck": "Lỗi dịch lai tạp tiếng Anh của Đức Lỗ Khắc",
-    "Hàn Sơn Tả": "Lỗi dịch không nhất quán với Hàn Sơn Tá",
-    "Hàn Sơn Tảo": "Lỗi dịch sai âm Hán-Việt Hàn Sơn Tá"
+    "Hạ Hạ Ngô": "Hạ Ngô"
   },
   "title_fixes": {
+    "16": "Chương 16: Bác gái họ Lâm báo thù, Trương Dịch trực tiếp đáp trả",
     "417": "Chương 417: Kẻ Thôn Phệ",
     "475": "Chương 475: Chu Khả Nhi chủ động xin chiến",
     "478": "Chương 478: Đa phương hội đàm",
     "516": "Chương 516: Trong khu vực tránh nạn",
-    "563": "Chương 563: Quyết định nhân选 đi đến thành phố Bão Tuyết",
+    "563": "Chương 563: Quyết định nhân tuyển đi đến thành phố Bão Tuyết",
     "654": "Chương 654: Tiểu đội Thiên Thần, xuất trận!",
     "664": "Chương 664: Tuyết Phiêu Nhân Gian",
     "667": "Chương 667: Liêu Hồng Lôi đối đầu Thần Cung Tự Thành Nhất Lang",
@@ -106,7 +53,7 @@
     "2108": "Chương 2108: Tập Trung Lực Lượng (5)",
     "2109": "Chương 2109: Tập Trung Lực Lượng (6)",
     "2110": "Chương 2110: Tập Trung Lực Lượng (7)",
-    "2177": "Chương 2177: Giải mã dây维度",
+    "2177": "Chương 2177: Giải mã dây chiều không gian",
     "2260": "Chương 2260: Chiến giáp vô địch, con người có khuyết",
     "2268": "Chương 2268: Ta Tưởng Quang Hàn là kẻ có nguyên tắc",
     "2270": "Chương 2270: Liên tiếp vẫn lạc (2)",
@@ -114,8 +61,10 @@
     "2367": "Chương 2367: Kẻ Thấy Được Vận Mệnh (1)",
     "2368": "Chương 2368: Kẻ Thấy Được Vận Mệnh (2)",
     "2369": "Chương 2369: Kẻ Thấy Được Vận Mệnh (3)",
-    "2448": "Chương 2448: Long Tộc Và Hoa Tư Quốc (3)",
-    "2511": "Chương 2511: Toàn Thế Giới Đều Là Kẻ Địch",
+    "2448": "Chương 2448: Long Tộc Và Hoa Tư Quốc (1)",
+    "2511": "Chương 2511: Toàn Thế Giới Đều Là Kẻ Địch (1)",
+    "2712": "Chương 2712: Kiếm Thảo Thế (1)",
+    "2713": "Chương 2713: Kiếm Thảo Thế (2)",
     "2726": "Chương 2726: Đại trượng phu nên như thế (1)",
     "2727": "Chương 2727: Đại trượng phu nên như thế (2)",
     "2740": "Chương 2740: Khoảng cách lớn đến nhường này (1)",
@@ -151,7 +100,7 @@
     "2998": "Chương 2998: Truyền thừa Bát Trận đồ",
     "2999": "Chương 2999: Hỗn Độn Bát Trận Đồ",
     "3040": "Chương 3040: Hoa Tư Quốc khổ, khổ nhất là Trương Dịch",
-    "3059": "Chương 3059: Mười Hai Thánh徒",
+    "3059": "Chương 3059: Mười Hai Thánh Đồ",
     "3069": "Chương 3069: Con tàu phương thuyền thứ hai",
     "3073": "Chương 3073: Vương quốc Gnostier",
     "3077": "Chương 3077: Vương quốc Hải yêu Gnostier (1)",
@@ -199,127 +148,5 @@
     "3302": "Chương 3302: Tin Đồn (2)",
     "3303": "Chương 3303: Mầm Mống Ẩn Họa Của Bá Vương Chi Chứng (1)",
     "3304": "Chương 3304: Mầm Mống Ẩn Họa Của Bá Vương Chi Chứng (2)"
-  },
-  "sample_hanzi_titles": [
-    {
-      "num": 16,
-      "title": "Chương 16: Lâm đại妈 báo thù, Trương Dịch trực tiếp đáp trả"
-    },
-    {
-      "num": 417,
-      "title": "Chương 417: Kẻ Thôn Ph噬"
-    },
-    {
-      "num": 475,
-      "title": "Chương 475: Chu的可兒 chủ động xin chiến"
-    },
-    {
-      "num": 478,
-      "title": "Chương 478: Đa phương hội談"
-    },
-    {
-      "num": 516,
-      "title": "Chương 516: Trong khu避難所"
-    },
-    {
-      "num": 563,
-      "title": "Chương 563: Quyết định nhân选 đi đến thành phố Bão Tuyết"
-    },
-    {
-      "num": 654,
-      "title": "Chương 654: Tiểu đội Thiên神, xuất trận!"
-    },
-    {
-      "num": 664,
-      "title": "Chương 664: Tuyết Phiêu Nhân间"
-    },
-    {
-      "num": 667,
-      "title": "Chương 667: Liêu Hồng Lôi đối đầu Thần Cung Tự Thành一郎"
-    },
-    {
-      "num": 1275,
-      "title": "Chương 1275: Nộ Mục Kim剛"
-    },
-    {
-      "num": 1378,
-      "title": "Chương 1378: Huyết tế toàn城"
-    },
-    {
-      "num": 1677,
-      "title": "Chương 1677: Giáp đen giáng臨"
-    },
-    {
-      "num": 1743,
-      "title": "Chương 1743: Vô pháp phòng禦"
-    },
-    {
-      "num": 1854,
-      "title": "Chương 1854: Sự trả thù của Đặng的神通 (Sự trả thù của lão Đặng)"
-    },
-    {
-      "num": 2177,
-      "title": "Chương 2177: Giải mã dây维度"
-    },
-    {
-      "num": 2260,
-      "title": "Chương 2260: Chiến gi鎧 vô địch, con người có khuyết"
-    },
-    {
-      "num": 2268,
-      "title": "Chương 2268: Ta Tưởng Quang H寒 là kẻ có nguyên tắc"
-    },
-    {
-      "num": 2448,
-      "title": "Chương 2448: Long tộc và Hoa胥 Quốc (Phần 1)"
-    },
-    {
-      "num": 2712,
-      "title": "Chương 2712: Kiếm Thảo薙 (1)"
-    },
-    {
-      "num": 2713,
-      "title": "Chương 2713: Kiếm Thảo薙 (2)"
-    },
-    {
-      "num": 2986,
-      "title": "Chương 2986: Tàn niệm của cường者 viễn cổ"
-    },
-    {
-      "num": 2987,
-      "title": "Chương 2987: Tàn hồn của cường者 viễn cổ"
-    },
-    {
-      "num": 2999,
-      "title": "Chương 2999: Hỗn Độn Bát Trận 图"
-    },
-    {
-      "num": 3040,
-      "title": "Chương 3040: Hoa胥國 khổ, khổ nhất là Trương Dịch"
-    },
-    {
-      "num": 3059,
-      "title": "Chương 3059: Mười Hai Thánh徒"
-    },
-    {
-      "num": 3069,
-      "title": "Chương 3069: Con tàu phương舟 thứ hai"
-    },
-    {
-      "num": 3123,
-      "title": "Chương 3123: Bình Minh đối với Mặc S示錄 (3)"
-    },
-    {
-      "num": 3192,
-      "title": "Chương 3192: Thanh Mộc Thái 初 (1)"
-    },
-    {
-      "num": 3193,
-      "title": "Chương 3193: Thanh Mộc Thái 初 (2)"
-    },
-    {
-      "num": 3194,
-      "title": "Chương 3194: Thanh Mộc Thái 初 (3)"
-    }
-  ]
+  }
 }
