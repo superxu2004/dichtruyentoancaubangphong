@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "17:03 06/12/2026",
-  "version_ts": 1796551430,
-  "total_chapters": 2993,
+  "updated_at": "17:08 06/12/2026",
+  "version_ts": 1796551732,
+  "total_chapters": 3001,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -14973,6 +14973,46 @@
       "number": 2993,
       "title": "Chương 2993: Làm chó thì có gì không tốt?",
       "file": "chapters/2993.json"
+    },
+    {
+      "number": 2994,
+      "title": "Chương 2994: Mảnh vỡ của Thần Ấn Thạch",
+      "file": "chapters/2994.json"
+    },
+    {
+      "number": 2995,
+      "title": "Chương 2995: Võ Hồn Dung Hợp Kỹ",
+      "file": "chapters/2995.json"
+    },
+    {
+      "number": 2996,
+      "title": "Chương 2996: Giáp trụ của người Druck cấp Quốc vương",
+      "file": "chapters/2996.json"
+    },
+    {
+      "number": 2997,
+      "title": "Chương 2997: Vận hành mạng",
+      "file": "chapters/2997.json"
+    },
+    {
+      "number": 2998,
+      "title": "Chương 2998: Thay truyền Bát Trận Tố",
+      "file": "chapters/2998.json"
+    },
+    {
+      "number": 2999,
+      "title": "Chương 2999: Hỗn Độn Bát Trận 图",
+      "file": "chapters/2999.json"
+    },
+    {
+      "number": 3000,
+      "title": "Chương 3000: Người không có tương lai",
+      "file": "chapters/3000.json"
+    },
+    {
+      "number": 3001,
+      "title": "Chương 3001: Vô tâm sinh đại dụng, vô tâm lấy đại công",
+      "file": "chapters/3001.json"
     }
   ]
 }
