@@ -1,1222 +1,325 @@
 {
   "total_chapters_scanned": 3310,
-  "ai_model_used": "models/gemini-3.5-flash-lite",
-  "instructions": "Kiểm tra mục text_replacements và series_title_fixes bên dưới. Xóa dòng nào bạn không muốn sửa hoặc thêm cặp mới theo dạng 'Sai': 'Chuẩn', lưu file rồi chạy workflow ở chế độ apply.",
+  "hanzi_titles_found": 37,
+  "hanzi_content_chapters_found": 1008,
+  "hanzi_content_paragraphs_found": 11505,
+  "instructions": "Kiểm tra text_replacements và title_fixes. Xóa dòng không muốn sửa hoặc thêm cặp mới, lưu rồi chạy mode=apply. Khi chạy apply, hệ thống sẽ tự dịch sạch toàn bộ chữ Hán sót ở cả tiêu đề lẫn nội dung.",
   "text_replacements": {
-    "Trương Dìch": "Trương Dịch",
-    "Trương Lịch": "Trương Dịch",
-    "Trương Tịch": "Trương Dịch",
-    "Cao Trưởng Khong": "Cao Trường Không",
-    "Cao Thiên Võ": "Cao Thiên Vũ",
-    "Tần Khởi Công": "Tần Khải Công",
-    "Béo Xu": "Béo Từ",
-    "Lý Khải Lạc": "Lý Khải Nhạc",
-    "Chu Sê Bá Hợp": "Chu Sắt Bá Cách",
-    "Châu Khả Nhi": "Chu Khả Nhi",
-    "Lục Khả Nhi": "Lục Khả Nhiên",
-    "Biên Quân Võ": "Biên Quân Vũ",
-    "Chú Du": "Chú Vưu",
-    "Trần Lương Ngọc": "Trần Linh Ngọc",
-    "Mễ Đề Nhĩ": "Mitiel",
-    "Ách Nghiệt Chi Nha": "Ác Nghiệt Chi Nha"
+    "Trương Yết": "Trương Dịch",
+    "Sáng Thế Ký": "Sáng Thế Kỷ",
+    "Sáng thế ký": "Sáng Thế Kỷ",
+    "Sáng Thế Khí": "Sáng Thế Kỷ",
+    "Đu Wa": "Đỗ Oa",
+    "Trương Dyk": "Trương Dịch",
+    "Trương Yê": "Trương Dịch",
+    "Trương Vẩy": "Trương Dịch",
+    "Trương Bịch": "Trương Dịch",
+    "Chu Sắt Bá Cách": "Chu Sắc Bá Cách",
+    "Chu Khả Nhiên": "Chu Khả Nhi",
+    "Chu Dù": "Chu Du",
+    "Bạch Lãm": "Bạch Lam",
+    "Bạch Lan": "Bạch Lam",
+    "Hắc Kỵ": "Hắc Kỵ Sĩ",
+    "Hắc Chủ": "Hắc Chủ Giáo",
+    "Ma Hầu Lô Già": "Ma Hầu La Già",
+    "Ma Thần Khải": "Ma Thần Khải Giáp",
+    "Ma Thần Cơ Thể": "Ma Thần Cơ Giáp",
+    "Kim Cang": "Kim Cương",
+    "Thần Sản Sào Nhật": "Thần Sản Sào",
+    "Thần Cung Tự Thành": "Thần Cung Tự",
+    "Hoa Xư Quốc": "Hoa Tư Quốc",
+    "Hoa Xư": "Hoa Tư",
+    "Hoa Hư Quốc": "Hoa Tư Quốc",
+    "Thanh Phục": "Thanh Phủ",
+    "Thanh Bồ": "Thanh Bổ",
+    "Thanh Bộc": "Thanh Bổ",
+    "Thanh Phác": "Thanh Phổ",
+    "Thanh Phố": "Thanh Phổ",
+    "Thánh Điển": "Thánh Điện",
+    "Thánh Peter": "Thánh Phêrô",
+    "Thánh John": "Thánh Gioan",
+    "Địa Ngục Đoạn Đầu": "Địa Ngục Đoạn Đầu Đài",
+    "Long Chi Quốc": "Long Quốc",
+    "Trường Dịch": "Trương Dịch",
+    "Kẻ Cướp Sa Mạc": "Kẻ Cướp Cát",
+    "Hạ Hạ Ngô": "Hạ Ngô",
+    "Cự Thần Đức Lỗ": "Cự Thần Đức Lỗ Khắc",
+    "Cự Thần Druck": "Cự Thần Đức Lỗ Khắc",
+    "H Hàn Sơn Tả": "Hàn Sơn Tá",
+    "Hàn Sơn Tảo": "Hàn Sơn Tá",
+    "Gia Hạ Ngô": "Gia Ngô"
   },
   "replacement_notes": {
-    "Trương Dìch": "Lỗi gõ phím từ Trương Dịch, xuất hiện 28 lần.",
-    "Cao Trưởng Khong": "Lỗi gõ phím từ Cao Trường Không, xuất hiện 31 lần.",
-    "Tần Khởi Công": "Lỗi dịch tên nhân vật Tần Khải Công, xuất hiện 62 lần.",
-    "Béo Xu": "Lỗi dịch tên biệt hiệu Béo Từ, xuất hiện 28 lần.",
-    "Lý Khải Lạc": "Lỗi dịch tên Lý Khải Nhạc, xuất hiện 23 lần.",
-    "Chu Sê Bá Hợp": "Lỗi dịch tên ngoại quốc Chu Sắt Bá Cách, xuất hiện 31 lần.",
-    "Châu Khả Nhi": "Lỗi đổi họ Chu thành Châu, xuất hiện 196 lần.",
-    "Ách Nghiệt Chi Nha": "Lỗi dịch từ Ác Nghiệt Chi Nha, xuất hiện 131 lần.",
-    "Bạch Long Tử Uyên": "Lỗi gộp tên phụ của Bạch Long Tử, xuất hiện 44 lần."
+    "Trương Yết": "Lỗi đã xác nhận, xuất hiện 638 lần.",
+    "Sáng Thế Ký": "Lỗi đã xác nhận, xuất hiện 2 lần.",
+    "Sáng thế ký": "Lỗi đã xác nhận, xuất hiện 5 lần.",
+    "Sáng Thế Khí": "Lỗi đã xác nhận, xuất hiện 1 lần.",
+    "Đu Wa": "Lỗi đã xác nhận, xuất hiện 27 lần.",
+    "Trương Dyk": "Lỗi gõ phím/dịch sai tên nhân vật chính Trương Dịch",
+    "Trương Yê": "Lỗi thiếu chữ trong tên Trương Dịch",
+    "Trương Vẩy": "Lỗi OCR hoặc dịch sai tên Trương Dịch",
+    "Trương Bịch": "Lỗi dịch sai tên Trương Dịch",
+    "Bạch Lãm": "Lỗi dịch nhầm Hán-Việt của Bạch Lam",
+    "Bạch Lan": "Lỗi dịch nhầm Hán-Việt của Bạch Lam",
+    "Hắc Kỵ": "Lỗi dịch cụt tên Hắc Kỵ Sĩ",
+    "Hắc Chủ": "Lỗi dịch cụt tên Hắc Chủ Giáo",
+    "Ma Hầu Lô Già": "Lỗi dịch sai tên phiên âm Ma Hầu La Già",
+    "Kim Cang": "Lỗi dịch không nhất quán với Kim Cương",
+    "Hoa Xư Quốc": "Lỗi dịch sai tên Hoa Tư Quốc",
+    "Hoa Xư": "Lỗi dịch sai tên Hoa Tư",
+    "Hoa Hư Quốc": "Lỗi dịch sai tên Hoa Tư Quốc",
+    "Thanh Phục": "Lỗi dịch sai âm Hán-Việt Thanh Phủ",
+    "Thanh Bồ": "Lỗi dịch sai âm Hán-Việt Thanh Bổ",
+    "Thánh Điển": "Lỗi dịch nhầm với Thánh Điện",
+    "Thánh Peter": "Lỗi để tên tiếng Anh, cần Việt hóa chuẩn",
+    "Thánh John": "Lỗi để tên tiếng Anh, cần Việt hóa chuẩn",
+    "Trường Dịch": "Lỗi dịch nhầm tên nhân vật chính Trương Dịch",
+    "Kẻ Cướp Sa Mạc": "Lỗi dịch không nhất quán với Kẻ Cướp Cát",
+    "Hạ Hạ Ngô": "Lỗi lặp từ trong tên nhân vật",
+    "Cự Thần Đức Lỗ": "Lỗi dịch cụt tên Đức Lỗ Khắc",
+    "Cự Thần Druck": "Lỗi dịch lai tạp tiếng Anh của Đức Lỗ Khắc",
+    "Hàn Sơn Tả": "Lỗi dịch không nhất quán với Hàn Sơn Tá",
+    "Hàn Sơn Tảo": "Lỗi dịch sai âm Hán-Việt Hàn Sơn Tá"
   },
-  "series_title_fixes": [
+  "title_fixes": {
+    "417": "Chương 417: Kẻ Thôn Phệ",
+    "475": "Chương 475: Chu Khả Nhi chủ động xin chiến",
+    "478": "Chương 478: Đa phương hội đàm",
+    "516": "Chương 516: Trong khu vực tránh nạn",
+    "563": "Chương 563: Quyết định nhân选 đi đến thành phố Bão Tuyết",
+    "654": "Chương 654: Tiểu đội Thiên Thần, xuất trận!",
+    "664": "Chương 664: Tuyết Phiêu Nhân Gian",
+    "667": "Chương 667: Liêu Hồng Lôi đối đầu Thần Cung Tự Thành Nhất Lang",
+    "1275": "Chương 1275: Nộ Mục Kim Cương",
+    "1378": "Chương 1378: Huyết tế toàn thành",
+    "1673": "Chương 1673: Hướng thế giới triển khai",
+    "1677": "Chương 1677: Giáp đen giáng lâm",
+    "1743": "Chương 1743: Vô pháp phòng ngự",
+    "1854": "Chương 1854: Sự trả thù của Đặng Thần Thông",
+    "1977": "Chương 1977: Hắc thạch Kaaba (1)",
+    "1978": "Chương 1978: Hắc thạch Kaaba (2)",
+    "2053": "Chương 2053: Mammon",
+    "2103": "Chương 2103: Tập Trung Lực Lượng (1)",
+    "2104": "Chương 2104: Tập Trung Lực Lượng (2)",
+    "2105": "Chương 2105: Tập Trung Lực Lượng (3)",
+    "2107": "Chương 2107: Tập Trung Lực Lượng (4)",
+    "2108": "Chương 2108: Tập Trung Lực Lượng (5)",
+    "2109": "Chương 2109: Tập Trung Lực Lượng (6)",
+    "2110": "Chương 2110: Tập Trung Lực Lượng (7)",
+    "2177": "Chương 2177: Giải mã dây维度",
+    "2260": "Chương 2260: Chiến giáp vô địch, con người có khuyết",
+    "2268": "Chương 2268: Ta Tưởng Quang Hàn là kẻ có nguyên tắc",
+    "2270": "Chương 2270: Liên tiếp vẫn lạc (2)",
+    "2274": "Chương 2274: Phong tỏa toàn diện (2)",
+    "2367": "Chương 2367: Kẻ Thấy Được Vận Mệnh (1)",
+    "2368": "Chương 2368: Kẻ Thấy Được Vận Mệnh (2)",
+    "2369": "Chương 2369: Kẻ Thấy Được Vận Mệnh (3)",
+    "2448": "Chương 2448: Long Tộc Và Hoa Tư Quốc (3)",
+    "2511": "Chương 2511: Toàn Thế Giới Đều Là Kẻ Địch",
+    "2726": "Chương 2726: Đại trượng phu nên như thế (1)",
+    "2727": "Chương 2727: Đại trượng phu nên như thế (2)",
+    "2740": "Chương 2740: Khoảng cách lớn đến nhường này (1)",
+    "2741": "Chương 2741: Khoảng cách lớn đến nhường này (2)",
+    "2750": "Chương 2750: Giết Ác Mộng (1)",
+    "2751": "Chương 2751: Giết Ác Mộng (2)",
+    "2752": "Chương 2752: Ngũ đại tộc quần đều là người tốt (1)",
+    "2753": "Chương 2753: Ngũ đại tộc quần đều là người tốt (2)",
+    "2756": "Chương 2756: Bậc thang Omega (1)",
+    "2757": "Chương 2757: Bậc thang Omega (2)",
+    "2770": "Chương 2770: Hành lang tinh không cận kề (1)",
+    "2771": "Chương 2771: Hành lang tinh không cận kề (2)",
+    "2772": "Chương 2772: Hội nghị thành An-xi (1)",
+    "2773": "Chương 2773: Hội nghị thành An-xi (2)",
+    "2778": "Chương 2778: Lĩnh vực không gian (1)",
+    "2779": "Chương 2779: Lĩnh vực không gian (2)",
+    "2788": "Chương 2788: Tác chiến pháo đài (1)",
+    "2789": "Chương 2789: Tác chiến pháo đài (2)",
+    "2794": "Chương 2794: Đại bội thu (1)",
+    "2795": "Chương 2795: Đại bội thu (2)",
+    "2798": "Chương 2798: Đại hội chống địch của vạn tộc (1)",
+    "2799": "Chương 2799: Đại hội chống địch của vạn tộc (2)",
+    "2804": "Chương 2804: Đuổi Sao (1)",
+    "2805": "Chương 2805: Đuổi Sao (2)",
+    "2808": "Chương 2808: Toàn diện chuẩn bị chiến tranh (1)",
+    "2809": "Chương 2809: Toàn diện chuẩn bị chiến tranh (2)",
+    "2810": "Chương 2810: Chính đạo (1)",
+    "2811": "Chương 2811: Chính đạo (2)",
+    "2812": "Chương 2812: Thế giới hoang tàn (1)",
+    "2813": "Chương 2813: Thế giới hoang tàn (2)",
+    "2986": "Chương 2986: Tàn niệm của cường giả viễn cổ",
+    "2987": "Chương 2987: Tàn hồn của cường giả viễn cổ",
+    "2998": "Chương 2998: Truyền thừa Bát Trận đồ",
+    "2999": "Chương 2999: Hỗn Độn Bát Trận Đồ",
+    "3040": "Chương 3040: Hoa Tư Quốc khổ, khổ nhất là Trương Dịch",
+    "3059": "Chương 3059: Mười Hai Thánh徒",
+    "3069": "Chương 3069: Con tàu phương thuyền thứ hai",
+    "3073": "Chương 3073: Vương quốc Gnostier",
+    "3077": "Chương 3077: Vương quốc Hải yêu Gnostier (1)",
+    "3078": "Chương 3078: Vương quốc Hải yêu Gnostier (2)",
+    "3079": "Chương 3079: Vương quốc Hải yêu Gnostier (3)",
+    "3080": "Chương 3080: Vương quốc Hải yêu Gnostier (4)",
+    "3121": "Chương 3121: Bình Minh Đối Với Mặc Thị Lục (1)",
+    "3122": "Chương 3122: Bình Minh Đối Với Mặc Thị Lục (2)",
+    "3123": "Chương 3123: Bình Minh Đối Với Mặc Thị Lục (3)",
+    "3192": "Chương 3192: Thanh Mộc Thái Sơ (1)",
+    "3193": "Chương 3193: Thanh Mộc Thái Sơ (2)",
+    "3194": "Chương 3194: Thanh Mộc Thái Sơ (3)",
+    "3198": "Chương 3198: Cho Mộng Yểm Tộc Một Bài Học (1)",
+    "3199": "Chương 3199: Cho Mộng Yểm Tộc Một Bài Học (2)",
+    "3221": "Chương 3221: Giải Mã Phiến Đá Khinh Nhờn (1)",
+    "3222": "Chương 3222: Giải Mã Phiến Đá Khinh Nhờn (2)",
+    "3223": "Chương 3223: Giải Mã Phiến Đá Khinh Nhờn (3)",
+    "3230": "Chương 3230: Chủng Tộc Vũ Trụ (3)",
+    "3240": "Chương 3240: Tộc Vĩnh Hằng (3)",
+    "3248": "Chương 3248: Sáng Thế Kỷ (1)",
+    "3249": "Chương 3249: Sáng Thế Kỷ (2)",
+    "3250": "Chương 3250: Sáng Thế Kỷ (3)",
+    "3257": "Chương 3257: Đăng Đỉnh Đệ Nhất (1)",
+    "3258": "Chương 3258: Đăng Đỉnh Đệ Nhất (2)",
+    "3259": "Chương 3259: Đăng Đỉnh Đệ Nhất (3)",
+    "3263": "Chương 3263: Cốc Thần Thụ Khóa (1)",
+    "3264": "Chương 3264: Cốc Thần Thụ Khóa (2)",
+    "3265": "Chương 3265: Cốc Thần Thụ Khóa (3)",
+    "3266": "Chương 3266: Đội Quân Dạ Ma (1)",
+    "3267": "Chương 3267: Đội Quân Dạ Ma (2)",
+    "3268": "Chương 3268: Đội Quân Dạ Ma (3)",
+    "3269": "Chương 3269: Đỗ Oa (1)",
+    "3270": "Chương 3270: Đỗ Oa (2)",
+    "3271": "Chương 3271: Đỗ Oa (3)",
+    "3285": "Chương 3285: Âu Tháp Tháp (1)",
+    "3286": "Chương 3286: Âu Tháp Tháp (2)",
+    "3287": "Chương 3287: Âu Tháp Tháp (3)",
+    "3295": "Chương 3295: Gặp lại Samael (1)",
+    "3296": "Chương 3296: Gặp lại Samael (2)",
+    "3297": "Chương 3297: Gặp lại Samael (3)",
+    "3298": "Chương 3298: Gặp lại Samael (4)",
+    "3299": "Chương 3299: Vùng Biển Phù Du (1)",
+    "3300": "Chương 3300: Vùng Biển Phù Du (2)",
+    "3301": "Chương 3301: Tin Đồn (1)",
+    "3302": "Chương 3302: Tin Đồn (2)",
+    "3303": "Chương 3303: Mầm Mống Ẩn Họa Của Bá Vương Chi Chứng (1)",
+    "3304": "Chương 3304: Mầm Mống Ẩn Họa Của Bá Vương Chi Chứng (2)"
+  },
+  "sample_hanzi_titles": [
     {
-      "unified_name": "Trận Chiến Tận Thế",
-      "chapters": {
-        "535": "Chương 535: Trận Chiến Tận Thế (1)",
-        "536": "Chương 536: Trận Chiến Tận Thế (2)",
-        "537": "Chương 537: Trận Chiến Tận Thế (3)",
-        "538": "Chương 538: Trận Chiến Tận Thế (4)",
-        "539": "Chương 539: Trận Chiến Tận Thế (5)",
-        "540": "Chương 540: Trận Chiến Tận Thế (6)"
-      }
+      "num": 16,
+      "title": "Chương 16: Lâm đại妈 báo thù, Trương Dịch trực tiếp đáp trả"
     },
     {
-      "unified_name": "【Ngoại Truyện】 Đặng Thần Thông",
-      "chapters": {
-        "1463": "Chương 1463: 【Ngoại Truyện】 Đặng Thần Thông (1)",
-        "1464": "Chương 1464: 【Ngoại Truyện】 Đặng Thần Thông (2)",
-        "1465": "Chương 1465: 【Ngoại Truyện】 Đặng Thần Thông (3)",
-        "1466": "Chương 1466: 【Ngoại Truyện】 Đặng Thần Thông (4)",
-        "1467": "Chương 1467: 【Ngoại Truyện】 Đặng Thần Thông (5)",
-        "1468": "Chương 1468: 【Ngoại Truyện】 Đặng Thần Thông (6)",
-        "1469": "Chương 1469: 【Ngoại Truyện】 Đặng Thần Thông (7)",
-        "1470": "Chương 1470: 【Ngoại Truyện】 Đặng Thần Thông (8)",
-        "1471": "Chương 1471: 【Ngoại Truyện】 Đặng Thần Thông (9)",
-        "1472": "Chương 1472: 【Ngoại Truyện】 Đặng Thần Thông (10)",
-        "1473": "Chương 1473: 【Ngoại Truyện】 Đặng Thần Thông (11)",
-        "1474": "Chương 1474: 【Ngoại Truyện】 Đặng Thần Thông (12)",
-        "1475": "Chương 1475: 【Ngoại Truyện】 Đặng Thần Thông (13)",
-        "1476": "Chương 1476: 【Ngoại Truyện】 Đặng Thần Thông (14)",
-        "1477": "Chương 1477: 【Ngoại Truyện】 Đặng Thần Thông (15)",
-        "1478": "Chương 1478: 【Ngoại Truyện】 Đặng Thần Thông (16)",
-        "1479": "Chương 1479: 【Ngoại Truyện】 Đặng Thần Thông (17)"
-      }
+      "num": 417,
+      "title": "Chương 417: Kẻ Thôn Ph噬"
     },
     {
-      "unified_name": "Con Đường Tử Vong",
-      "chapters": {
-        "1932": "Chương 1932: Con Đường Tử Vong (1)",
-        "1933": "Chương 1933: Con Đường Tử Vong (2)"
-      }
+      "num": 475,
+      "title": "Chương 475: Chu的可兒 chủ động xin chiến"
     },
     {
-      "unified_name": "Quán Rượu Địa Ngục",
-      "chapters": {
-        "1934": "Chương 1934: Quán Rượu Địa Ngục (1)",
-        "1935": "Chương 1935: Quán Rượu Địa Ngục (2)"
-      }
+      "num": 478,
+      "title": "Chương 478: Đa phương hội談"
     },
     {
-      "unified_name": "Tộc Người O",
-      "chapters": {
-        "1936": "Chương 1936: Tộc Người O (1)",
-        "1937": "Chương 1937: Tộc Người O (2)"
-      }
+      "num": 516,
+      "title": "Chương 516: Trong khu避難所"
     },
     {
-      "unified_name": "Vua Cây Xác Chết",
-      "chapters": {
-        "1966": "Chương 1966: Vua Cây Xác Chết (1)",
-        "1967": "Chương 1967: Vua Cây Xác Chết (2)",
-        "1968": "Chương 1968: Vua Cây Xác Chết (3)"
-      }
+      "num": 563,
+      "title": "Chương 563: Quyết định nhân选 đi đến thành phố Bão Tuyết"
     },
     {
-      "unified_name": "Vực Nhược Thủy",
-      "chapters": {
-        "1981": "Chương 1981: Vực Nhược Thủy (2)",
-        "1982": "Chương 1982: Vực Nhược Thủy (3)"
-      }
+      "num": 654,
+      "title": "Chương 654: Tiểu đội Thiên神, xuất trận!"
     },
     {
-      "unified_name": "Chu Du VS Mitiel",
-      "chapters": {
-        "2214": "Chương 2214: Chu Du VS Mitiel (2)",
-        "2215": "Chương 2215: Chu Du VS Mitiel (3)",
-        "2216": "Chương 2216: Chu Du VS Mitiel (4)",
-        "2217": "Chương 2217: Chu Du VS Mitiel (5)"
-      }
+      "num": 664,
+      "title": "Chương 664: Tuyết Phiêu Nhân间"
     },
     {
-      "unified_name": "Lục Khả Nhiên VS Wood",
-      "chapters": {
-        "2219": "Chương 2219: Lục Khả Nhiên VS Wood (2)",
-        "2220": "Chương 2220: Lục Khả Nhiên VS Wood (3)",
-        "2221": "Chương 2221: Lục Khả Nhiên VS Wood (4)",
-        "2222": "Chương 2222: Lục Khả Nhiên VS Wood (5)"
-      }
+      "num": 667,
+      "title": "Chương 667: Liêu Hồng Lôi đối đầu Thần Cung Tự Thành一郎"
     },
     {
-      "unified_name": "Con Đường Omega",
-      "chapters": {
-        "2284": "Chương 2284: Con Đường Omega (1)",
-        "2285": "Chương 2285: Con Đường Omega (2)",
-        "2286": "Chương 2286: Con Đường Omega (3)"
-      }
+      "num": 1275,
+      "title": "Chương 1275: Nộ Mục Kim剛"
     },
     {
-      "unified_name": "Thu Phong Quét Lá Vàng",
-      "chapters": {
-        "2287": "Chương 2287: Thu Phong Quét Lá Vàng (1)",
-        "2288": "Chương 2288: Thu Phong Quét Lá Vàng (2)",
-        "2289": "Chương 2289: Thu Phong Quét Lá Vàng (3)"
-      }
+      "num": 1378,
+      "title": "Chương 1378: Huyết tế toàn城"
     },
     {
-      "unified_name": "Trộm Thiên Hỏa",
-      "chapters": {
-        "2290": "Chương 2290: Trộm Thiên Hỏa (1)",
-        "2291": "Chương 2291: Trộm Thiên Hỏa (2)",
-        "2292": "Chương 2292: Trộm Thiên Hỏa (3)"
-      }
+      "num": 1677,
+      "title": "Chương 1677: Giáp đen giáng臨"
     },
     {
-      "unified_name": "Dương Uy Nước Ta",
-      "chapters": {
-        "2299": "Chương 2299: Dương Uy Nước Ta (1)",
-        "2300": "Chương 2300: Dương Uy Nước Ta (2)",
-        "2301": "Chương 2301: Dương Uy Nước Ta (3)"
-      }
+      "num": 1743,
+      "title": "Chương 1743: Vô pháp phòng禦"
     },
     {
-      "unified_name": "Sụp Đổ Cận Kề",
-      "chapters": {
-        "2311": "Chương 2311: Sụp Đổ Cận Kề (1)",
-        "2312": "Chương 2312: Sụp Đổ Cận Kề (2)",
-        "2313": "Chương 2313: Sụp Đổ Cận Kề (3)"
-      }
+      "num": 1854,
+      "title": "Chương 1854: Sự trả thù của Đặng的神通 (Sự trả thù của lão Đặng)"
     },
     {
-      "unified_name": "Người Mặt Trăng",
-      "chapters": {
-        "2316": "Chương 2316: Người Mặt Trăng (1)",
-        "2317": "Chương 2317: Người Mặt Trăng (2)",
-        "2318": "Chương 2318: Người Mặt Trăng (3)"
-      }
+      "num": 2177,
+      "title": "Chương 2177: Giải mã dây维度"
     },
     {
-      "unified_name": "Kế Hoạch Đăng Nguyệt",
-      "chapters": {
-        "2319": "Chương 2319: Kế Hoạch Đăng Nguyệt (1)",
-        "2320": "Chương 2320: Kế Hoạch Đăng Nguyệt (2)",
-        "2321": "Chương 2321: Kế Hoạch Đăng Nguyệt (3)"
-      }
+      "num": 2260,
+      "title": "Chương 2260: Chiến gi鎧 vô địch, con người có khuyết"
     },
     {
-      "unified_name": "Đế Quốc Ám Nguyệt",
-      "chapters": {
-        "2331": "Chương 2331: Đế Quốc Ám Nguyệt (1)",
-        "2332": "Chương 2332: Đế Quốc Ám Nguyệt (2)",
-        "2333": "Chương 2333: Đế Quốc Ám Nguyệt (3)"
-      }
+      "num": 2268,
+      "title": "Chương 2268: Ta Tưởng Quang H寒 là kẻ có nguyên tắc"
     },
     {
-      "unified_name": "Hắc Nguyệt Tế Sư Và Hỏa Chủng",
-      "chapters": {
-        "2334": "Chương 2334: Hắc Nguyệt Tế Sư Và Hỏa Chủng (1)",
-        "2335": "Chương 2335: Hắc Nguyệt Tế Sư Và Hỏa Chủng (2)",
-        "2336": "Chương 2336: Hắc Nguyệt Tế Sư Và Hỏa Chủng (3)"
-      }
+      "num": 2448,
+      "title": "Chương 2448: Long tộc và Hoa胥 Quốc (Phần 1)"
     },
     {
-      "unified_name": "Chuyện Xưa Mặt Trăng",
-      "chapters": {
-        "2337": "Chương 2337: Chuyện Xưa Mặt Trăng (1)",
-        "2338": "Chương 2338: Chuyện Xưa Mặt Trăng (2)",
-        "2339": "Chương 2339: Chuyện Xưa Mặt Trăng (3)"
-      }
+      "num": 2712,
+      "title": "Chương 2712: Kiếm Thảo薙 (1)"
     },
     {
-      "unified_name": "Số Không Và Linh",
-      "chapters": {
-        "2343": "Chương 2343: Số Không Và Linh (1)",
-        "2344": "Chương 2344: Số Không Và Linh (2)",
-        "2345": "Chương 2345: Số Không Và Linh (3)"
-      }
+      "num": 2713,
+      "title": "Chương 2713: Kiếm Thảo薙 (2)"
     },
     {
-      "unified_name": "Phân Chia Tài Nguyên",
-      "chapters": {
-        "2346": "Chương 2346: Phân Chia Tài Nguyên (1)",
-        "2347": "Chương 2347: Phân Chia Tài Nguyên (2)",
-        "2348": "Chương 2348: Phân Chia Tài Nguyên (3)"
-      }
+      "num": 2986,
+      "title": "Chương 2986: Tàn niệm của cường者 viễn cổ"
     },
     {
-      "unified_name": "Rừng Nhật Thực",
-      "chapters": {
-        "2349": "Chương 2349: Rừng Nhật Thực (1)",
-        "2350": "Chương 2350: Rừng Nhật Thực (2)",
-        "2351": "Chương 2351: Rừng Nhật Thực (3)"
-      }
+      "num": 2987,
+      "title": "Chương 2987: Tàn hồn của cường者 viễn cổ"
     },
     {
-      "unified_name": "Cuồng Kiêu",
-      "chapters": {
-        "2355": "Chương 2355: Cuồng Kiêu (1)",
-        "2356": "Chương 2356: Cuồng Kiêu (2)",
-        "2357": "Chương 2357: Cuồng Kiêu (3)"
-      }
+      "num": 2999,
+      "title": "Chương 2999: Hỗn Độn Bát Trận 图"
     },
     {
-      "unified_name": "Cuộc Tuyệt Sát Thật Sự",
-      "chapters": {
-        "2358": "Chương 2358: Cuộc Tuyệt Sát Thật Sự (1)",
-        "2359": "Chương 2359: Cuộc Tuyệt Sát Thật Sự (2)",
-        "2360": "Chương 2360: Cuộc Tuyệt Sát Thật Sự (3)"
-      }
+      "num": 3040,
+      "title": "Chương 3040: Hoa胥國 khổ, khổ nhất là Trương Dịch"
     },
     {
-      "unified_name": "Hoàng Hôn Của Chư Thần",
-      "chapters": {
-        "2364": "Chương 2364: Hoàng Hôn Của Chư Thần (1)",
-        "2365": "Chương 2365: Hoàng Hôn Của Chư Thần (2)",
-        "2366": "Chương 2366: Hoàng Hôn Của Chư Thần (3)"
-      }
+      "num": 3059,
+      "title": "Chương 3059: Mười Hai Thánh徒"
     },
     {
-      "unified_name": "Nhân Tử Di Truyền Drucker",
-      "chapters": {
-        "2373": "Chương 2373: Nhân Tử Di Truyền Drucker (1)",
-        "2374": "Chương 2374: Nhân Tử Di Truyền Drucker (2)",
-        "2375": "Chương 2375: Nhân Tử Di Truyền Drucker (3)"
-      }
+      "num": 3069,
+      "title": "Chương 3069: Con tàu phương舟 thứ hai"
     },
     {
-      "unified_name": "Ảnh Húy",
-      "chapters": {
-        "2376": "Chương 2376: Ảnh Húy (1)",
-        "2377": "Chương 2377: Ảnh Húy (2)",
-        "2378": "Chương 2378: Ảnh Húy (3)",
-        "2379": "Chương 2379: Ảnh Húy (4)",
-        "2380": "Chương 2380: Ảnh Húy (5)",
-        "2381": "Chương 2381: Ảnh Húy (6)"
-      }
+      "num": 3123,
+      "title": "Chương 3123: Bình Minh đối với Mặc S示錄 (3)"
     },
     {
-      "unified_name": "Cao Trường Không Và Đế Thích Thiên",
-      "chapters": {
-        "2382": "Chương 2382: Cao Trường Không Và Đế Thích Thiên (1)",
-        "2383": "Chương 2383: Cao Trường Không Và Đế Thích Thiên (2)",
-        "2384": "Chương 2384: Cao Trường Không Và Đế Thích Thiên (3)"
-      }
+      "num": 3192,
+      "title": "Chương 3192: Thanh Mộc Thái 初 (1)"
     },
     {
-      "unified_name": "Ý Muốn Làm Gì",
-      "chapters": {
-        "2388": "Chương 2388: Ý Muốn Làm Gì (1)",
-        "2389": "Chương 2389: Ý Muốn Làm Gì (2)",
-        "2390": "Chương 2390: Ý Muốn Làm Gì (3)"
-      }
+      "num": 3193,
+      "title": "Chương 3193: Thanh Mộc Thái 初 (2)"
     },
     {
-      "unified_name": "Tiền Tài Chí Thượng",
-      "chapters": {
-        "2394": "Chương 2394: Tiền Tài Chí Thượng (1)",
-        "2395": "Chương 2395: Tiền Tài Chí Thượng (2)",
-        "2396": "Chương 2396: Tiền Tài Chí Thượng (3)"
-      }
-    },
-    {
-      "unified_name": "Đánh Lén",
-      "chapters": {
-        "2397": "Chương 2397: Đánh Lén (1)",
-        "2398": "Chương 2398: Đánh Lén (2)",
-        "2399": "Chương 2399: Đánh Lén (3)"
-      }
-    },
-    {
-      "unified_name": "Những Mối Bận Tâm Trong Lòng",
-      "chapters": {
-        "2400": "Chương 2400: Những Mối Bận Tâm Trong Lòng (1)",
-        "2401": "Chương 2401: Những Mối Bận Tâm Trong Lòng (2)",
-        "2402": "Chương 2402: Những Mối Bận Tâm Trong Lòng (3)"
-      }
-    },
-    {
-      "unified_name": "Ma Nữ Màn Đêm",
-      "chapters": {
-        "2403": "Chương 2403: Ma Nữ Màn Đêm (1)",
-        "2404": "Chương 2404: Ma Nữ Màn Đêm (2)",
-        "2405": "Chương 2405: Ma Nữ Màn Đêm (3)"
-      }
-    },
-    {
-      "unified_name": "Trong Một Ngày",
-      "chapters": {
-        "2406": "Chương 2406: Trong Một Ngày (1)",
-        "2407": "Chương 2407: Trong Một Ngày (2)",
-        "2408": "Chương 2408: Trong Một Ngày (3)"
-      }
-    },
-    {
-      "unified_name": "Trước Thềm Bão Tố",
-      "chapters": {
-        "2409": "Chương 2409: Trước Thềm Bão Tố (1)",
-        "2410": "Chương 2410: Trước Thềm Bão Tố (2)",
-        "2411": "Chương 2411: Trước Thềm Bão Tố (3)"
-      }
-    },
-    {
-      "unified_name": "Quang Minh Đọa Nhập Hắc Ám",
-      "chapters": {
-        "2412": "Chương 2412: Quang Minh Đọa Nhập Hắc Ám (1)",
-        "2413": "Chương 2413: Quang Minh Đọa Nhập Hắc Ám (2)",
-        "2414": "Chương 2414: Quang Minh Đọa Nhập Hắc Ám (3)"
-      }
-    },
-    {
-      "unified_name": "Nội Chiến Hắc Nguyệt",
-      "chapters": {
-        "2415": "Chương 2415: Nội Chiến Hắc Nguyệt (1)",
-        "2416": "Chương 2416: Nội Chiến Hắc Nguyệt (2)",
-        "2417": "Chương 2417: Nội Chiến Hắc Nguyệt (3)"
-      }
-    },
-    {
-      "unified_name": "U Giới Sâm La",
-      "chapters": {
-        "2418": "Chương 2418: U Giới Sâm La (1)",
-        "2419": "Chương 2419: U Giới Sâm La (2)",
-        "2420": "Chương 2420: U Giới Sâm La (3)"
-      }
-    },
-    {
-      "unified_name": "Sinh Ra Từ U Giới",
-      "chapters": {
-        "2421": "Chương 2421: Sinh Ra Từ U Giới (1)",
-        "2422": "Chương 2422: Sinh Ra Từ U Giới (2)",
-        "2423": "Chương 2423: Sinh Ra Từ U Giới (3)"
-      }
-    },
-    {
-      "unified_name": "Vương Tọa Bạch Ngân",
-      "chapters": {
-        "2430": "Chương 2430: Vương Tọa Bạch Ngân (1)",
-        "2431": "Chương 2431: Vương Tọa Bạch Ngân (2)",
-        "2432": "Chương 2432: Vương Tọa Bạch Ngân (3)"
-      }
-    },
-    {
-      "unified_name": "Trở Về Địa Tinh",
-      "chapters": {
-        "2436": "Chương 2436: Trở Về Địa Tinh (1)",
-        "2437": "Chương 2437: Trở Về Địa Tinh (2)",
-        "2438": "Chương 2438: Trở Về Địa Tinh (3)"
-      }
-    },
-    {
-      "unified_name": "Hiệu Ứng Trăm Con Khỉ",
-      "chapters": {
-        "2442": "Chương 2442: Hiệu Ứng Trăm Con Khỉ (1)",
-        "2443": "Chương 2443: Hiệu Ứng Trăm Con Khỉ (2)",
-        "2444": "Chương 2444: Hiệu Ứng Trăm Con Khỉ (3)"
-      }
-    },
-    {
-      "unified_name": "Long Tộc Và Hoa Tư Quốc",
-      "chapters": {
-        "2449": "Chương 2449: Long Tộc Và Hoa Tư Quốc (2)",
-        "2450": "Chương 2450: Long Tộc Và Hoa Tư Quốc (3)"
-      }
-    },
-    {
-      "unified_name": "Kẻ Trọng Sinh",
-      "chapters": {
-        "2451": "Chương 2451: Kẻ Trọng Sinh (1)",
-        "2452": "Chương 2452: Kẻ Trọng Sinh (2)",
-        "2453": "Chương 2453: Kẻ Trọng Sinh (3)"
-      }
-    },
-    {
-      "unified_name": "Ta Chỉ Thừa Nhận Ngươi",
-      "chapters": {
-        "2454": "Chương 2454: Ta Chỉ Thừa Nhận Ngươi (1)",
-        "2455": "Chương 2455: Ta Chỉ Thừa Nhận Ngươi (2)",
-        "2456": "Chương 2456: Ta Chỉ Thừa Nhận Ngươi (3)"
-      }
-    },
-    {
-      "unified_name": "Thủy Triều Dung Nham",
-      "chapters": {
-        "2466": "Chương 2466: Thủy Triều Dung Nham (1)",
-        "2467": "Chương 2467: Thủy Triều Dung Nham (2)",
-        "2468": "Chương 2468: Thủy Triều Dung Nham (3)"
-      }
-    },
-    {
-      "unified_name": "Thực Lực Của Đội Ngũ",
-      "chapters": {
-        "2484": "Chương 2484: Thực Lực Của Đội Ngũ (1)",
-        "2485": "Chương 2485: Thực Lực Của Đội Ngũ (2)",
-        "2486": "Chương 2486: Thực Lực Của Đội Ngũ (3)"
-      }
-    },
-    {
-      "unified_name": "Thiêu Đốt Bầu Trời",
-      "chapters": {
-        "2487": "Chương 2487: Thiêu Đốt Bầu Trời (1)",
-        "2488": "Chương 2488: Thiêu Đốt Bầu Trời (2)",
-        "2489": "Chương 2489: Thiêu Đốt Bầu Trời (3)"
-      }
-    },
-    {
-      "unified_name": "Lưu Toại",
-      "chapters": {
-        "2493": "Chương 2493: Lưu Toại (1)",
-        "2494": "Chương 2494: Lưu Toại (2)",
-        "2495": "Chương 2495: Lưu Toại (3)"
-      }
-    },
-    {
-      "unified_name": "Cha, Ta Là Hỏa Quỷ Mà",
-      "chapters": {
-        "2499": "Chương 2499: Cha, Ta Là Hỏa Quỷ Mà (1)",
-        "2500": "Chương 2500: Cha, Ta Là Hỏa Quỷ Mà (2)",
-        "2501": "Chương 2501: Cha, Ta Là Hỏa Quỷ Mà (3)"
-      }
-    },
-    {
-      "unified_name": "Phòng Ngự Gian Lận",
-      "chapters": {
-        "2505": "Chương 2505: Phòng Ngự Gian Lận (1)",
-        "2506": "Chương 2506: Phòng Ngự Gian Lận (2)",
-        "2507": "Chương 2507: Phòng Ngự Gian Lận (3)"
-      }
-    },
-    {
-      "unified_name": "Toàn Thế Giới Đều Là Kẻ Địch",
-      "chapters": {
-        "2512": "Chương 2512: Toàn Thế Giới Đều Là Kẻ Địch (2)",
-        "2513": "Chương 2513: Toàn Thế Giới Đều Là Kẻ Địch (3)"
-      }
-    },
-    {
-      "unified_name": "Thế Giới Triển Khai",
-      "chapters": {
-        "2515": "Chương 2515: Thế Giới Triển Khai (2)",
-        "2516": "Chương 2516: Thế Giới Triển Khai (3)"
-      }
-    },
-    {
-      "unified_name": "Thiết Quân Luật Toàn Diện",
-      "chapters": {
-        "2521": "Chương 2521: Thiết Quân Luật Toàn Diện (2)",
-        "2522": "Chương 2522: Thiết Quân Luật Toàn Diện (3)"
-      }
-    },
-    {
-      "unified_name": "Phá Toái Giảo Sát",
-      "chapters": {
-        "2534": "Chương 2534: Phá Toái Giảo Sát (1)",
-        "2535": "Chương 2535: Phá Toái Giảo Sát (2)"
-      }
-    },
-    {
-      "unified_name": "Lấy Ngươi Lập Uy",
-      "chapters": {
-        "2538": "Chương 2538: Lấy Ngươi Lập Uy (1)",
-        "2539": "Chương 2539: Lấy Ngươi Lập Uy (2)"
-      }
-    },
-    {
-      "unified_name": "Phòng Ngự Tuyệt Đối, Tấn Công Tuyệt Đối",
-      "chapters": {
-        "2548": "Chương 2548: Phòng Ngự Tuyệt Đối, Tấn Công Tuyệt Đối (1)",
-        "2549": "Chương 2549: Phòng Ngự Tuyệt Đối, Tấn Công Tuyệt Đối (2)"
-      }
-    },
-    {
-      "unified_name": "Viễn Cổ Đăng Tràng",
-      "chapters": {
-        "2550": "Chương 2550: Viễn Cổ Đăng Tràng (1)",
-        "2551": "Chương 2551: Viễn Cổ Đăng Tràng (2)"
-      }
-    },
-    {
-      "unified_name": "Cục Diện Thế Giới Mới",
-      "chapters": {
-        "2562": "Chương 2562: Cục Diện Thế Giới Mới (1)",
-        "2563": "Chương 2563: Cục Diện Thế Giới Mới (2)"
-      }
-    },
-    {
-      "unified_name": "Bản Đồ Mới Của Nước Hoa Tư",
-      "chapters": {
-        "2564": "Chương 2564: Bản Đồ Mới Của Nước Hoa Tư (1)",
-        "2565": "Chương 2565: Bản Đồ Mới Của Nước Hoa Tư (2)"
-      }
-    },
-    {
-      "unified_name": "Kẻ Cướp Sa Mạc",
-      "chapters": {
-        "2596": "Chương 2596: Kẻ Cướp Sa Mạc (1)",
-        "2597": "Chương 2597: Kẻ Cướp Sa Mạc (2)"
-      }
-    },
-    {
-      "unified_name": "Chia Cắt Hai Giới",
-      "chapters": {
-        "2608": "Chương 2608: Chia Cắt Hai Giới (1)",
-        "2609": "Chương 2609: Chia Cắt Hai Giới (2)"
-      }
-    },
-    {
-      "unified_name": "Chuyện Xưa Của Freeman",
-      "chapters": {
-        "2622": "Chương 2622: Chuyện Xưa Của Freeman (1)",
-        "2623": "Chương 2623: Chuyện Xưa Của Freeman (2)"
-      }
-    },
-    {
-      "unified_name": "Lưu Lại Đi",
-      "chapters": {
-        "2634": "Chương 2634: Lưu Lại Đi (1)",
-        "2635": "Chương 2635: Lưu Lại Đi (2)"
-      }
-    },
-    {
-      "unified_name": "Nơi Trở Về",
-      "chapters": {
-        "2638": "Chương 2638: Nơi Trở Về (1)",
-        "2639": "Chương 2639: Nơi Trở Về (2)"
-      }
-    },
-    {
-      "unified_name": "Khai Đao",
-      "chapters": {
-        "2648": "Chương 2648: Khai Đao (1)",
-        "2649": "Chương 2649: Khai Đao (2)"
-      }
-    },
-    {
-      "unified_name": "Ta Trở Về Rồi",
-      "chapters": {
-        "2654": "Chương 2654: Ta Trở Về Rồi (1)",
-        "2655": "Chương 2655: Ta Trở Về Rồi (2)"
-      }
-    },
-    {
-      "unified_name": "Trực Kích Trạch Bạn",
-      "chapters": {
-        "2660": "Chương 2660: Trực Kích Trạch Bạn (1)",
-        "2661": "Chương 2661: Trực Kích Trạch Bạn (2)"
-      }
-    },
-    {
-      "unified_name": "Giết Lên Tộc Nha Lang",
-      "chapters": {
-        "2662": "Chương 2662: Giết Lên Tộc Nha Lang (1)",
-        "2663": "Chương 2663: Giết Lên Tộc Nha Lang (2)"
-      }
-    },
-    {
-      "unified_name": "Nâng Cấp Hệ Thống Phòng Thủ Toàn Quốc",
-      "chapters": {
-        "2668": "Chương 2668: Nâng Cấp Hệ Thống Phòng Thủ Toàn Quốc (1)",
-        "2669": "Chương 2669: Nâng Cấp Hệ Thống Phòng Thủ Toàn Quốc (2)"
-      }
-    },
-    {
-      "unified_name": "Ban Bệ Tạm Bợ",
-      "chapters": {
-        "2670": "Chương 2670: Ban Bệ Tạm Bợ (1)",
-        "2671": "Chương 2671: Ban Bệ Tạm Bợ (2)"
-      }
-    },
-    {
-      "unified_name": "Sự Chỉ Điểm Của Long Tộc",
-      "chapters": {
-        "2674": "Chương 2674: Sự Chỉ Điểm Của Long Tộc (1)",
-        "2675": "Chương 2675: Sự Chỉ Điểm Của Long Tộc (2)"
-      }
-    },
-    {
-      "unified_name": "Lời Mời Hợp Tác Của Lũ Chuột",
-      "chapters": {
-        "2678": "Chương 2678: Lời Mời Hợp Tác Của Lũ Chuột (1)",
-        "2679": "Chương 2679: Lời Mời Hợp Tác Của Lũ Chuột (2)"
-      }
-    },
-    {
-      "unified_name": "Những Gì Nhìn Thấy",
-      "chapters": {
-        "2684": "Chương 2684: Những Gì Nhìn Thấy (1)",
-        "2685": "Chương 2685: Những Gì Nhìn Thấy (2)"
-      }
-    },
-    {
-      "unified_name": "Hỏa Lực Của Tàu Dreamer",
-      "chapters": {
-        "2690": "Chương 2690: Hỏa Lực Của Tàu Dreamer (1)",
-        "2691": "Chương 2691: Hỏa Lực Của Tàu Dreamer (2)"
-      }
-    },
-    {
-      "unified_name": "Lấy Một Địch Năm",
-      "chapters": {
-        "2692": "Chương 2692: Lấy Một Địch Năm (1)",
-        "2693": "Chương 2693: Lấy Một Địch Năm (2)"
-      }
-    },
-    {
-      "unified_name": "Tốn Công Vô Ích",
-      "chapters": {
-        "2694": "Chương 2694: Tốn Công Vô Ích (1)",
-        "2695": "Chương 2695: Tốn Công Vô Ích (2)"
-      }
-    },
-    {
-      "unified_name": "Đại Thanh Trừng",
-      "chapters": {
-        "2716": "Chương 2716: Đại Thanh Trừng (1)",
-        "2717": "Chương 2717: Đại Thanh Trừng (2)"
-      }
-    },
-    {
-      "unified_name": "Cuộc Chiến Không Được Coi Trọng",
-      "chapters": {
-        "2720": "Chương 2720: Cuộc Chiến Không Được Coi Trọng (1)",
-        "2721": "Chương 2721: Cuộc Chiến Không Được Coi Trọng (2)"
-      }
-    },
-    {
-      "unified_name": "Nội Hàm Của Văn Minh Viễn Cổ",
-      "chapters": {
-        "2732": "Chương 2732: Nội Hàm Của Văn Minh Viễn Cổ (1)",
-        "2733": "Chương 2733: Nội Hàm Của Văn Minh Viễn Cổ (2)"
-      }
+      "num": 3194,
+      "title": "Chương 3194: Thanh Mộc Thái 初 (3)"
     }
-  ],
-  "auto_consecutive_title_groups_count": 114,
-  "sample_auto_title_fixes": [
-    {
-      "base_name": "Trận chiến tận thế",
-      "changes": [
-        {
-          "num": 536,
-          "old": "Chương 536: Trận chiến tận thế (2)",
-          "new": "Chương 536: Trận chiến tận thế (1)"
-        },
-        {
-          "num": 537,
-          "old": "Chương 537: Trận chiến tận thế (3)",
-          "new": "Chương 537: Trận chiến tận thế (2)"
-        },
-        {
-          "num": 538,
-          "old": "Chương 538: Trận chiến tận thế (4)",
-          "new": "Chương 538: Trận chiến tận thế (3)"
-        },
-        {
-          "num": 539,
-          "old": "Chương 539: Trận chiến tận thế (5)",
-          "new": "Chương 539: Trận chiến tận thế (4)"
-        }
-      ]
-    },
-    {
-      "base_name": "【Ngoại truyện】 Đặng Thần Thông",
-      "changes": [
-        {
-          "num": 1466,
-          "old": "Chương 1466: 【Ngoại truyện】 Đặng Thần Thông (4)",
-          "new": "Chương 1466: 【Ngoại truyện】 Đặng Thần Thông (1)"
-        },
-        {
-          "num": 1467,
-          "old": "Chương 1467: 【Ngoại truyện】 Đặng Thần Thông (5)",
-          "new": "Chương 1467: 【Ngoại truyện】 Đặng Thần Thông (2)"
-        },
-        {
-          "num": 1468,
-          "old": "Chương 1468: 【Ngoại truyện】 Đặng Thần Thông (6)",
-          "new": "Chương 1468: 【Ngoại truyện】 Đặng Thần Thông (3)"
-        },
-        {
-          "num": 1469,
-          "old": "Chương 1469: 【Ngoại truyện】 Đặng Thần Thông (7)",
-          "new": "Chương 1469: 【Ngoại truyện】 Đặng Thần Thông (4)"
-        },
-        {
-          "num": 1470,
-          "old": "Chương 1470: [Ngoại truyện] Đặng Thần Thông (8)",
-          "new": "Chương 1470: 【Ngoại truyện】 Đặng Thần Thông (5)"
-        },
-        {
-          "num": 1471,
-          "old": "Chương 1471: 【Ngoại truyện】 Đặng Thần Thông (9)",
-          "new": "Chương 1471: 【Ngoại truyện】 Đặng Thần Thông (6)"
-        },
-        {
-          "num": 1472,
-          "old": "Chương 1472: [Ngoại truyện] Đặng Thần Thông (10)",
-          "new": "Chương 1472: 【Ngoại truyện】 Đặng Thần Thông (7)"
-        },
-        {
-          "num": 1473,
-          "old": "Chương 1473: [Ngoại truyện] Đặng Thần Thông (11)",
-          "new": "Chương 1473: 【Ngoại truyện】 Đặng Thần Thông (8)"
-        },
-        {
-          "num": 1474,
-          "old": "Chương 1474: 【Ngoại truyện】 Đặng Thần Thông (12)",
-          "new": "Chương 1474: 【Ngoại truyện】 Đặng Thần Thông (9)"
-        },
-        {
-          "num": 1475,
-          "old": "Chương 1475: 【Ngoại truyện】 Đặng Thần Thông (13)",
-          "new": "Chương 1475: 【Ngoại truyện】 Đặng Thần Thông (10)"
-        },
-        {
-          "num": 1476,
-          "old": "Chương 1476: 【Ngoại truyện】 Đặng Thần Thông (14)",
-          "new": "Chương 1476: 【Ngoại truyện】 Đặng Thần Thông (11)"
-        },
-        {
-          "num": 1477,
-          "old": "Chương 1477: [Ngoại truyện] Đặng Thần Thông (15)",
-          "new": "Chương 1477: 【Ngoại truyện】 Đặng Thần Thông (12)"
-        },
-        {
-          "num": 1478,
-          "old": "Chương 1478: [Ngoại truyện] Đặng Thần Thông (16)",
-          "new": "Chương 1478: 【Ngoại truyện】 Đặng Thần Thông (13)"
-        },
-        {
-          "num": 1479,
-          "old": "Chương 1479: [Ngoại truyện] Đặng Thần Thông (17)",
-          "new": "Chương 1479: 【Ngoại truyện】 Đặng Thần Thông (14)"
-        }
-      ]
-    },
-    {
-      "base_name": "Phục Ảnh xuất kích",
-      "changes": [
-        {
-          "num": 1724,
-          "old": "Chương 1724: Phục Ảnh xuất kích",
-          "new": "Chương 1724: Phục Ảnh xuất kích (1)"
-        },
-        {
-          "num": 1725,
-          "old": "Chương 1725: Phục Ảnh xuất kích 2",
-          "new": "Chương 1725: Phục Ảnh xuất kích (2)"
-        }
-      ]
-    },
-    {
-      "base_name": "Cơ giáp",
-      "changes": [
-        {
-          "num": 1765,
-          "old": "Chương 1765: Cơ giáp",
-          "new": "Chương 1765: Cơ giáp (1)"
-        }
-      ]
-    },
-    {
-      "base_name": "Bá Thiên Tuyệt Địa",
-      "changes": [
-        {
-          "num": 1940,
-          "old": "Chương 1940: Bá Thiên Tuyệt Địa 3",
-          "new": "Chương 1940: Bá Thiên Tuyệt Địa (3)"
-        }
-      ]
-    },
-    {
-      "base_name": "Bất Tử Điểu",
-      "changes": [
-        {
-          "num": 1945,
-          "old": "Chương 1945: Bất Tử Điểu 4",
-          "new": "Chương 1945: Bất Tử Điểu (4)"
-        }
-      ]
-    },
-    {
-      "base_name": "Vũ điệu Nhật Nguyệt Song Luân",
-      "changes": [
-        {
-          "num": 1954,
-          "old": "Chương 1954: Vũ điệu Nhật Nguyệt Song Luân",
-          "new": "Chương 1954: Vũ điệu Nhật Nguyệt Song Luân (1)"
-        }
-      ]
-    },
-    {
-      "base_name": "Bạch tuộc khổng lồ",
-      "changes": [
-        {
-          "num": 1961,
-          "old": "Chương 1961: Bạch tuộc khổng lồ",
-          "new": "Chương 1961: Bạch tuộc khổng lồ (1)"
-        }
-      ]
-    },
-    {
-      "base_name": "Sao Diêm Vương",
-      "changes": [
-        {
-          "num": 1969,
-          "old": "Chương 1969: Sao Diêm Vương",
-          "new": "Chương 1969: Sao Diêm Vương (1)"
-        },
-        {
-          "num": 1970,
-          "old": "Chương 1970: Sao Diêm Vương 2",
-          "new": "Chương 1970: Sao Diêm Vương (2)"
-        },
-        {
-          "num": 1971,
-          "old": "Chương 1971: Sao Diêm Vương 3",
-          "new": "Chương 1971: Sao Diêm Vương (3)"
-        },
-        {
-          "num": 1972,
-          "old": "Chương 1972: Sao Diêm Vương 4",
-          "new": "Chương 1972: Sao Diêm Vương (4)"
-        }
-      ]
-    },
-    {
-      "base_name": "Tập trung lực lượng",
-      "changes": [
-        {
-          "num": 2103,
-          "old": "Chương 2103: Tập trung lực lượng",
-          "new": "Chương 2103: Tập trung lực lượng (1)"
-        }
-      ]
-    },
-    {
-      "base_name": "Tập trung lực lượng",
-      "changes": [
-        {
-          "num": 2107,
-          "old": "Chương 2107: Tập trung lực lượng (4)",
-          "new": "Chương 2107: Tập trung lực lượng (1)"
-        },
-        {
-          "num": 2108,
-          "old": "Chương 2108: Tập trung lực lượng (5)",
-          "new": "Chương 2108: Tập trung lực lượng (2)"
-        },
-        {
-          "num": 2109,
-          "old": "Chương 2109: Tập trung lực lượng (6)",
-          "new": "Chương 2109: Tập trung lực lượng (3)"
-        },
-        {
-          "num": 2110,
-          "old": "Chương 2110: Tập trung lực lượng (7)",
-          "new": "Chương 2110: Tập trung lực lượng (4)"
-        }
-      ]
-    },
-    {
-      "base_name": "Chiến tranh vô tình",
-      "changes": [
-        {
-          "num": 2198,
-          "old": "Chương 2198: Chiến tranh vô tình 3",
-          "new": "Chương 2198: Chiến tranh vô tình (1)"
-        },
-        {
-          "num": 2199,
-          "old": "Chương 2199: Chiến tranh vô tình 4",
-          "new": "Chương 2199: Chiến tranh vô tình (2)"
-        },
-        {
-          "num": 2200,
-          "old": "Chương 2200: Chiến tranh vô tình 5",
-          "new": "Chương 2200: Chiến tranh vô tình (3)"
-        }
-      ]
-    },
-    {
-      "base_name": "Chu Nhu VS Mitiel",
-      "changes": [
-        {
-          "num": 2213,
-          "old": "Chương 2213: Chu Nhu VS Mitiel",
-          "new": "Chương 2213: Chu Nhu VS Mitiel (1)"
-        }
-      ]
-    },
-    {
-      "base_name": "Chu Du VS Mễ Đề Nhĩ",
-      "changes": [
-        {
-          "num": 2216,
-          "old": "Chương 2216: Chu Du VS Mễ Đề Nhĩ (4)",
-          "new": "Chương 2216: Chu Du VS Mễ Đề Nhĩ (1)"
-        },
-        {
-          "num": 2217,
-          "old": "Chương 2217: Chu Du VS Mễ Đề Nhĩ 5",
-          "new": "Chương 2217: Chu Du VS Mễ Đề Nhĩ (2)"
-        }
-      ]
-    },
-    {
-      "base_name": "Lục Khả Nhiên VS Ngũ Đức",
-      "changes": [
-        {
-          "num": 2218,
-          "old": "Chương 2218: Lục Khả Nhiên VS Ngũ Đức",
-          "new": "Chương 2218: Lục Khả Nhiên VS Ngũ Đức (1)"
-        }
-      ]
-    }
-  ],
-  "grouped_proper_nouns_reference": {
-    "Trương": [
-      "Trương Dịch (51545 lần)",
-      "Trương Lịch (767 lần)",
-      "Trương Hách (107 lần)",
-      "Trương Tiêu Tiêu (61 lần)",
-      "Trương Bích (61 lần)",
-      "Trương Tường (50 lần)",
-      "Trương Bác (50 lần)",
-      "Trương Tịch (50 lần)",
-      "Trương Hợp (41 lần)",
-      "Trương Vi Vi (39 lần)",
-      "Trương Hạc Đồ (35 lần)",
-      "Trương Nguyên Chính (33 lần)",
-      "Trương Di (32 lần)",
-      "Trương Trạch (28 lần)",
-      "Trương Dìch (28 lần)"
-    ],
-    "Chu": [
-      "Chu Chính (2144 lần)",
-      "Chu Khả Nhi (2017 lần)",
-      "Chu Vân Tước (770 lần)",
-      "Chu Tước (579 lần)",
-      "Chu Du (361 lần)",
-      "Chu Bằng (165 lần)",
-      "Chu Hải Mỹ (151 lần)",
-      "Chu Nhu (85 lần)",
-      "Chu Ma (47 lần)",
-      "Chu Soái (41 lần)",
-      "Chu Sắt Bá Cách (35 lần)",
-      "Chu Sê Bá Hợp (31 lần)"
-    ],
-    "Dương": [
-      "Dương Hân Hân (4962 lần)",
-      "Dương Tư Nhã (714 lần)",
-      "Dương Thịnh (301 lần)"
-    ],
-    "Thiên": [
-      "Thiên Hải (2615 lần)",
-      "Thiên Long Vương (345 lần)",
-      "Thiên Thần (212 lần)",
-      "Thiên Hải Thị (160 lần)",
-      "Thiên Cẩu (153 lần)",
-      "Thiên Vũ Cung (106 lần)",
-      "Thiên Chi Ngự Trung (96 lần)",
-      "Thiên Tướng (93 lần)",
-      "Thiên Đạo Hoàn (76 lần)",
-      "Thiên Thanh (75 lần)",
-      "Thiên Long (71 lần)",
-      "Thiên Thông Tháp (70 lần)",
-      "Thiên Long Hải Tặc (69 lần)",
-      "Thiên Hải Bảo Lũy (56 lần)",
-      "Thiên Hợp Bang (47 lần)"
-    ],
-    "Lương": [
-      "Lương Duyệt (3502 lần)",
-      "Lương Tư Miểu (31 lần)"
-    ],
-    "Hoa": [
-      "Hoa Hoa (1404 lần)",
-      "Hoa Tư Quốc (1004 lần)",
-      "Hoa Tư (920 lần)",
-      "Hoa Quốc (84 lần)"
-    ],
-    "Lục": [
-      "Lục Khả Nhiên (2130 lần)",
-      "Lục Khả Nhi (157 lần)",
-      "Lục Hoàng (147 lần)",
-      "Lục Thiêu (69 lần)",
-      "Lục Phong Đạt (64 lần)",
-      "Lục Phán (34 lần)",
-      "Lục Dĩnh Hạo (31 lần)",
-      "Lục Dực Quân Vương (29 lần)"
-    ],
-    "Đặng": [
-      "Đặng Thần Thông (2293 lần)",
-      "Đặng Viễn Bá (276 lần)"
-    ],
-    "Lý": [
-      "Lý Trường Cung (1769 lần)",
-      "Lý Quảng (243 lần)",
-      "Lý Tông Dụ (188 lần)",
-      "Lý Thành Mỹ (136 lần)",
-      "Lý Linh (104 lần)",
-      "Lý Thành Bân (59 lần)",
-      "Lý Khải Nhạc (33 lần)",
-      "Lý Khải Lạc (23 lần)"
-    ],
-    "Cao": [
-      "Cao Trường Không (1471 lần)",
-      "Cao Thiên Vũ (214 lần)",
-      "Cao Nguyên (101 lần)",
-      "Cao Ngự Sản Sào (85 lần)",
-      "Cao Thiên Nguyên (40 lần)",
-      "Cao Thiên Võ (37 lần)",
-      "Cao Trưởng Khong (31 lần)"
-    ],
-    "Hỗn": [
-      "Hỗn Độn (1538 lần)",
-      "Hỗn Mang (107 lần)",
-      "Hỗn Độn Bát Trận (34 lần)"
-    ],
-    "Giang": [
-      "Giang Nam (1430 lần)",
-      "Giang Ninh (91 lần)",
-      "Giang Hộ (64 lần)",
-      "Giang Lỗi (55 lần)",
-      "Giang Nam Đại Khu (23 lần)"
-    ],
-    "Tây": [
-      "Tây Sơn (956 lần)",
-      "Tây Nam (385 lần)",
-      "Tây Bắc (309 lần)"
-    ],
-    "Bách": [
-      "Bách Lý Trường Thanh (1323 lần)",
-      "Bách Quỷ Dạ Hành (52 lần)",
-      "Bách Lý (37 lần)"
-    ],
-    "Trần": [
-      "Trần Chính Hào (351 lần)",
-      "Trần Hy Niên (330 lần)",
-      "Trần Tĩnh Quan (315 lần)",
-      "Trần Tiêu Tiêu (149 lần)",
-      "Trần Huyền Bá (120 lần)",
-      "Trần Linh Ngọc (64 lần)",
-      "Trần Gia Hào (40 lần)",
-      "Trần Lương Ngọc (32 lần)"
-    ],
-    "Huyền": [
-      "Huyền Vũ (877 lần)",
-      "Huyền Hải Tú (359 lần)",
-      "Huyền Nguyệt Phi Minh (117 lần)",
-      "Huyền Quang Pháo (34 lần)"
-    ],
-    "Thần": [
-      "Thần Chi Nguyên (383 lần)",
-      "Thần Luyện (284 lần)",
-      "Thần Cung Tự (116 lần)",
-      "Thần Diệt (114 lần)",
-      "Thần Sản Sào Nhật (114 lần)",
-      "Thần Ấn Thạch (93 lần)",
-      "Thần Vực Tịnh (75 lần)",
-      "Thần Uy (69 lần)",
-      "Thần Thông (47 lần)",
-      "Thần Điện (39 lần)",
-      "Thần Cung Tự Thành (26 lần)",
-      "Thần Lý Giáo (23 lần)"
-    ],
-    "Bạch": [
-      "Bạch Long Tử (597 lần)",
-      "Bạch Xuân Vũ (107 lần)",
-      "Bạch Hổ (98 lần)",
-      "Bạch Kiêu (82 lần)",
-      "Bạch Liên (55 lần)",
-      "Bạch Mặc (47 lần)",
-      "Bạch Triển (46 lần)",
-      "Bạch Kỵ Sĩ (46 lần)",
-      "Bạch Long Tử Uyên (44 lần)",
-      "Bạch Long (31 lần)",
-      "Bạch Xà (30 lần)",
-      "Bạch Tĩnh Vũ (24 lần)",
-      "Bạch Trạch (24 lần)"
-    ],
-    "Hắc": [
-      "Hắc Kỵ Sĩ (320 lần)",
-      "Hắc Long (195 lần)",
-      "Hắc Nguyệt (149 lần)",
-      "Hắc Bạch Thống Lĩnh (74 lần)",
-      "Hắc Bạch (71 lần)",
-      "Hắc Điểu (63 lần)",
-      "Hắc Long Uyên Tĩnh (60 lần)",
-      "Hắc Bạch Vô Thường (56 lần)",
-      "Hắc Bào (49 lần)",
-      "Hắc Giáo Chủ (45 lần)",
-      "Hắc Vũ (34 lần)",
-      "Hắc Nhật (25 lần)"
-    ],
-    "Tiêu": [
-      "Tiêu Hồng Luyện (681 lần)",
-      "Tiêu Liệt (436 lần)"
-    ],
-    "Nguyên": [
-      "Nguyên Không Dạ (873 lần)",
-      "Nguyên Thạch (84 lần)",
-      "Nguyên Hạo (38 lần)",
-      "Nguyên Tinh Linh (36 lần)",
-      "Nguyên Thủy Tinh (26 lần)"
-    ],
-    "Đông": [
-      "Đông Hải (697 lần)",
-      "Đông Bắc (134 lần)",
-      "Đông Nam (97 lần)",
-      "Đông Hải Thành (34 lần)",
-      "Đông Hải Đại Khu (31 lần)"
-    ],
-    "Tinh": [
-      "Tinh Không (393 lần)",
-      "Tinh Vệ (157 lần)",
-      "Tinh Đảo (150 lần)",
-      "Tinh Không Hồi Lang (101 lần)",
-      "Tinh Không Tộc (44 lần)",
-      "Tinh Linh (43 lần)",
-      "Tinh Hà (30 lần)",
-      "Tinh Vân (24 lần)"
-    ],
-    "Địa": [
-      "Địa Tinh (429 lần)",
-      "Địa Ngô Công (177 lần)",
-      "Địa Ngục Chi Tỏa (101 lần)",
-      "Địa Thần Điện (99 lần)",
-      "Địa Cầu (65 lần)",
-      "Địa Tạng Vương (32 lần)",
-      "Địa Ngục Đoạn Đầu (29 lần)"
-    ],
-    "Ma": [
-      "Ma Quốc (234 lần)",
-      "Ma Thần (194 lần)",
-      "Ma Vương (148 lần)",
-      "Ma Thần Khải Giáp (89 lần)",
-      "Ma Hầu La Già (57 lần)",
-      "Ma Môn (53 lần)",
-      "Ma Uyên (46 lần)",
-      "Ma Thần Giáp (41 lần)",
-      "Ma Đao (31 lần)",
-      "Ma Thần Ất (29 lần)"
-    ],
-    "Lăng": [
-      "Lăng Phong (742 lần)",
-      "Lăng Sơn Quân (94 lần)",
-      "Lăng Ti Lạc Đặc (40 lần)"
-    ],
-    "Vương": [
-      "Vương Trùng (218 lần)",
-      "Vương Liệt (158 lần)",
-      "Vương Tư Minh (145 lần)",
-      "Vương Cường (105 lần)",
-      "Vương Mẫn (88 lần)",
-      "Vương Duệ Hiên (43 lần)",
-      "Vương Dương Minh (29 lần)",
-      "Vương Tử (26 lần)"
-    ],
-    "Lạc": [
-      "Lạc Kiều (358 lần)",
-      "Lạc Trác (226 lần)",
-      "Lạc Tang (50 lần)",
-      "Lạc Lạc (44 lần)",
-      "Lạc Đan (43 lần)",
-      "Lạc Lý Đức Khắc (32 lần)",
-      "Lạc Thiên Tường (24 lần)"
-    ],
-    "Biên": [
-      "Biên Quân Vũ (672 lần)",
-      "Biên Quân Võ (90 lần)"
-    ],
-    "Ngô": [
-      "Ngô Địch (436 lần)",
-      "Ngô Thành Vũ (179 lần)",
-      "Ngô Hoài Nhân (55 lần)",
-      "Ngô Chính Hằng (24 lần)"
-    ],
-    "Thực": [
-      "Thực Nguyệt (503 lần)",
-      "Thực Mộng (73 lần)",
-      "Thực Nguyệt Yên (24 lần)"
-    ],
-    "Chú": [
-      "Chú Vưu (528 lần)",
-      "Chú Du (35 lần)"
-    ],
-    "Phương": [
-      "Phương Vũ Tình (505 lần)",
-      "Phương Tuân (24 lần)"
-    ]
-  }
+  ]
 }
