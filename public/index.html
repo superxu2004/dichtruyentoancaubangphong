@@ -1,171 +1,233 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<!doctype html>
+<html lang="vi" data-theme="sepia">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đọc Truyện Tự Động</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đọc Truyện</title>
   <style>
-    :root { --bg:#f8f9fa; --card:#fff; --txt:#1f2328; --sub:#656d76; --bd:#d0d7de; --pri:#2563eb; --hi:#eff6ff; --sz:20px; }
-    [data-theme="sepia"] { --bg:#f4ecd8; --card:#fbf6e9; --txt:#3b2f21; --sub:#786650; --bd:#dfd3b8; --pri:#9a5b13; --hi:#efe4ca; }
-    [data-theme="dark"] { --bg:#121417; --card:#1b1f24; --txt:#d4d9df; --sub:#8b949e; --bd:#2d333b; --pri:#58a6ff; --hi:#1f2a38; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--txt); font-family:system-ui,sans-serif; line-height:1.6; }
+    :root { --bg:#f4ecd8; --card:#fbf6e9; --txt:#2c2416; --mut:#6e614c; --bd:#dfd2b5; --pri:#8c5a2b; --hi:#efe2c4; --sz:20px; }
+    [data-theme="dark"] { --bg:#141518; --card:#1d1f24; --txt:#e2e4e9; --mut:#949aa6; --bd:#2d313a; --pri:#6ea8fe; --hi:#262b36; }
+    [data-theme="light"] { --bg:#f6f7f9; --card:#ffffff; --txt:#1d2129; --mut:#656d76; --bd:#d8dee4; --pri:#0969da; --hi:#eef3f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,sans-serif; }
     a { color:inherit; text-decoration:none; }
-    .top { position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--bd); padding:10px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .top-acts { display:flex; gap:6px; flex-wrap:wrap; }
-    .btn { padding:6px 12px; border-radius:7px; border:1px solid var(--bd); background:var(--card); color:var(--txt); font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
-    .btn:hover { border-color:var(--pri); background:var(--hi); }
-    .btn:disabled { opacity:.5; cursor:not-allowed; }
-    .btn-pri { background:var(--pri); color:#fff; border-color:var(--pri); }
-    .wrap { max-width:820px; margin:0 auto; padding:20px 16px 60px; }
-    .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:20px; margin-bottom:20px; }
-    .meta { color:var(--sub); font-size:14px; margin:8px 0 14px; display:flex; flex-wrap:wrap; gap:6px 16px; }
-    .up-box { margin-top:12px; padding:10px 12px; border-radius:8px; border:1px solid var(--bd); background:var(--hi); font-size:14px; }
+    .top { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--bd); }
+    .top-acts { display:flex; gap:6px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:7px; border:1px solid var(--bd); background:var(--card); color:var(--txt); cursor:pointer; font-size:14px; }
+    .btn:hover:not(:disabled) { border-color:var(--pri); background:var(--hi); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn.pri { background:var(--pri); color:#fff; border-color:var(--pri); }
+    .btn.pri:hover:not(:disabled) { opacity:.9; background:var(--pri); }
+    .wrap { max-width:1100px; margin:0 auto; padding:18px 14px 48px; }
+    .hero { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:16px; }
+    .hero h1 { margin:0 0 8px; font-size:22px; }
+    .meta { color:var(--mut); font-size:14px; margin-bottom:12px; }
+    .acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .status { font-size:13px; color:var(--mut); margin-top:8px; min-height:18px; }
     .bar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
     .inp { flex:1; min-width:180px; padding:8px 12px; border-radius:7px; border:1px solid var(--bd); background:var(--card); color:var(--txt); font-size:15px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
-    .item { padding:10px 12px; background:var(--card); border:1px solid var(--bd); border-radius:7px; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; }
+    .item { padding:10px 12px; background:var(--card); border:1px solid var(--bd); border-radius:7px; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
     .item:hover, .item.cur { border-color:var(--pri); background:var(--hi); }
     .read { max-width:740px; margin:0 auto; font-family:"Times New Roman",Times,serif; }
-    .read h1 { font-size:1.5em; text-align:center; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--bd); }
-    .nav { display:flex; justify-content:center; gap:8px; margin:16px 0; flex-wrap:wrap; }
+    .read h1 { font-size:1.5em; text-align:center; margin:12px 0 18px; padding-bottom:14px; border-bottom:1px solid var(--bd); }
+    .nav { display:flex; justify-content:center; gap:8px; margin:16px 0; flex-wrap:wrap; font-family:system-ui,-apple-system,sans-serif; }
     .body { font-size:var(--sz); line-height:1.85; }
-    .body p { margin-bottom:1.1em; text-align:justify; text-indent:1.5em; }
+    .body p { margin:0 0 1.05em; text-align:justify; text-indent:1.5em; }
     .hide { display:none !important; }
-    .msg { text-align:center; padding:48px 16px; color:var(--sub); }
+    .msg { text-align:center; padding:48px 12px; color:var(--mut); }
   </style>
 </head>
 <body>
   <header class="top">
-    <a href="#" id="brand" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Đọc Truyện</a>
+    <a href="#" id="brand" style="font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Đọc Truyện</a>
     <div class="top-acts">
-      <a class="btn" id="epubTop" href="https://github.com/superxu2004/dichtruyentoancaubangphong/releases/download/latest/truyen.epub" download>⬇ EPUB</a>
-      <button class="btn" id="bMinus">A-</button>
-      <button class="btn" id="bPlus">A+</button>
-      <button class="btn" id="bTheme">☀️</button>
+      <button class="btn" id="bMinus" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="bPlus" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="bTheme" title="Đổi giao diện">☀</button>
     </div>
   </header>
+
   <main class="wrap">
     <div id="msg" class="msg">Đang tải danh sách truyện...</div>
+
     <section id="home" class="hide">
-      <div class="card">
-        <h1 id="title" style="font-size:1.5rem;"></h1>
-        <div class="meta"><span id="author"></span><span id="total"></span><span id="updated"></span></div>
-        <p id="desc" style="font-size:15px;margin-bottom:16px;"></p>
-        <div class="top-acts">
-          <a class="btn btn-pri" id="resume" href="#chap-1">Bắt đầu đọc</a>
-          <a class="btn" id="epubBtn" href="https://github.com/superxu2004/dichtruyentoancaubangphong/releases/download/latest/truyen.epub" download>⬇ Tải EPUB mới nhất</a>
-          <button class="btn" id="btnUpdate">🔄 Yêu cầu Cập nhật</button>
+      <div class="hero">
+        <h1 id="bookTitle">Đọc Truyện</h1>
+        <div class="meta" id="bookMeta"></div>
+        <div class="acts">
+          <button class="btn pri" id="bResume">Đọc từ đầu</button>
+          <button class="btn" id="bUpdate">🔄 Yêu cầu Cập nhật</button>
         </div>
-        <div id="upBox" class="up-box hide"></div>
+        <div class="status" id="upStatus"></div>
       </div>
+
       <div class="bar">
-        <input class="inp" id="search" placeholder="Tìm số chương hoặc tên chương..." />
-        <button class="btn" id="sort">Mới nhất ↑↓</button>
+        <input class="inp" id="q" type="search" placeholder="Tìm số chương hoặc tên chương...">
+        <button class="btn" id="bSort">Mới nhất ↓</button>
       </div>
-      <div class="grid" id="list"></div>
+      <div class="grid" id="grid"></div>
     </section>
+
     <article id="reader" class="read hide">
+      <div class="nav">
+        <button class="btn pBtn">← Chương trước</button>
+        <button class="btn hBtn">Mục lục</button>
+        <button class="btn nBtn">Chương sau →</button>
+      </div>
       <h1 id="cTitle"></h1>
-      <div class="nav"><button class="btn" id="p1">← Trước</button><a class="btn" href="#">Mục lục</a><button class="btn" id="n1">Sau →</button></div>
       <div class="body" id="cBody"></div>
-      <div class="nav"><button class="btn" id="p2">← Trước</button><a class="btn" href="#">Mục lục</a><button class="btn" id="n2">Sau →</button></div>
+      <div class="nav">
+        <button class="btn pBtn">← Chương trước</button>
+        <button class="btn hBtn">Mục lục</button>
+        <button class="btn nBtn">Chương sau →</button>
+      </div>
     </article>
   </main>
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const themes = ["dark", "sepia", "light"];
-    let toc = null, desc = false, pollTimer = null;
-    let sz = parseInt(localStorage.getItem("sz") || "20", 10), th = localStorage.getItem("th") || "dark";
-    function setUI() {
-      document.documentElement.setAttribute("data-theme", th);
-      document.documentElement.style.setProperty("--sz", sz + "px");
-      $("bTheme").textContent = th === "dark" ? "☀️" : th === "sepia" ? "📄" : "🌙";
-      localStorage.setItem("th", th); localStorage.setItem("sz", sz);
-    }
-    $("bTheme").onclick = () => { th = themes[(themes.indexOf(th) + 1) % 3]; setUI(); };
-    $("bMinus").onclick = () => { sz = Math.max(15, sz - 1); setUI(); };
-    $("bPlus").onclick = () => { sz = Math.min(28, sz + 1); setUI(); };
 
-    async function pollUpdate(q) {
-      try {
-        const r = await fetch("/api/update?" + q);
-        const d = await r.json();
-        $("upBox").textContent = d.msg || "Đang kiểm tra...";
-        if (["done", "none", "error"].includes(d.state)) {
-          $("btnUpdate").disabled = false;
-          clearInterval(pollTimer);
-          pollTimer = null;
-        } else if (d.run_id && !q.includes("run_id=")) {
-          clearInterval(pollTimer);
-          pollTimer = setInterval(() => pollUpdate("run_id=" + d.run_id), 5000);
-        }
-      } catch { $("upBox").textContent = "Mất kết nối tạm thời, đang thử lại..."; }
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const THEMES = ['sepia', 'dark', 'light'];
+    const ICONS = { sepia: '📜', dark: '🌙', light: '☀' };
+
+    let toc = null, chaps = [], desc = false, curIdx = -1;
+    let sz = Math.min(32, Math.max(14, Number(localStorage.getItem('fontSz') || 20)));
+    let theme = localStorage.getItem('theme') || 'sepia';
+    if (!THEMES.includes(theme)) theme = 'sepia';
+
+    function applyPrefs() {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.setProperty('--sz', sz + 'px');
+      $('bTheme').textContent = ICONS[theme];
     }
-    $("btnUpdate").onclick = async () => {
-      $("btnUpdate").disabled = true;
-      $("upBox").classList.remove("hide");
-      $("upBox").textContent = "⏳ Đang gửi yêu cầu kiểm tra...";
+
+    $('bMinus').onclick = () => { sz = Math.max(14, sz - 2); localStorage.setItem('fontSz', sz); applyPrefs(); };
+    $('bPlus').onclick = () => { sz = Math.min(32, sz + 2); localStorage.setItem('fontSz', sz); applyPrefs(); };
+    $('bTheme').onclick = () => {
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      localStorage.setItem('theme', theme);
+      applyPrefs();
+    };
+    applyPrefs();
+
+    function renderGrid() {
+      const kw = $('q').value.trim().toLowerCase();
+      const last = Number(localStorage.getItem('lastChap') || 0);
+      let list = desc ? [...chaps].reverse() : chaps;
+      if (kw) list = list.filter(c => c.title.toLowerCase().includes(kw) || String(c.number).includes(kw));
+      $('grid').innerHTML = list.map(c =>
+        `<a class="item${c.number === last ? ' cur' : ''}" href="#${c.number}" title="${esc(c.title)}">${esc(c.title)}</a>`
+      ).join('') || '<div class="msg">Không tìm thấy chương phù hợp.</div>';
+    }
+
+    function updateResumeBtn() {
+      const last = Number(localStorage.getItem('lastChap') || 0);
+      const found = chaps.find(c => c.number === last);
+      const target = found ? found.number : (chaps[0] ? chaps[0].number : 1);
+      $('bResume').textContent = found ? `Đọc tiếp Chương ${found.number}` : 'Đọc từ đầu';
+      $('bResume').onclick = () => { location.hash = '#' + target; };
+    }
+
+    function showHome() {
+      curIdx = -1;
+      $('msg').classList.add('hide');
+      $('reader').classList.add('hide');
+      $('home').classList.remove('hide');
+      document.title = toc.title || 'Đọc Truyện';
+      updateResumeBtn();
+      renderGrid();
+    }
+
+    async function showChap(num) {
+      const idx = chaps.findIndex(c => c.number === num);
+      if (idx === -1) return showHome();
+      curIdx = idx;
+      $('home').classList.add('hide');
+      $('reader').classList.add('hide');
+      $('msg').textContent = `Đang tải Chương ${num}...`;
+      $('msg').classList.remove('hide');
       try {
-        const r = await fetch("/api/update", { method: "POST" });
+        const r = await fetch(`chapters/${num}.json?t=${Date.now()}`);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        $("upBox").textContent = d.msg;
-        if (d.state === "error") { $("btnUpdate").disabled = false; return; }
-        const q = d.run_id ? "run_id=" + d.run_id : "prev_id=" + (d.prev_id || 0);
-        if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(() => pollUpdate(q), 5000);
-      } catch {
-        $("upBox").textContent = "⚠️ Không gọi được máy chủ cập nhật.";
-        $("btnUpdate").disabled = false;
+        $('cTitle').textContent = d.title || `Chương ${num}`;
+        const paras = String(d.content || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+        $('cBody').innerHTML = paras.map(p => `<p>${esc(p)}</p>`).join('');
+        document.title = `${d.title} - ${toc.title || 'Đọc Truyện'}`;
+        localStorage.setItem('lastChap', num);
+        document.querySelectorAll('.pBtn').forEach(b => b.disabled = idx <= 0);
+        document.querySelectorAll('.nBtn').forEach(b => b.disabled = idx >= chaps.length - 1);
+        $('msg').classList.add('hide');
+        $('reader').classList.remove('hide');
+        window.scrollTo(0, 0);
+      } catch (e) {
+        $('msg').textContent = 'Không tải được nội dung chương: ' + e.message;
       }
+    }
+
+    function route() {
+      if (!toc) return;
+      const m = location.hash.match(/\d+/);
+      if (m) showChap(Number(m[0]));
+      else showHome();
+    }
+
+    $('q').oninput = renderGrid;
+    $('bSort').onclick = () => {
+      desc = !desc;
+      $('bSort').textContent = desc ? 'Cũ nhất ↑' : 'Mới nhất ↓';
+      renderGrid();
+    };
+    $('brand').onclick = e => { e.preventDefault(); location.hash = ''; showHome(); };
+    document.querySelectorAll('.hBtn').forEach(b => b.onclick = () => { location.hash = ''; showHome(); });
+    document.querySelectorAll('.pBtn').forEach(b => b.onclick = () => { if (curIdx > 0) location.hash = '#' + chaps[curIdx - 1].number; });
+    document.querySelectorAll('.nBtn').forEach(b => b.onclick = () => { if (curIdx >= 0 && curIdx < chaps.length - 1) location.hash = '#' + chaps[curIdx + 1].number; });
+
+    document.addEventListener('keydown', e => {
+      if (curIdx < 0 || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft' && curIdx > 0) location.hash = '#' + chaps[curIdx - 1].number;
+      if (e.key === 'ArrowRight' && curIdx < chaps.length - 1) location.hash = '#' + chaps[curIdx + 1].number;
+    });
+
+    $('bUpdate').onclick = async () => {
+      const btn = $('bUpdate'), st = $('upStatus');
+      btn.disabled = true;
+      st.textContent = 'Đang gửi yêu cầu kiểm tra chương mới...';
+      let res = null;
+      for (const url of ['/api/update', '/update']) {
+        try {
+          const r = await fetch(url, { method: 'POST' });
+          if (r.status !== 404) { res = r; break; }
+        } catch (e) {}
+      }
+      if (!res) {
+        st.textContent = 'Không gọi được API cập nhật.';
+        btn.disabled = false;
+        return;
+      }
+      const raw = await res.text();
+      let text = raw;
+      try { const j = JSON.parse(raw); text = j.message || j.error || raw; } catch (e) {}
+      st.textContent = res.ok ? (text || 'Đã gửi lệnh cập nhật! Đợi 1–2 phút rồi tải lại trang.') : ('Lỗi: ' + text);
+      btn.disabled = false;
     };
 
-    function drawList() {
-      if (!toc) return;
-      const q = $("search").value.trim().toLowerCase();
-      const last = parseInt(localStorage.getItem("last_" + toc.id) || "0", 10);
-      let arr = desc ? [...toc.chapters].reverse() : toc.chapters;
-      if (q) arr = arr.filter((c) => c.title.toLowerCase().includes(q) || String(c.number).includes(q));
-      $("list").innerHTML = arr.map((c) => `<a class="item ${c.number === last ? "cur" : ""}" href="#chap-${c.number}">${c.title}</a>`).join("") || '<div class="msg">Không tìm thấy chương.</div>';
-    }
-    function showHome() {
-      $("home").classList.remove("hide"); $("reader").classList.add("hide");
-      document.title = toc.title;
-      const last = parseInt(localStorage.getItem("last_" + toc.id) || "0", 10);
-      if (last && toc.chapters.some((c) => c.number === last)) { $("resume").href = "#chap-" + last; $("resume").textContent = "Đọc tiếp Chương " + last; }
-      drawList(); window.scrollTo(0, 0);
-    }
-    async function showChap(num) {
-      const i = toc.chapters.findIndex((c) => c.number === num);
-      if (i < 0) return showHome();
-      localStorage.setItem("last_" + toc.id, num);
-      $("home").classList.add("hide"); $("reader").classList.remove("hide");
-      const ch = toc.chapters[i]; $("cTitle").textContent = ch.title; $("cBody").innerHTML = '<div class="msg">Đang tải...</div>';
-      document.title = ch.title;
-      const prev = toc.chapters[i - 1], next = toc.chapters[i + 1];
-      [$("p1"), $("p2")].forEach((b) => { b.disabled = !prev; b.onclick = prev ? () => location.hash = "#chap-" + prev.number : null; });
-      [$("n1"), $("n2")].forEach((b) => { b.disabled = !next; b.onclick = next ? () => location.hash = "#chap-" + next.number : null; });
-      window.scrollTo(0, 0);
-      const r = await fetch(ch.file + "?v=" + toc.version_ts); const d = await r.json();
-      $("cBody").innerHTML = (d.content || "").split(/\r?\n/).filter((s) => s.trim()).map((s) => `<p>${s.replace(/</g, "&lt;")}</p>`).join("");
-    }
-    $("search").oninput = drawList;
-    $("sort").onclick = () => { desc = !desc; drawList(); };
-    window.onhashchange = () => { if (!toc) return; const m = location.hash.match(/^#chap-(\d+)$/); m ? showChap(+m[1]) : showHome(); };
+    window.addEventListener('hashchange', route);
+
     (async () => {
-      setUI();
       try {
-        const r = await fetch("toc.json?t=" + Date.now());
-        if (!r.ok) throw new Error("Chưa thấy file toc.json.");
-        toc = await r.json(); $("msg").classList.add("hide");
-        $("brand").textContent = $("title").textContent = toc.title;
-        $("author").textContent = "Tác giả: " + toc.author;
-        $("total").textContent = "Đã dịch: " + toc.total_chapters + " chương";
-        $("updated").textContent = "Cập nhật: " + toc.updated_at;
-        $("desc").textContent = toc.description;
-        $("epubTop").href = $("epubBtn").href = toc.epub_url + "?v=" + toc.version_ts;
-        window.onhashchange();
-      } catch (e) { $("msg").textContent = "Lỗi tải dữ liệu: " + e.message; }
+        const r = await fetch('toc.json?t=' + Date.now());
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        toc = await r.json();
+        chaps = (toc.chapters || []).map(c => ({ number: Number(c.number ?? c.num), title: c.title || `Chương ${c.number ?? c.num}` }));
+        $('brand').textContent = toc.title || 'Đọc Truyện';
+        $('bookTitle').textContent = toc.title || 'Đọc Truyện';
+        $('bookMeta').textContent = `Tổng số: ${chaps.length} chương` + (toc.updated_at ? ` • Cập nhật: ${toc.updated_at}` : '');
+        route();
+      } catch (e) {
+        $('msg').textContent = 'Lỗi tải dữ liệu: ' + e.message;
+      }
     })();
   </script>
 </body>
