@@ -1,0 +1,69 @@
+name: Audit & Fix Chapters
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Chế độ chạy (audit = quét lỗi ra báo cáo | apply = sửa toàn bộ & xuất Web/EPUB)'
+        required: true
+        default: 'audit'
+        type: choice
+        options:
+          - audit
+          - apply
+
+permissions:
+  contents: write
+
+jobs:
+  audit-or-fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Tải kho mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+
+      - name: Chạy kiểm tra / sửa lỗi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "apply" ]; then
+            if [ ! -f /usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf ]; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+            fi
+          fi
+          python scripts/audit_and_fix.py --mode "${{ github.event.inputs.mode }}"
+
+      - name: Đăng EPUB lên GitHub Releases (khi apply)
+        if: github.event.inputs.mode == 'apply'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f public/truyen.epub ]; then
+            if ! gh release view latest >/dev/null 2>&1; then
+              gh release create latest public/truyen.epub --title "EPUB mới nhất" --notes "Bản đã chuẩn hóa"
+            else
+              gh release upload latest public/truyen.epub --clobber
+            fi
+            rm -f public/truyen.epub
+          fi
+
+      - name: Lưu báo cáo hoặc bản đã sửa lên GitHub
+        run: |
+          git config --global user.name "Novel Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add -A data/ public/
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "Audit/fix novel chapters (${{ github.event.inputs.mode }})"
+            git pull --rebase --autostash origin main
+            git push origin main
+          fi
