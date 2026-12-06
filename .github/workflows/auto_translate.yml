@@ -2,7 +2,7 @@ name: Auto Crawl & Translate Novel543
 
 on:
   schedule:
-    # Tự động kiểm tra 1 lần duy nhất lúc 21:00 giờ Việt Nam (14:00 UTC) hằng ngày
+    # Tự động kiểm tra 1 lần duy nhất lúc 21:00 giờ Việt Nam (14:00 UTC)
     - cron: '0 14 * * *'
   workflow_dispatch:
     inputs:
@@ -51,12 +51,26 @@ jobs:
           LIMIT="${{ github.event.inputs.limit || '60' }}"
           python scripts/crawl_and_translate.py --limit "$LIMIT"
 
+      - name: Đăng EPUB lên GitHub Releases
+        if: steps.check.outputs.has_new == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f public/truyen.epub ]; then
+            if ! gh release view latest >/dev/null 2>&1; then
+              gh release create latest public/truyen.epub --title "EPUB mới nhất" --notes "Tự động cập nhật"
+            else
+              gh release upload latest public/truyen.epub --clobber
+            fi
+            rm -f public/truyen.epub
+          fi
+
       - name: Đẩy bản dịch mới lên GitHub
         if: steps.check.outputs.has_new == 'true'
         run: |
           git config --global user.name "Novel Bot"
           git config --global user.email "bot@users.noreply.github.com"
-          git add data/ public/
+          git add -A data/ public/
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "Auto update novel543 chapters"
             git pull --rebase --autostash origin main
