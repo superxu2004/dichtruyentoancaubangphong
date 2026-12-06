@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "20:49 06/12/2026",
-  "version_ts": 1796564960,
-  "total_chapters": 3241,
+  "updated_at": "21:01 06/12/2026",
+  "version_ts": 1796565715,
+  "total_chapters": 3301,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -16213,6 +16213,306 @@
       "number": 3241,
       "title": "Chương 3241: Khảo nghiệm lực lượng (1)",
       "file": "chapters/3241.json"
+    },
+    {
+      "number": 3242,
+      "title": "Chương 3242: Khảo nghiệm sức mạnh (2)",
+      "file": "chapters/3242.json"
+    },
+    {
+      "number": 3243,
+      "title": "Chương 3243: Thử thách sức mạnh (3)",
+      "file": "chapters/3243.json"
+    },
+    {
+      "number": 3244,
+      "title": "Chương 3244: Khảo nghiệm sức mạnh (4)",
+      "file": "chapters/3244.json"
+    },
+    {
+      "number": 3245,
+      "title": "Chương 3245: Lăng Sơn Quân",
+      "file": "chapters/3245.json"
+    },
+    {
+      "number": 3246,
+      "title": "Chương 3246: Lăng Sơn Quân (2)",
+      "file": "chapters/3246.json"
+    },
+    {
+      "number": 3247,
+      "title": "Chương 3247: Lăng Sơn Quân 3",
+      "file": "chapters/3247.json"
+    },
+    {
+      "number": 3248,
+      "title": "Chương 3248: Sáng thế ký 1",
+      "file": "chapters/3248.json"
+    },
+    {
+      "number": 3249,
+      "title": "Chương 3249: Sáng thế ký (2)",
+      "file": "chapters/3249.json"
+    },
+    {
+      "number": 3250,
+      "title": "Chương 3250: Sáng Thế Khí 3",
+      "file": "chapters/3250.json"
+    },
+    {
+      "number": 3251,
+      "title": "Chương 3251: Phá phòng 1",
+      "file": "chapters/3251.json"
+    },
+    {
+      "number": 3252,
+      "title": "Chương 3252: Phá phòng 2",
+      "file": "chapters/3252.json"
+    },
+    {
+      "number": 3253,
+      "title": "Chương 3253: Phá phòng 3",
+      "file": "chapters/3253.json"
+    },
+    {
+      "number": 3254,
+      "title": "Chương 3254: Cốc Thần",
+      "file": "chapters/3254.json"
+    },
+    {
+      "number": 3255,
+      "title": "Chương 3255: Cốc Thần (2)",
+      "file": "chapters/3255.json"
+    },
+    {
+      "number": 3256,
+      "title": "Chương 3256: Cốc Thần 3",
+      "file": "chapters/3256.json"
+    },
+    {
+      "number": 3257,
+      "title": "Chương 3257: Đăng đỉnh hạng nhất",
+      "file": "chapters/3257.json"
+    },
+    {
+      "number": 3258,
+      "title": "Chương 3258: Đăng đỉnh đệ nhất (2)",
+      "file": "chapters/3258.json"
+    },
+    {
+      "number": 3259,
+      "title": "Chương 3259: Đăng đỉnh đệ nhất (3)",
+      "file": "chapters/3259.json"
+    },
+    {
+      "number": 3260,
+      "title": "Chương 3260: Các tộc phản ứng 1",
+      "file": "chapters/3260.json"
+    },
+    {
+      "number": 3261,
+      "title": "Chương 3261: Phản ứng của các tộc 2",
+      "file": "chapters/3261.json"
+    },
+    {
+      "number": 3262,
+      "title": "Chương 3262: Phản ứng của các tộc (3)",
+      "file": "chapters/3262.json"
+    },
+    {
+      "number": 3263,
+      "title": "Chương 3263: Cốc thần thụ课 1",
+      "file": "chapters/3263.json"
+    },
+    {
+      "number": 3264,
+      "title": "Chương 3264: Cốc Thần thụ khóa 2",
+      "file": "chapters/3264.json"
+    },
+    {
+      "number": 3265,
+      "title": "Chương 3265: Cốc thần thụ课 3",
+      "file": "chapters/3265.json"
+    },
+    {
+      "number": 3266,
+      "title": "Chương 3266: Dạ Ma Binh Đội 1",
+      "file": "chapters/3266.json"
+    },
+    {
+      "number": 3267,
+      "title": "Chương 3267: Đội binh Dạ Ma 2",
+      "file": "chapters/3267.json"
+    },
+    {
+      "number": 3268,
+      "title": "Chương 3268: Đội quân Dạ Ma 3",
+      "file": "chapters/3268.json"
+    },
+    {
+      "number": 3269,
+      "title": "Chương 3269: Đỗ Oa 1",
+      "file": "chapters/3269.json"
+    },
+    {
+      "number": 3270,
+      "title": "Chương 3270: Đu Wa 2",
+      "file": "chapters/3270.json"
+    },
+    {
+      "number": 3271,
+      "title": "Chương 3271: Đu Wa (3)",
+      "file": "chapters/3271.json"
+    },
+    {
+      "number": 3272,
+      "title": "Chương 3272: La Thiên",
+      "file": "chapters/3272.json"
+    },
+    {
+      "number": 3273,
+      "title": "Chương 3273: La Thiên (2)",
+      "file": "chapters/3273.json"
+    },
+    {
+      "number": 3274,
+      "title": "Chương 3274: La Thiên (3)",
+      "file": "chapters/3274.json"
+    },
+    {
+      "number": 3275,
+      "title": "Chương 3275: Chấn động 1",
+      "file": "chapters/3275.json"
+    },
+    {
+      "number": 3276,
+      "title": "Chương 3276: Chấn động (2)",
+      "file": "chapters/3276.json"
+    },
+    {
+      "number": 3277,
+      "title": "Chương 3277: Chấn động 3",
+      "file": "chapters/3277.json"
+    },
+    {
+      "number": 3278,
+      "title": "Chương 3278: Thiên kiêu hội tụ (1)",
+      "file": "chapters/3278.json"
+    },
+    {
+      "number": 3279,
+      "title": "Chương 3279: Thiên Kiêu Hội Tụ 2",
+      "file": "chapters/3279.json"
+    },
+    {
+      "number": 3280,
+      "title": "Chương 3280: Thiên kiêu hội tụ 3",
+      "file": "chapters/3280.json"
+    },
+    {
+      "number": 3281,
+      "title": "Chương 3281: Chứng cứ của Bá Vương (1)",
+      "file": "chapters/3281.json"
+    },
+    {
+      "number": 3282,
+      "title": "Chương 3282: Chứng cứ của Bá Vương (2)",
+      "file": "chapters/3282.json"
+    },
+    {
+      "number": 3283,
+      "title": "Chương 3283: Vô Thường Tôn 1",
+      "file": "chapters/3283.json"
+    },
+    {
+      "number": 3284,
+      "title": "Chương 3284: Vô Thường Tôn 2",
+      "file": "chapters/3284.json"
+    },
+    {
+      "number": 3285,
+      "title": "Chương 3285: 歐塔塔1",
+      "file": "chapters/3285.json"
+    },
+    {
+      "number": 3286,
+      "title": "Chương 3286: Ô Tháp Tháp (2)",
+      "file": "chapters/3286.json"
+    },
+    {
+      "number": 3287,
+      "title": "Chương 3287: Âu Tháp Tháp 3",
+      "file": "chapters/3287.json"
+    },
+    {
+      "number": 3288,
+      "title": "Chương 3288: Sự tiến hóa của Đế Thích Thiên",
+      "file": "chapters/3288.json"
+    },
+    {
+      "number": 3289,
+      "title": "Chương 3289: Thiên tài cũng có khoảng cách (1)",
+      "file": "chapters/3289.json"
+    },
+    {
+      "number": 3290,
+      "title": "Chương 3290: Thiên tài cũng có khoảng cách 2",
+      "file": "chapters/3290.json"
+    },
+    {
+      "number": 3291,
+      "title": "Chương 3291: Thiên tài cũng có khoảng cách 3",
+      "file": "chapters/3291.json"
+    },
+    {
+      "number": 3292,
+      "title": "Chương 3292: Di tích viễn cổ (1)",
+      "file": "chapters/3292.json"
+    },
+    {
+      "number": 3293,
+      "title": "Chương 3293: Di tích viễn cổ 2",
+      "file": "chapters/3293.json"
+    },
+    {
+      "number": 3294,
+      "title": "Chương 3294: Di tích viễn cổ 3",
+      "file": "chapters/3294.json"
+    },
+    {
+      "number": 3295,
+      "title": "Chương 3295: Gặp lại Samael 1",
+      "file": "chapters/3295.json"
+    },
+    {
+      "number": 3296,
+      "title": "Chương 3296: Tái kiến Tát Mạch Nhĩ (2)",
+      "file": "chapters/3296.json"
+    },
+    {
+      "number": 3297,
+      "title": "Chương 3297: Gặp lại Samael 3",
+      "file": "chapters/3297.json"
+    },
+    {
+      "number": 3298,
+      "title": "Chương 3298: Lại gặp Samael 4",
+      "file": "chapters/3298.json"
+    },
+    {
+      "number": 3299,
+      "title": "Chương 3299: Vùng Biển Phù Du 1",
+      "file": "chapters/3299.json"
+    },
+    {
+      "number": 3300,
+      "title": "Chương 3300: Vùng đất phù du 2",
+      "file": "chapters/3300.json"
+    },
+    {
+      "number": 3301,
+      "title": "Chương 3301: Tin đồn 1",
+      "file": "chapters/3301.json"
     }
   ]
 }
