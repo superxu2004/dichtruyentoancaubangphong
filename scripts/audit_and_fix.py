@@ -13,7 +13,7 @@ UP = "A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰ�
 LO = "a-zàáâãèéêìíòóôõùúăđĩũơưạảấầẩẫậắằẳẵặẹẻẽềềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵýỷỹ"
 PROPER_RE = re.compile(rf"\b[{UP}][{LO}]+(?:\s+[{UP}][{LO}]+){{1,3}}\b")
 PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
-MAX_APPLY_SEC = 22 * 60
+MAX_APPLY_SEC = 23 * 60
 
 STOP_FIRST = {
     "Nhưng", "Khi", "Thấy", "Còn", "Lúc", "Trong", "Tại", "Sau", "Bởi", "Tuy", "Thế",
@@ -39,7 +39,11 @@ KNOWN_FIXES = {
 }
 
 
-class StopBatch(Exception):
+class QuotaExhausted(Exception):
+    pass
+
+
+class BatchTimeout(Exception):
     pass
 
 
@@ -56,6 +60,16 @@ def safe_json_loads(txt):
             except Exception:
                 pass
         return {}
+
+
+def split_sentences_keep_sep(text):
+    parts, last = [], 0
+    for m in re.finditer(r'[.!?…]["”\'’]?\s+', text):
+        parts.append(text[last:m.end()])
+        last = m.end()
+    if last < len(text):
+        parts.append(text[last:])
+    return parts
 
 
 def load_all_chapters():
@@ -108,7 +122,7 @@ class AIPool:
         skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
         pool = []
         for ki, key in enumerate(keys, 1):
-            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=75_000))
+            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
             found = []
             try:
                 for m in c.models.list():
@@ -118,7 +132,7 @@ class AIPool:
                         found.append(n)
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
-            rank = lambda x: 0 if "pro" in x.lower() else 1 if ("3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2 if ("flash" in x.lower() and "lite" not in x.lower()) else 3 if "lite" in x.lower() else 4
+            rank = lambda x: 0 if "pro" in x.lower() else 1 if ("3.8-flash" in x.lower() or "3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2 if ("flash" in x.lower() and "lite" not in x.lower()) else 3 if "lite" in x.lower() else 4
             cands = list(dict.fromkeys(sorted(found, key=rank) + ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-flash-latest"]))[:8]
             ok, bak = [], []
             for m_name in cands:
@@ -154,7 +168,7 @@ class AIPool:
                     msg = short.lower()
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         if i == 1 and "day" not in msg and "limit: 0" not in msg:
-                            time.sleep(12)
+                            time.sleep(10)
                             continue
                         print(f"  [Hết quota] Bỏ {k_lbl}:{m_name}")
                         self.pool.pop(self.idx % len(self.pool))
@@ -163,17 +177,17 @@ class AIPool:
                         break
                     if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timeout", "timed out", "deadline", "connection")):
                         if i < 2:
-                            time.sleep(6)
+                            time.sleep(5)
                             continue
                         tried += 1
                         if tried >= len(self.pool):
-                            raise StopBatch(f"Quá tải/timeout: {short}")
+                            raise BatchTimeout(f"Quá tải/timeout: {short}")
                         self.idx = (self.idx + 1) % len(self.pool)
                         break
                     if i == 2:
                         raise
                     time.sleep(3)
-        raise StopBatch("Hết hạn mức toàn bộ model.")
+        raise QuotaExhausted("Hết hạn mức toàn bộ model.")
 
 
 def build_replacer(replacements):
@@ -193,7 +207,6 @@ def run_audit(chapters):
     hanzi_content_chaps = 0
     hanzi_content_paras = 0
 
-    # Đếm tên riêng + đếm các cụm chữ Hán sót
     known_hits = Counter()
     known_pats = {k: re.compile(r"(?<![^\W\d_])" + re.escape(k) + r"(?![^\W\d_])") for k in KNOWN_FIXES}
 
@@ -227,7 +240,6 @@ def run_audit(chapters):
     keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
     ai = AIPool(keys)
 
-    # 1. Quét TOÀN BỘ 3.310+ tiêu đề theo từng lô 200 chương (gối đầu 8 chương để không đứt cụm)
     title_fixes = {}
     if ai.pool:
         win, step = 200, 192
@@ -239,10 +251,10 @@ def run_audit(chapters):
             prompt_t = (
                 "Bạn là biên tập viên rà soát tiêu đề tiểu thuyết 'Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế'.\n"
                 "Xem danh sách tiêu đề các chương liên tiếp bên dưới và CHỈ xuất những chương bị 1 trong 3 lỗi sau:\n"
-                "1. Còn sót chữ Hán (ví dụ '歐塔塔1', 'Cốc thần thụ课'): dịch sang tiếng Việt chuẩn, khớp tên với các chương kế bên.\n"
-                "2. Cụm chương liên tiếp cùng một tên gốc nhưng bị dịch lệch từ/khác kiểu hoặc chương đầu cụm bị mất số (ví dụ: 'Đăng đỉnh hạng nhất' + 'Đăng đỉnh đệ nhất (1)(2)' -> thống nhất thành 'Đăng Đỉnh Đệ Nhất (1)(2)(3)'; 'Dạ Ma Binh Đội' + 'Đội binh Dạ Ma (2)' + 'Đội quân Dạ Ma (3)' -> 'Đội Quân Dạ Ma (1)(2)(3)'; 'Đỗ Oa' + 'Đu Wa (1)(2)' -> 'Đỗ Oa (1)(2)(3)'; 'Sáng thế ký (1)(2)' + 'Sáng Thế Khí (3)' -> 'Sáng Thế Kỷ (1)(2)(3)').\n"
+                "1. Còn sót chữ Hán: dịch sang tiếng Việt chuẩn, khớp tên với các chương kế bên.\n"
+                "2. Cụm chương liên tiếp cùng một tên gốc nhưng bị dịch lệch từ/khác kiểu hoặc chương đầu cụm bị mất số.\n"
                 "3. Lỗi dịch sai âm Hán-Việt rõ ràng ở tiêu đề.\n"
-                "QUY TẮC: Đánh số cụm đúng chuẩn 'Chương <số>: <Tên Chuẩn> (1)', '(2)', '(3)'. KHÔNG xuất các chương đã chuẩn và không có lỗi.\n"
+                "QUY TẮC: Đánh số cụm đúng chuẩn 'Chương <số>: <Tên Chuẩn> (1)', '(2)', '(3)'. KHÔNG xuất các chương đã chuẩn.\n"
                 "Trả về DUY NHẤT JSON: {\"fixes\": {\"3248\": \"Chương 3248: Sáng Thế Kỷ (1)\"}}\n\n"
                 + "\n".join(lines)
             )
@@ -260,14 +272,13 @@ def run_audit(chapters):
                         if kn >= safe_min or str(kn) not in title_fixes:
                             title_fixes[str(kn)] = new_t.strip()
                 print(f"  [Quét tiêu đề {batch[0][0]}-{batch[-1][0]}] Bắt được {len(fixes)} chương cần sửa.")
-            except StopBatch as sb:
-                print(f"  [Cảnh báo] Dừng quét tiêu đề tại ch.{batch[0][0]}: {sb}")
+            except QuotaExhausted as qe:
+                print(f"  [Cảnh báo] Dừng quét tiêu đề tại ch.{batch[0][0]}: {qe}")
                 break
             except Exception as e:
-                print(f"  [Cảnh báo] Lỗi lô tiêu đề {batch[0][0]}-{batch[-1][0]}: {str(e)[:120]}")
-            time.sleep(0.8)
+                print(f"  [Cảnh báo] Bỏ qua lô tiêu đề {batch[0][0]}-{batch[-1][0]}: {str(e)[:120]}")
+            time.sleep(0.6)
 
-    # 2. Quét sâu lỗi dịch lệch tên riêng / thuật ngữ trên top 1.500 cụm (chia 3 lô)
     reps, notes = {}, {}
     for k, hits in known_hits.items():
         reps[k] = KNOWN_FIXES[k]
@@ -284,12 +295,11 @@ def run_audit(chapters):
         grouped_lines.append(f"- Nhóm '{k}': {items_str}")
 
     if ai.pool:
-        chunk_sz = 100
-        for i in range(0, min(len(grouped_lines), 300), chunk_sz):
-            part_lines = grouped_lines[i : i + chunk_sz]
+        for i in range(0, min(len(grouped_lines), 300), 100):
+            part_lines = grouped_lines[i : i + 100]
             prompt_terms = (
                 "Bạn là biên tập viên rà soát lỗi dịch thuật tiểu thuyết 'Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế' (nhân vật chính: Trương Dịch - 張奕).\n"
-                "Tìm TẤT CẢ các cặp/nhóm tên riêng, địa danh, dị năng, tổ chức bị dịch KHÔNG NHẤT QUÁN hoặc SAI ÂM HÁN-VIỆT (ví dụ: 'Trương Lịch'/'Trương Yết' -> 'Trương Dịch', 'Sáng Thế Khí'/'Sáng thế ký' -> 'Sáng Thế Kỷ', 'Đu Wa' -> 'Đỗ Oa', 'Biên Quân Võ' -> 'Biên Quân Vũ', 'Ô Mễ Gia' -> 'Omega').\n"
+                "Tìm TẤT CẢ các cặp/nhóm tên riêng, địa danh, dị năng, tổ chức bị dịch KHÔNG NHẤT QUÁN hoặc SAI ÂM HÁN-VIỆT.\n"
                 "QUAN TRỌNG: Không gộp 2 nhân vật khác nhau thật, không thay từ ngắn chung chung.\n"
                 "Trả về DUY NHẤT JSON: {\"text_replacements\": {\"Sai\": \"Chuẩn\"}, \"notes\": {\"Sai\": \"Lý do ngắn\"}}\n\n"
                 + "\n".join(part_lines)
@@ -301,26 +311,26 @@ def run_audit(chapters):
                         reps.setdefault(k, v)
                 for k, v in (res.get("notes") or {}).items():
                     notes.setdefault(k, v)
-            except StopBatch as sb:
-                print(f"  [Cảnh báo] Dừng quét thuật ngữ: {sb}")
+            except QuotaExhausted as qe:
+                print(f"  [Cảnh báo] Dừng quét thuật ngữ: {qe}")
                 break
             except Exception as e:
                 print(f"  [Cảnh báo] Lỗi lô thuật ngữ: {str(e)[:120]}")
-            time.sleep(0.8)
+            time.sleep(0.6)
 
     report_data = {
         "total_chapters_scanned": len(chapters),
         "hanzi_titles_found": len(hanzi_titles),
         "hanzi_content_chapters_found": hanzi_content_chaps,
         "hanzi_content_paragraphs_found": hanzi_content_paras,
-        "instructions": "Kiểm tra text_replacements và title_fixes. Xóa dòng không muốn sửa hoặc thêm cặp mới, lưu rồi chạy mode=apply. Khi chạy apply, hệ thống sẽ tự dịch sạch toàn bộ chữ Hán sót ở cả tiêu đề lẫn nội dung.",
+        "instructions": "Kiểm tra text_replacements và title_fixes rồi chạy mode=apply.",
         "text_replacements": reps,
         "replacement_notes": notes,
         "title_fixes": dict(sorted(title_fixes.items(), key=lambda x: int(x[0]))),
         "sample_hanzi_titles": [{"num": n, "title": t} for n, t in hanzi_titles[:30]],
     }
     REPORT.write_text(json.dumps(report_data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[Audit] Xong! Lưu tại {REPORT}: {len(reps)} cặp từ vựng, {len(title_fixes)} tiêu đề sửa, {hanzi_content_paras} đoạn nội dung sót chữ Hán sẽ được dịch tự động khi apply.")
+    print(f"[Audit] Xong! Lưu tại {REPORT}: {len(reps)} cặp từ vựng, {len(title_fixes)} tiêu đề sửa, {hanzi_content_paras} đoạn nội dung sót chữ Hán.")
 
 
 def fix_remaining_hanzi(chapters, glos, t0):
@@ -328,40 +338,54 @@ def fix_remaining_hanzi(chapters, glos, t0):
     chap_by_num = {num: d for num, _, d in chapters}
 
     hanzi_t_nums = [num for num, _, d in chapters if CJK_RE.search(d.get("title", ""))]
-    hanzi_paras = []
+
+    # Tách riêng từng CÂU có chứa chữ Hán để giảm dung lượng gửi/nhận xuống 5-10 lần, chống lỗi 504
+    chap_splits = {}
+    dirty_items = []
+    dirty_para_count = 0
     for num, _, d in chapters:
         paras = d.get("content", "").split("\n\n")
+        has_dirty = False
+        p_sents = []
         for pi, p in enumerate(paras):
             if CJK_RE.search(p):
-                hanzi_paras.append((num, pi, p))
+                has_dirty = True
+                dirty_para_count += 1
+                sents = split_sentences_keep_sep(p)
+                p_sents.append(sents)
+                for si, seg in enumerate(sents):
+                    if CJK_RE.search(seg):
+                        dirty_items.append((num, pi, si, seg))
+            else:
+                p_sents.append(None)
+        if has_dirty:
+            chap_splits[num] = (paras, p_sents)
 
-    if not hanzi_t_nums and not hanzi_paras:
+    if not hanzi_t_nums and not dirty_items:
         print("[Hanzi] Không còn chữ Hán sót trong kho chương.")
         return 0, 0
 
-    print(f"[Hanzi] Còn {len(hanzi_t_nums)} tiêu đề và {len(hanzi_paras)} đoạn nội dung dính chữ Hán -> bắt đầu dịch sạch...")
+    print(f"[Hanzi] Còn {len(hanzi_t_nums)} tiêu đề và {len(dirty_items)} câu dính chữ Hán (trong {dirty_para_count} đoạn) -> bắt đầu dịch nhanh...")
     ai = AIPool(keys)
     if not ai.pool:
         return 0, 0
 
-    terms_hint = ", ".join(f"{k}={v}" for k, v in list(glos.get("terms", {}).items())[-120:]) or "張奕=Trương Dịch"
-    t_fixed, p_fixed = 0, 0
+    terms_hint = ", ".join(f"{k}={v}" for k, v in list(glos.get("terms", {}).items())[-120:]) or "張奕=Trương Dịch, 創世紀=Sáng Thế Kỷ"
+    t_fixed, s_fixed = 0, 0
 
-    # 1. Dịch sạch mọi tiêu đề còn dính chữ Hán (gửi kèm tiêu đề chương trước/sau)
+    # 1. Dịch sạch tiêu đề dính chữ Hán
     for i in range(0, len(hanzi_t_nums), 20):
         if time.monotonic() - t0 > MAX_APPLY_SEC:
             break
         batch = hanzi_t_nums[i : i + 20]
-        ctx_lines = []
-        for num in batch:
-            prev_t = chap_by_num.get(num - 1, {}).get("title", "")
-            next_t = chap_by_num.get(num + 1, {}).get("title", "")
-            cur_t = chap_by_num[num].get("title", "")
-            ctx_lines.append(f"- Chương {num}: '{cur_t}' (trước: '{prev_t}' | sau: '{next_t}')")
+        ctx_lines = [
+            f"- Chương {num}: '{chap_by_num[num].get('title', '')}' (trước: '{chap_by_num.get(num - 1, {}).get('title', '')}' | sau: '{chap_by_num.get(num + 1, {}).get('title', '')}')"
+            for num in batch
+        ]
         prompt = (
-            "Dịch sạch hoàn toàn chữ Hán trong các tiêu đề chương truyện dưới đây sang tiếng Việt chuẩn, đồng nhất tên với chương trước/sau.\n"
+            "Dịch sạch hoàn toàn chữ Hán trong các tiêu đề chương sau sang tiếng Việt chuẩn, đồng nhất tên với chương trước/sau.\n"
             f"Từ điển: {terms_hint}\n"
-            "Trả về JSON: {\"titles\": {\"3285\": \"Chương 3285: Ô Tháp Tháp (1)\"}}\n\n"
+            "Trả về JSON: {\"titles\": {\"3285\": \"Chương 3285: Âu Tháp Tháp (1)\"}}\n\n"
             + "\n".join(ctx_lines)
         )
         try:
@@ -371,53 +395,80 @@ def fix_remaining_hanzi(chapters, glos, t0):
                 if kn in chap_by_num and isinstance(nt, str) and nt.strip() and not CJK_RE.search(nt):
                     chap_by_num[kn]["title"] = nt.strip()
                     t_fixed += 1
-        except StopBatch as sb:
-            print(f"[Hanzi] Tạm dừng dịch tiêu đề do hết quota/quá tải: {sb}")
-            return t_fixed, p_fixed
+        except QuotaExhausted as qe:
+            print(f"[Hanzi] Dừng do hết quota: {qe}")
+            return t_fixed, s_fixed
         except Exception as e:
-            print(f"[Hanzi] Lỗi lô tiêu đề: {str(e)[:120]}")
-        time.sleep(0.6)
+            print(f"[Hanzi] Bỏ qua lô tiêu đề: {str(e)[:120]}")
+        time.sleep(0.4)
 
-    # 2. Dịch sạch các đoạn nội dung còn sót chữ Hán
-    para_updates = defaultdict(dict)
-    for i in range(0, len(hanzi_paras), 15):
+    # 2. Gom lô động theo độ dài (tối đa 2.500 ký tự hoặc 25 câu/lần gọi -> chạy siêu nhanh, không dính 504)
+    batches, cur_b, cur_len = [], [], 0
+    for item in dirty_items:
+        seg_len = len(item[3].strip())
+        if cur_b and (len(cur_b) >= 25 or cur_len + seg_len > 2500):
+            batches.append(cur_b)
+            cur_b, cur_len = [item], seg_len
+        else:
+            cur_b.append(item)
+            cur_len += seg_len
+    if cur_b:
+        batches.append(cur_b)
+
+    print(f"[Hanzi] Đã chia gọn thành {len(batches)} lô nhỏ (tối đa 2.500 ký tự/lô).")
+    touched_chaps = set()
+    consec_timeouts = 0
+
+    for bi, batch in enumerate(batches, 1):
         if time.monotonic() - t0 > MAX_APPLY_SEC:
-            print("[Hanzi] Đạt ngưỡng 22 phút -> lưu an toàn các đoạn đã dịch xong.")
+            print(f"[Hanzi] Đạt ngưỡng 23 phút tại lô {bi}/{len(batches)} -> lưu an toàn tiến độ.")
             break
-        batch = hanzi_paras[i : i + 15]
-        payload = {f"{num}_{pi}": txt for num, pi, txt in batch}
+        payload = {f"{num}_{pi}_{si}": seg.strip() for num, pi, si, seg in batch}
         prompt = (
-            "Dưới đây là các đoạn văn bản tiếng Việt trong tiểu thuyết bị sót chữ Trung Quốc (chữ Hán).\n"
-            "Hãy dịch TOÀN BỘ các chữ Hán bị sót sang tiếng Việt tự nhiên, khớp ngữ cảnh và giữ nguyên phần tiếng Việt xung quanh. Kết quả KHÔNG ĐƯỢC còn bất kỳ chữ Hán nào.\n"
+            "Dịch TOÀN BỘ chữ Trung Quốc (chữ Hán) còn sót trong các câu tiếng Việt sau sang tiếng Việt tự nhiên, giữ nguyên phần tiếng Việt xung quanh. Không được để sót bất kỳ chữ Hán nào.\n"
             f"Từ điển: {terms_hint}\n"
-            "Trả về DUY NHẤT JSON với đúng các khóa đã cho: {\"id\": \"đoạn văn tiếng Việt hoàn chỉnh\"}\n\n"
+            "Trả về DUY NHẤT JSON với đúng các khóa đã cho:\n"
             + json.dumps(payload, ensure_ascii=False)
         )
         try:
             res = ai.ask_json(prompt, temp=0.1)
-            for num, pi, orig in batch:
-                key = f"{num}_{pi}"
+            consec_timeouts = 0
+            for num, pi, si, orig_seg in batch:
+                key = f"{num}_{pi}_{si}"
                 fixed = res.get(key)
-                if isinstance(fixed, str) and fixed.strip() and len(fixed) >= max(5, int(len(orig) * 0.4)):
-                    if len(CJK_RE.findall(fixed)) < len(CJK_RE.findall(orig)):
-                        para_updates[num][pi] = fixed.strip()
-                        p_fixed += 1
-        except StopBatch as sb:
-            print(f"[Hanzi] Tạm dừng dịch nội dung do hết quota/quá tải: {sb}")
+                orig_core = orig_seg.strip()
+                if isinstance(fixed, str) and fixed.strip() and len(fixed.strip()) >= max(2, int(len(orig_core) * 0.35)):
+                    if len(CJK_RE.findall(fixed)) < len(CJK_RE.findall(orig_core)):
+                        lead_ws = orig_seg[: len(orig_seg) - len(orig_seg.lstrip())]
+                        trail_ws = orig_seg[len(orig_seg.rstrip()) :]
+                        chap_splits[num][1][pi][si] = lead_ws + fixed.strip() + trail_ws
+                        touched_chaps.add(num)
+                        s_fixed += 1
+            if bi % 20 == 0:
+                print(f"  [Tiến độ] Lô {bi}/{len(batches)} | Đã dịch sạch {s_fixed}/{len(dirty_items)} câu.")
+        except QuotaExhausted as qe:
+            print(f"[Hanzi] Dừng tại lô {bi}/{len(batches)} do hết quota ngày: {qe}")
             break
+        except BatchTimeout as bt:
+            consec_timeouts += 1
+            print(f"  [Timeout lô {bi}/{len(batches)}] Bỏ qua lô này ({consec_timeouts}/5): {bt}")
+            if consec_timeouts >= 5:
+                print("[Hanzi] Quá tải liên tiếp 5 lô -> lưu an toàn tiến độ.")
+                break
         except Exception as e:
-            print(f"[Hanzi] Lỗi lô đoạn nội dung {i}: {str(e)[:120]}")
-        time.sleep(0.7)
+            print(f"  [Cảnh báo lô {bi}/{len(batches)}] Bỏ qua: {str(e)[:120]}")
+        time.sleep(0.35)
 
-    for num, umap in para_updates.items():
-        paras = chap_by_num[num].get("content", "").split("\n\n")
-        for pi, new_p in umap.items():
-            if pi < len(paras):
-                paras[pi] = new_p
+    for num in touched_chaps:
+        paras, p_sents = chap_splits[num]
+        for pi, sents in enumerate(p_sents):
+            if sents is not None:
+                paras[pi] = "".join(sents)
         chap_by_num[num]["content"] = "\n\n".join(paras)
 
-    print(f"[Hanzi] Đã dịch sạch {t_fixed} tiêu đề và {p_fixed}/{len(hanzi_paras)} đoạn nội dung dính chữ Hán.")
-    return t_fixed, p_fixed
+    rem_s = len(dirty_items) - s_fixed
+    print(f"[Hanzi] Xong lượt này: đã dịch sạch {t_fixed} tiêu đề và {s_fixed}/{len(dirty_items)} câu (còn lại khoảng {rem_s} câu).")
+    return t_fixed, s_fixed
 
 
 def run_apply(chapters):
@@ -426,12 +477,10 @@ def run_apply(chapters):
     rep_data = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.exists() else {}
     glos = json.loads(GLOSSARY.read_text(encoding="utf-8")) if GLOSSARY.exists() else {"genre": "Tiểu thuyết tận thế, dị năng, sinh tồn", "style_rules": [], "terms": {}}
 
-    # Gộp cặp từ sửa từ báo cáo mới + post_fix cũ
     merged_reps = dict(glos.get("post_fix_terms", {}))
     merged_reps.update(rep_data.get("text_replacements", {}))
     pat, clean_reps = build_replacer(merged_reps)
 
-    # Hỗ trợ cả định dạng title_fixes mới và series_title_fixes cũ
     manual_title_map = {}
     for k_num, new_t in (rep_data.get("title_fixes") or {}).items():
         manual_title_map[int(k_num)] = new_t.strip()
@@ -439,7 +488,6 @@ def run_apply(chapters):
         for k_num, new_t in (grp.get("chapters") or {}).items():
             manual_title_map[int(k_num)] = new_t.strip()
 
-    # Bước 1: Áp dụng sửa tiêu đề từ báo cáo + thay thế từ vựng
     text_changed_files = 0
     for num, _, d in chapters:
         orig_t, orig_c = d.get("title", ""), d.get("content", "")
@@ -452,16 +500,13 @@ def run_apply(chapters):
             d["title"], d["content"] = nt, nc
             text_changed_files += 1
 
-    # Bước 2: Dịch sạch 100% chữ Hán còn sót ở tiêu đề và nội dung
     fix_remaining_hanzi(chapters, glos, t0)
 
-    # Chạy lại hậu kỳ 1 lượt trên text vừa dịch chữ Hán
     if pat:
         for _, _, d in chapters:
             d["title"] = pat.sub(lambda m: clean_reps[m.group(0)], d.get("title", ""))
             d["content"] = pat.sub(lambda m: clean_reps[m.group(0)], d.get("content", ""))
 
-    # Bước 3: Chuẩn hóa toàn bộ cụm chương liền kề trùng tên về dạng Tên Chương (1), (2), (3)...
     parsed = []
     for num, p, d in chapters:
         base, part = parse_chapter_title(num, d.get("title", ""))
@@ -505,6 +550,8 @@ def run_apply(chapters):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["audit", "apply"], required=True)
     args = ap.parse_args()
