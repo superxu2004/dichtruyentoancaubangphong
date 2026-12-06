@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "15:22 06/12/2026",
-  "version_ts": 1796545350,
-  "total_chapters": 2575,
+  "updated_at": "15:34 06/12/2026",
+  "version_ts": 1796546042,
+  "total_chapters": 2635,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -12883,6 +12883,306 @@
       "number": 2575,
       "title": "Chương 2575: Kế hoạch Hỏa Tinh 2",
       "file": "chapters/2575.json"
+    },
+    {
+      "number": 2576,
+      "title": "Chương 2576: Không thể vượt tốc độ ánh sáng (1)",
+      "file": "chapters/2576.json"
+    },
+    {
+      "number": 2577,
+      "title": "Chương 2577: Không thể vượt tốc độ ánh sáng 2",
+      "file": "chapters/2577.json"
+    },
+    {
+      "number": 2578,
+      "title": "Chương 2578: Hẻm núi Mariner 1",
+      "file": "chapters/2578.json"
+    },
+    {
+      "number": 2579,
+      "title": "Chương 2579: Hẻm núi Mariner 2",
+      "file": "chapters/2579.json"
+    },
+    {
+      "number": 2580,
+      "title": "Chương 2580: Tử tinh 1",
+      "file": "chapters/2580.json"
+    },
+    {
+      "number": 2581,
+      "title": "Chương 2581: Tử Tinh 2",
+      "file": "chapters/2581.json"
+    },
+    {
+      "number": 2582,
+      "title": "Chương 2582: Di hài (1)",
+      "file": "chapters/2582.json"
+    },
+    {
+      "number": 2583,
+      "title": "Chương 2583: Di hài (2)",
+      "file": "chapters/2583.json"
+    },
+    {
+      "number": 2584,
+      "title": "Chương 2584: Thế giới bên trong Hỏa Tinh (1)",
+      "file": "chapters/2584.json"
+    },
+    {
+      "number": 2585,
+      "title": "Chương 2585: Thế giới bên trong Hỏa Tinh (2)",
+      "file": "chapters/2585.json"
+    },
+    {
+      "number": 2586,
+      "title": "Chương 2586: Phục sinh (1)",
+      "file": "chapters/2586.json"
+    },
+    {
+      "number": 2587,
+      "title": "Chương 2587: Phục sinh (2)",
+      "file": "chapters/2587.json"
+    },
+    {
+      "number": 2588,
+      "title": "Chương 2588: Tinh thể nhân tạo (1)",
+      "file": "chapters/2588.json"
+    },
+    {
+      "number": 2589,
+      "title": "Chương 2589: Tinh thể nhân tạo (2)",
+      "file": "chapters/2589.json"
+    },
+    {
+      "number": 2590,
+      "title": "Chương 2590: Không thể chạm tới 1",
+      "file": "chapters/2590.json"
+    },
+    {
+      "number": 2591,
+      "title": "Chương 2591: Không thể chạm tới 2",
+      "file": "chapters/2591.json"
+    },
+    {
+      "number": 2592,
+      "title": "Chương 2592: Gặp lại Freeman (1)",
+      "file": "chapters/2592.json"
+    },
+    {
+      "number": 2593,
+      "title": "Chương 2593: Gặp lại Freeman (2)",
+      "file": "chapters/2593.json"
+    },
+    {
+      "number": 2594,
+      "title": "Chương 2594: Người thủ hộ (1)",
+      "file": "chapters/2594.json"
+    },
+    {
+      "number": 2595,
+      "title": "Chương 2595: Người thủ hộ (2)",
+      "file": "chapters/2595.json"
+    },
+    {
+      "number": 2596,
+      "title": "Chương 2596: Kẻ cướp cát (1)",
+      "file": "chapters/2596.json"
+    },
+    {
+      "number": 2597,
+      "title": "Chương 2597: Kẻ Cướp Sa Mạc 2",
+      "file": "chapters/2597.json"
+    },
+    {
+      "number": 2598,
+      "title": "Chương 2598: Vũ Trang Chiến Cơ (1)",
+      "file": "chapters/2598.json"
+    },
+    {
+      "number": 2599,
+      "title": "Chương 2599: Vũ Trang Chiến Cơ 2",
+      "file": "chapters/2599.json"
+    },
+    {
+      "number": 2600,
+      "title": "Chương 2600: Vũ Trang Chiến Cơ 3",
+      "file": "chapters/2600.json"
+    },
+    {
+      "number": 2601,
+      "title": "Chương 2601: Vũ trang chiến cơ 4",
+      "file": "chapters/2601.json"
+    },
+    {
+      "number": 2602,
+      "title": "Chương 2602: Vấn đề đau đầu (1)",
+      "file": "chapters/2602.json"
+    },
+    {
+      "number": 2603,
+      "title": "Chương 2603: Vấn đề đau đầu (2)",
+      "file": "chapters/2603.json"
+    },
+    {
+      "number": 2604,
+      "title": "Chương 2604: Bản vũ trụ (1)",
+      "file": "chapters/2604.json"
+    },
+    {
+      "number": 2605,
+      "title": "Chương 2605: Bản vũ trụ (2)",
+      "file": "chapters/2605.json"
+    },
+    {
+      "number": 2606,
+      "title": "Chương 2606: Thái Hư Dục Y (1)",
+      "file": "chapters/2606.json"
+    },
+    {
+      "number": 2607,
+      "title": "Chương 2607: Thái Hư Dục Y (2)",
+      "file": "chapters/2607.json"
+    },
+    {
+      "number": 2608,
+      "title": "Chương 2608: Phân cách hai giới 1",
+      "file": "chapters/2608.json"
+    },
+    {
+      "number": 2609,
+      "title": "Chương 2609: Chia cắt hai giới (2)",
+      "file": "chapters/2609.json"
+    },
+    {
+      "number": 2610,
+      "title": "Chương 2610: Thiên Đạo Hoàn (1)",
+      "file": "chapters/2610.json"
+    },
+    {
+      "number": 2611,
+      "title": "Chương 2611: Thiên Đạo Hoàn (2)",
+      "file": "chapters/2611.json"
+    },
+    {
+      "number": 2612,
+      "title": "Chương 2612: Khó lòng phá hủy (1)",
+      "file": "chapters/2612.json"
+    },
+    {
+      "number": 2613,
+      "title": "Chương 2613: Khó lòng phá hủy 2",
+      "file": "chapters/2613.json"
+    },
+    {
+      "number": 2614,
+      "title": "Chương 2614: Vô Giới Cầu (1)",
+      "file": "chapters/2614.json"
+    },
+    {
+      "number": 2615,
+      "title": "Chương 2615: Vô Giới Cầu 2",
+      "file": "chapters/2615.json"
+    },
+    {
+      "number": 2616,
+      "title": "Chương 2616: Tuyệt Tử Quang 1",
+      "file": "chapters/2616.json"
+    },
+    {
+      "number": 2617,
+      "title": "Chương 2617: Tuyệt Tử Quang (2)",
+      "file": "chapters/2617.json"
+    },
+    {
+      "number": 2618,
+      "title": "Chương 2618: Khu vui chơi (1)",
+      "file": "chapters/2618.json"
+    },
+    {
+      "number": 2619,
+      "title": "Chương 2619: Khu vui chơi 2",
+      "file": "chapters/2619.json"
+    },
+    {
+      "number": 2620,
+      "title": "Chương 2620: Ca cơ tử vong",
+      "file": "chapters/2620.json"
+    },
+    {
+      "number": 2621,
+      "title": "Chương 2621: Ca cơ tử vong (2)",
+      "file": "chapters/2621.json"
+    },
+    {
+      "number": 2622,
+      "title": "Chương 2622: Chuyện xưa của Freeman (1)",
+      "file": "chapters/2622.json"
+    },
+    {
+      "number": 2623,
+      "title": "Chương 2623: Chuyện xưa Freeman (2)",
+      "file": "chapters/2623.json"
+    },
+    {
+      "number": 2624,
+      "title": "Chương 2624: Adam (1)",
+      "file": "chapters/2624.json"
+    },
+    {
+      "number": 2625,
+      "title": "Chương 2625: Adam (2)",
+      "file": "chapters/2625.json"
+    },
+    {
+      "number": 2626,
+      "title": "Chương 2626: Tội tại đương thời, công tại thiên thu (1)",
+      "file": "chapters/2626.json"
+    },
+    {
+      "number": 2627,
+      "title": "Chương 2627: Tội tại đương thời, công tại thiên thu (2)",
+      "file": "chapters/2627.json"
+    },
+    {
+      "number": 2628,
+      "title": "Chương 2628: Eva (1)",
+      "file": "chapters/2628.json"
+    },
+    {
+      "number": 2629,
+      "title": "Chương 2629: Eva (2)",
+      "file": "chapters/2629.json"
+    },
+    {
+      "number": 2630,
+      "title": "Chương 2630: Kho báu của Hỏa Tinh (1)",
+      "file": "chapters/2630.json"
+    },
+    {
+      "number": 2631,
+      "title": "Chương 2631: Kho báu của Hỏa Tinh (2)",
+      "file": "chapters/2631.json"
+    },
+    {
+      "number": 2632,
+      "title": "Chương 2632: Bài toán khó của quốc vương (1)",
+      "file": "chapters/2632.json"
+    },
+    {
+      "number": 2633,
+      "title": "Chương 2633: Bài toán khó của quốc vương (2)",
+      "file": "chapters/2633.json"
+    },
+    {
+      "number": 2634,
+      "title": "Chương 2634: Ở lại đây đi (1)",
+      "file": "chapters/2634.json"
+    },
+    {
+      "number": 2635,
+      "title": "Chương 2635: Lưu lại đi (2)",
+      "file": "chapters/2635.json"
     }
   ]
 }
