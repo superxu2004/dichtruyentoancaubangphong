@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "20:12 06/12/2026",
-  "version_ts": 1796562725,
-  "total_chapters": 3061,
+  "updated_at": "20:25 06/12/2026",
+  "version_ts": 1796563521,
+  "total_chapters": 3121,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -15313,6 +15313,306 @@
       "number": 3061,
       "title": "Chương 3061: Vườn Địa Đàng",
       "file": "chapters/3061.json"
+    },
+    {
+      "number": 3062,
+      "title": "Chương 3062: Bí cảnh hai nghìn năm trước",
+      "file": "chapters/3062.json"
+    },
+    {
+      "number": 3063,
+      "title": "Chương 3063: Cây gậy trổ hoa của Aaron",
+      "file": "chapters/3063.json"
+    },
+    {
+      "number": 3064,
+      "title": "Chương 3064: Bước lên con đường tìm kiếm",
+      "file": "chapters/3064.json"
+    },
+    {
+      "number": 3065,
+      "title": "Chương 3065: Bất tử giả · Cải tạo huyết nhục",
+      "file": "chapters/3065.json"
+    },
+    {
+      "number": 3066,
+      "title": "Chương 3066: Em là sinh mệnh của anh",
+      "file": "chapters/3066.json"
+    },
+    {
+      "number": 3067,
+      "title": "Chương 3067: Ta Cao Trường Không nguyện đi",
+      "file": "chapters/3067.json"
+    },
+    {
+      "number": 3068,
+      "title": "Chương 3068: Nô-ê Phương Châu, Bỉ Ngạn Quốc Độ",
+      "file": "chapters/3068.json"
+    },
+    {
+      "number": 3069,
+      "title": "Chương 3069: Con tàu phương舟 thứ hai",
+      "file": "chapters/3069.json"
+    },
+    {
+      "number": 3070,
+      "title": "Chương 3070: Tộc Vũ Nhân · Thập Giới",
+      "file": "chapters/3070.json"
+    },
+    {
+      "number": 3071,
+      "title": "Chương 3071: Giáo đình với Đồng",
+      "file": "chapters/3071.json"
+    },
+    {
+      "number": 3072,
+      "title": "Chương 3072: Yêu vật biển sâu",
+      "file": "chapters/3072.json"
+    },
+    {
+      "number": 3073,
+      "title": "Chương 3073: Vương quốc Gnostier",
+      "file": "chapters/3073.json"
+    },
+    {
+      "number": 3074,
+      "title": "Chương 3074: Biển sâu quỷ dị",
+      "file": "chapters/3074.json"
+    },
+    {
+      "number": 3075,
+      "title": "Chương 3075: Để người có thực lực lên trước",
+      "file": "chapters/3075.json"
+    },
+    {
+      "number": 3076,
+      "title": "Chương 3076: Huyễn Hải",
+      "file": "chapters/3076.json"
+    },
+    {
+      "number": 3077,
+      "title": "Chương 3077: Hải yêu vương quốc Notistir 1",
+      "file": "chapters/3077.json"
+    },
+    {
+      "number": 3078,
+      "title": "Chương 3078: Hải yêu của Vương quốc Nostil 2",
+      "file": "chapters/3078.json"
+    },
+    {
+      "number": 3079,
+      "title": "Chương 3079: Hải yêu của vương quốc Nocstir",
+      "file": "chapters/3079.json"
+    },
+    {
+      "number": 3080,
+      "title": "Chương 3080: Hải yêu của Vương quốc Gnostier 4",
+      "file": "chapters/3080.json"
+    },
+    {
+      "number": 3081,
+      "title": "Chương 3081: Hải yêu của vương quốc Nosteer 5",
+      "file": "chapters/3081.json"
+    },
+    {
+      "number": 3082,
+      "title": "Chương 3082: Sebastian (1)",
+      "file": "chapters/3082.json"
+    },
+    {
+      "number": 3083,
+      "title": "Chương 3083: Sebastian 2",
+      "file": "chapters/3083.json"
+    },
+    {
+      "number": 3084,
+      "title": "Chương 3084: Sebastian (3)",
+      "file": "chapters/3084.json"
+    },
+    {
+      "number": 3085,
+      "title": "Chương 3085: Sebastian 4",
+      "file": "chapters/3085.json"
+    },
+    {
+      "number": 3086,
+      "title": "Chương 3086: Sebastian (5)",
+      "file": "chapters/3086.json"
+    },
+    {
+      "number": 3087,
+      "title": "Chương 3087: Sebastian (6)",
+      "file": "chapters/3087.json"
+    },
+    {
+      "number": 3088,
+      "title": "Chương 3088: Lá bài Tarot 1",
+      "file": "chapters/3088.json"
+    },
+    {
+      "number": 3089,
+      "title": "Chương 3089: Lá bài Tarot (2)",
+      "file": "chapters/3089.json"
+    },
+    {
+      "number": 3090,
+      "title": "Chương 3090: Thẻ bài Tarot 3",
+      "file": "chapters/3090.json"
+    },
+    {
+      "number": 3091,
+      "title": "Chương 3091: Thần Bài 4",
+      "file": "chapters/3091.json"
+    },
+    {
+      "number": 3092,
+      "title": "Chương 3092: Tộc Đạt Công 1",
+      "file": "chapters/3092.json"
+    },
+    {
+      "number": 3093,
+      "title": "Chương 3093: Tộc Đạt Cống 2",
+      "file": "chapters/3093.json"
+    },
+    {
+      "number": 3094,
+      "title": "Chương 3094: Tộc Đạt Cống 3",
+      "file": "chapters/3094.json"
+    },
+    {
+      "number": 3095,
+      "title": "Chương 3095: Tộc Đạt Cống 4",
+      "file": "chapters/3095.json"
+    },
+    {
+      "number": 3096,
+      "title": "Chương 3096: Tộc Dạt Cống 5",
+      "file": "chapters/3096.json"
+    },
+    {
+      "number": 3097,
+      "title": "Chương 3097: Vực sâu 1",
+      "file": "chapters/3097.json"
+    },
+    {
+      "number": 3098,
+      "title": "Chương 3098: Vực sâu (2)",
+      "file": "chapters/3098.json"
+    },
+    {
+      "number": 3099,
+      "title": "Chương 3099: Vực sâu 3",
+      "file": "chapters/3099.json"
+    },
+    {
+      "number": 3100,
+      "title": "Chương 3100: Vực sâu 4",
+      "file": "chapters/3100.json"
+    },
+    {
+      "number": 3101,
+      "title": "Chương 3101: Giao dịch 1",
+      "file": "chapters/3101.json"
+    },
+    {
+      "number": 3102,
+      "title": "Chương 3102: Giao dịch (2)",
+      "file": "chapters/3102.json"
+    },
+    {
+      "number": 3103,
+      "title": "Chương 3103: Giao dịch 3",
+      "file": "chapters/3103.json"
+    },
+    {
+      "number": 3104,
+      "title": "Chương 3104: Giao dịch 4",
+      "file": "chapters/3104.json"
+    },
+    {
+      "number": 3105,
+      "title": "Chương 3105: Mượn dao giết người (1)",
+      "file": "chapters/3105.json"
+    },
+    {
+      "number": 3106,
+      "title": "Chương 3106: Mượn đao giết người (2)",
+      "file": "chapters/3106.json"
+    },
+    {
+      "number": 3107,
+      "title": "Chương 3107: Mượn dao giết người (3)",
+      "file": "chapters/3107.json"
+    },
+    {
+      "number": 3108,
+      "title": "Chương 3108: Vương quốc Nostatir (1)",
+      "file": "chapters/3108.json"
+    },
+    {
+      "number": 3109,
+      "title": "Chương 3109: Vương quốc Nostiel 2",
+      "file": "chapters/3109.json"
+    },
+    {
+      "number": 3110,
+      "title": "Chương 3110: Vương quốc Notil 3",
+      "file": "chapters/3110.json"
+    },
+    {
+      "number": 3111,
+      "title": "Chương 3111: Thất Vũ Hải Dưới Vương Tòa 1",
+      "file": "chapters/3111.json"
+    },
+    {
+      "number": 3112,
+      "title": "Chương 3112: Thất Vũ Hải dưới vương quyền (2)",
+      "file": "chapters/3112.json"
+    },
+    {
+      "number": 3113,
+      "title": "Chương 3113: Thất Vũ Hải dưới vương tọa (3)",
+      "file": "chapters/3113.json"
+    },
+    {
+      "number": 3114,
+      "title": "Chương 3114: Sắc Lệnh Định Hành - Carmen (1)",
+      "file": "chapters/3114.json"
+    },
+    {
+      "number": 3115,
+      "title": "Chương 3115: Định Hành Dụ·Carmen 2",
+      "file": "chapters/3115.json"
+    },
+    {
+      "number": 3116,
+      "title": "Chương 3116: Dụ Định Hành · Carmen 3",
+      "file": "chapters/3116.json"
+    },
+    {
+      "number": 3117,
+      "title": "Chương 3117: Quyết chiến Hoàng hậu (1)",
+      "file": "chapters/3117.json"
+    },
+    {
+      "number": 3118,
+      "title": "Chương 3118: Quyết chiến Hoàng hậu (2)",
+      "file": "chapters/3118.json"
+    },
+    {
+      "number": 3119,
+      "title": "Chương 3119: Quyết đấu Hoàng hậu 3",
+      "file": "chapters/3119.json"
+    },
+    {
+      "number": 3120,
+      "title": "Chương 3120: Quyết chiến hoàng hậu 4",
+      "file": "chapters/3120.json"
+    },
+    {
+      "number": 3121,
+      "title": "Chương 3121: Bình minh đối với mặc thị lục 1",
+      "file": "chapters/3121.json"
     }
   ]
 }
