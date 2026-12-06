@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "scripts"
 META, GLOSSARY, STATE, FLAG = DATA / "book_meta.json", DATA / "glossary.json", DATA / "state.json", ROOT / ".has_more"
 JUNK = re.compile(r"novel543|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|繼續閱讀|继续阅读|請記住本站|最新章節|溫馨提示|免費閱讀|手機閱讀|筆趣閣", re.I)
+CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
 MAX_RUN_SEC = 25 * 60
 PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
 
@@ -295,6 +296,36 @@ class Translator:
         pat = re.compile(r"(?<![^\W\d_])(?:" + "|".join(re.escape(k) for k in ordered) + r")(?![^\W\d_])")
         return pat.sub(lambda m: clean[m.group(0)], text)
 
+    def clean_leftover_hanzi(self, title, content, sys_msg):
+        if CJK_RE.search(title):
+            try:
+                fixed_t = self.ask(f"Dịch sạch toàn bộ chữ Hán còn sót trong tiêu đề sau sang tiếng Việt, chỉ trả về đúng 1 dòng tiêu đề hoàn chỉnh:\n{title}", sys_msg, temp=0.1)
+                if fixed_t and not CJK_RE.search(fixed_t):
+                    title = fixed_t.splitlines()[0].strip()
+            except Exception:
+                pass
+        paras = content.split("\n\n")
+        dirty = {str(i): p for i, p in enumerate(paras) if CJK_RE.search(p)}
+        if dirty:
+            try:
+                out = self.ask(
+                    "Dịch sạch TOÀN BỘ chữ Hán còn sót trong các đoạn sau sang tiếng Việt, giữ nguyên phần tiếng Việt xung quanh, trả về JSON với đúng các khóa:\n"
+                    + json.dumps(dirty, ensure_ascii=False),
+                    sys_msg,
+                    temp=0.1,
+                    json_mode=True,
+                )
+                out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip(), flags=re.I)
+                fixed_map = json.loads(out)
+                for k, v in fixed_map.items():
+                    idx = int(k)
+                    if isinstance(v, str) and v.strip() and len(CJK_RE.findall(v)) < len(CJK_RE.findall(paras[idx])):
+                        paras[idx] = v.strip()
+                content = "\n\n".join(paras)
+            except Exception:
+                pass
+        return title, content
+
     def learn_new_terms(self, raw_zh, trans_vi):
         known = self.glos.get("terms", {})
         if len(known) >= 800:
@@ -306,6 +337,7 @@ class Translator:
                 f"Bản Trung:\n{raw_zh[:3500]}\n\nBản Việt:\n{trans_vi[:3500]}"
             )
             out = self.ask(prompt, temp=0.1, json_mode=True)
+            out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip(), flags=re.I)
             new_items = json.loads(out)
             added = 0
             for zh, vi in new_items.items():
@@ -326,6 +358,7 @@ class Translator:
         sys_msg = (
             f"Dịch giả tiểu thuyết chuyên nghiệp ({self.glos.get('genre', 'Tiểu thuyết tận thế, dị năng')}).\n"
             f"{rules}\n"
+            "- Tuyệt đối KHÔNG để sót bất kỳ chữ Hán (chữ Trung Quốc) nào trong bản dịch hay tiêu đề.\n"
             "- Giữ nhất quán tuyệt đối tên nhân vật, địa danh, cấp bậc theo Từ điển.\n"
             "- Nếu tiêu đề chương là phần tiếp theo của cụm chương liền trước (ví dụ '(2)', '(3)'), phải giữ nguyên y hệt phần tên tiếng Việt của chương trước và đánh số phần trong ngoặc đơn dạng: Tên Chương (2).\n"
             "- Chỉ trả về bản dịch tiếng Việt đầy đủ, mượt mà, không tóm tắt.\n"
@@ -368,8 +401,9 @@ class Translator:
             ctx = "\n".join(tail[-5:])[-1800:]
             time.sleep(1.0)
 
-        full_vi = self.apply_post_fix("\n\n".join(parts))
-        v_title = self.apply_post_fix(v_title)
+        v_title, full_vi = self.clean_leftover_hanzi(v_title, "\n\n".join(parts), sys_msg)
+        v_title = norm_title(num, self.apply_post_fix(v_title))
+        full_vi = self.apply_post_fix(full_vi)
         if auto_learn:
             self.learn_new_terms(r_text, full_vi)
         return v_title, full_vi, ctx
