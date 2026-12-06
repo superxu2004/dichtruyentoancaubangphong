@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "16:56 06/12/2026",
-  "version_ts": 1796550970,
-  "total_chapters": 2975,
+  "updated_at": "17:03 06/12/2026",
+  "version_ts": 1796551430,
+  "total_chapters": 2993,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -14883,6 +14883,96 @@
       "number": 2975,
       "title": "Chương 2975: Xiềng Xích Kỳ Ma Lực",
       "file": "chapters/2975.json"
+    },
+    {
+      "number": 2976,
+      "title": "Chương 2976: 【Phong Bão】 Lucas",
+      "file": "chapters/2976.json"
+    },
+    {
+      "number": 2977,
+      "title": "Chương 2977: Không khí, chấn động",
+      "file": "chapters/2977.json"
+    },
+    {
+      "number": 2978,
+      "title": "Chương 2978: Bạch tuộc tự cắt tay",
+      "file": "chapters/2978.json"
+    },
+    {
+      "number": 2979,
+      "title": "Chương 2979: Pháo Phản Vật Chất Diệt Tinh",
+      "file": "chapters/2979.json"
+    },
+    {
+      "number": 2980,
+      "title": "Chương 2980: Pháo chính đối oanh",
+      "file": "chapters/2980.json"
+    },
+    {
+      "number": 2981,
+      "title": "Chương 2981: Vật chất ô nhiễm tinh thần",
+      "file": "chapters/2981.json"
+    },
+    {
+      "number": 2982,
+      "title": "Chương 2982: Khách nhân từ chòm Nhân Mã",
+      "file": "chapters/2982.json"
+    },
+    {
+      "number": 2983,
+      "title": "Chương 2983: Vùng đất ẩn giấu",
+      "file": "chapters/2983.json"
+    },
+    {
+      "number": 2984,
+      "title": "Chương 2984: Chiến trường thời đại viễn cổ",
+      "file": "chapters/2984.json"
+    },
+    {
+      "number": 2985,
+      "title": "Chương 2985: Viễn cổ kỵ sĩ",
+      "file": "chapters/2985.json"
+    },
+    {
+      "number": 2986,
+      "title": "Chương 2986: Tàn niệm của cường者 viễn cổ",
+      "file": "chapters/2986.json"
+    },
+    {
+      "number": 2987,
+      "title": "Chương 2987: Tàn hồn của cường者 viễn cổ",
+      "file": "chapters/2987.json"
+    },
+    {
+      "number": 2988,
+      "title": "Chương 2988: Cùng thuyền vượt sóng",
+      "file": "chapters/2988.json"
+    },
+    {
+      "number": 2989,
+      "title": "Chương 2989: Chiến giáp tàn lưu",
+      "file": "chapters/2989.json"
+    },
+    {
+      "number": 2990,
+      "title": "Chương 2990: Tại hạ Long tộc Trương Dịch",
+      "file": "chapters/2990.json"
+    },
+    {
+      "number": 2991,
+      "title": "Chương 2991: Trương Dịch muốn, Trương Dịch được",
+      "file": "chapters/2991.json"
+    },
+    {
+      "number": 2992,
+      "title": "Chương 2992: Dung hợp vật liệu mới",
+      "file": "chapters/2992.json"
+    },
+    {
+      "number": 2993,
+      "title": "Chương 2993: Làm chó thì có gì không tốt?",
+      "file": "chapters/2993.json"
     }
   ]
 }
