@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "14:54 06/12/2026",
-  "version_ts": 1796543662,
-  "total_chapters": 2455,
+  "updated_at": "15:06 06/12/2026",
+  "version_ts": 1796544409,
+  "total_chapters": 2515,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -12283,6 +12283,306 @@
       "number": 2455,
       "title": "Chương 2455: Ta chỉ nhận ngươi (2)",
       "file": "chapters/2455.json"
+    },
+    {
+      "number": 2456,
+      "title": "Chương 2456: Ta chỉ thừa nhận ngươi (3)",
+      "file": "chapters/2456.json"
+    },
+    {
+      "number": 2457,
+      "title": "Chương 2457: Nâng cao thực lực tổng thể (1)",
+      "file": "chapters/2457.json"
+    },
+    {
+      "number": 2458,
+      "title": "Chương 2458: Nâng cao thực lực tổng thể (2)",
+      "file": "chapters/2458.json"
+    },
+    {
+      "number": 2459,
+      "title": "Chương 2459: Nâng cao thực lực tổng thể (3)",
+      "file": "chapters/2459.json"
+    },
+    {
+      "number": 2460,
+      "title": "Chương 2460: Bản chất của dị năng (1)",
+      "file": "chapters/2460.json"
+    },
+    {
+      "number": 2461,
+      "title": "Chương 2461: Bản chất của dị năng (2)",
+      "file": "chapters/2461.json"
+    },
+    {
+      "number": 2462,
+      "title": "Chương 2462: Bản chất của dị năng (3)",
+      "file": "chapters/2462.json"
+    },
+    {
+      "number": 2463,
+      "title": "Chương 2463: Vạn tộc phục hồi (1)",
+      "file": "chapters/2463.json"
+    },
+    {
+      "number": 2464,
+      "title": "Chương 2464: Vạn tộc phục hồi (2)",
+      "file": "chapters/2464.json"
+    },
+    {
+      "number": 2465,
+      "title": "Chương 2465: Vạn tộc phục hồi (3)",
+      "file": "chapters/2465.json"
+    },
+    {
+      "number": 2466,
+      "title": "Chương 2466: Triều cường nham thạch (1)",
+      "file": "chapters/2466.json"
+    },
+    {
+      "number": 2467,
+      "title": "Chương 2467: Thủy triều dung nham (2)",
+      "file": "chapters/2467.json"
+    },
+    {
+      "number": 2468,
+      "title": "Chương 2468: Triều hướng dung nham (3)",
+      "file": "chapters/2468.json"
+    },
+    {
+      "number": 2469,
+      "title": "Chương 2469: Tộc Chúc Hùng (1)",
+      "file": "chapters/2469.json"
+    },
+    {
+      "number": 2470,
+      "title": "Chương 2470: Tộc Chúc Hùng (2)",
+      "file": "chapters/2470.json"
+    },
+    {
+      "number": 2471,
+      "title": "Chương 2471: Tộc Chúc Hùng (3)",
+      "file": "chapters/2471.json"
+    },
+    {
+      "number": 2472,
+      "title": "Chương 2472: Viện binh (1)",
+      "file": "chapters/2472.json"
+    },
+    {
+      "number": 2473,
+      "title": "Chương 2473: Viện binh (2)",
+      "file": "chapters/2473.json"
+    },
+    {
+      "number": 2474,
+      "title": "Chương 2474: Viện binh (3)",
+      "file": "chapters/2474.json"
+    },
+    {
+      "number": 2475,
+      "title": "Chương 2475: Quả hồng mềm (1)",
+      "file": "chapters/2475.json"
+    },
+    {
+      "number": 2476,
+      "title": "Chương 2476: Quả hồng mềm (2)",
+      "file": "chapters/2476.json"
+    },
+    {
+      "number": 2477,
+      "title": "Chương 2477: Quả hồng mềm (3)",
+      "file": "chapters/2477.json"
+    },
+    {
+      "number": 2478,
+      "title": "Chương 2478: Sinh vật nham thạch (1)",
+      "file": "chapters/2478.json"
+    },
+    {
+      "number": 2479,
+      "title": "Chương 2479: Sinh vật nham thạch (2)",
+      "file": "chapters/2479.json"
+    },
+    {
+      "number": 2480,
+      "title": "Chương 2480: Sinh vật nham thạch (3)",
+      "file": "chapters/2480.json"
+    },
+    {
+      "number": 2481,
+      "title": "Chương 2481: Thành Viêm Ngục (1)",
+      "file": "chapters/2481.json"
+    },
+    {
+      "number": 2482,
+      "title": "Chương 2482: Thành Viêm Ngục (2)",
+      "file": "chapters/2482.json"
+    },
+    {
+      "number": 2483,
+      "title": "Chương 2483: Thành Viêm Ngục (3)",
+      "file": "chapters/2483.json"
+    },
+    {
+      "number": 2484,
+      "title": "Chương 2484: Thực lực của tiểu đội (1)",
+      "file": "chapters/2484.json"
+    },
+    {
+      "number": 2485,
+      "title": "Chương 2485: Sức mạnh của đội ngũ (2)",
+      "file": "chapters/2485.json"
+    },
+    {
+      "number": 2486,
+      "title": "Chương 2486: Thực lực của đội ngũ (3)",
+      "file": "chapters/2486.json"
+    },
+    {
+      "number": 2487,
+      "title": "Chương 2487: Nhiên Dụ Thiên (1)",
+      "file": "chapters/2487.json"
+    },
+    {
+      "number": 2488,
+      "title": "Chương 2488: Thiêu đốt bầu trời (2)",
+      "file": "chapters/2488.json"
+    },
+    {
+      "number": 2489,
+      "title": "Chương 2489: Thiêu Dụ Thiên (3)",
+      "file": "chapters/2489.json"
+    },
+    {
+      "number": 2490,
+      "title": "Chương 2490: Toàn quân xuất kích (1)",
+      "file": "chapters/2490.json"
+    },
+    {
+      "number": 2491,
+      "title": "Chương 2491: Toàn quân xuất kích (2)",
+      "file": "chapters/2491.json"
+    },
+    {
+      "number": 2492,
+      "title": "Chương 2492: Toàn quân xuất kích (3)",
+      "file": "chapters/2492.json"
+    },
+    {
+      "number": 2493,
+      "title": "Chương 2493: Lưu Toại (1)",
+      "file": "chapters/2493.json"
+    },
+    {
+      "number": 2494,
+      "title": "Chương 2494: Lưu Toại (2)",
+      "file": "chapters/2494.json"
+    },
+    {
+      "number": 2495,
+      "title": "Chương 2495: Lưu Toái (3)",
+      "file": "chapters/2495.json"
+    },
+    {
+      "number": 2496,
+      "title": "Chương 2496: Bá chủ Viêm Ngục (1)",
+      "file": "chapters/2496.json"
+    },
+    {
+      "number": 2497,
+      "title": "Chương 2497: Bá chủ Viêm Ngục (2)",
+      "file": "chapters/2497.json"
+    },
+    {
+      "number": 2498,
+      "title": "Chương 2498: Bá chủ Viêm Ngục (3)",
+      "file": "chapters/2498.json"
+    },
+    {
+      "number": 2499,
+      "title": "Chương 2499: Cha, ta là Hỏa Quỷ mà (1)",
+      "file": "chapters/2499.json"
+    },
+    {
+      "number": 2500,
+      "title": "Chương 2500: Cha, ta là Hỏa Quỷ đây (2)",
+      "file": "chapters/2500.json"
+    },
+    {
+      "number": 2501,
+      "title": "Chương 2501: Cha, ta là quỷ lửa (3)",
+      "file": "chapters/2501.json"
+    },
+    {
+      "number": 2502,
+      "title": "Chương 2502: Thương Hỏa Lưu (1)",
+      "file": "chapters/2502.json"
+    },
+    {
+      "number": 2503,
+      "title": "Chương 2503: Thương Hỏa Lưu (2)",
+      "file": "chapters/2503.json"
+    },
+    {
+      "number": 2504,
+      "title": "Chương 2504: Thương Hỏa Lưu (3)",
+      "file": "chapters/2504.json"
+    },
+    {
+      "number": 2505,
+      "title": "Chương 2505: Sức phòng ngự gian lận (1)",
+      "file": "chapters/2505.json"
+    },
+    {
+      "number": 2506,
+      "title": "Chương 2506: Sức mạnh phòng ngự của kẻ gian lận (2)",
+      "file": "chapters/2506.json"
+    },
+    {
+      "number": 2507,
+      "title": "Chương 2507: Phòng ngự gian lận (3)",
+      "file": "chapters/2507.json"
+    },
+    {
+      "number": 2508,
+      "title": "Chương 2508: Thiêu đốt (1)",
+      "file": "chapters/2508.json"
+    },
+    {
+      "number": 2509,
+      "title": "Chương 2509: Thiêu đốt (2)",
+      "file": "chapters/2509.json"
+    },
+    {
+      "number": 2510,
+      "title": "Chương 2510: Thiêu đốt (3)",
+      "file": "chapters/2510.json"
+    },
+    {
+      "number": 2511,
+      "title": "Chương 2511: Cả thế giới là kẻ địch",
+      "file": "chapters/2511.json"
+    },
+    {
+      "number": 2512,
+      "title": "Chương 2512: Toàn thế giới đều là kẻ địch (2)",
+      "file": "chapters/2512.json"
+    },
+    {
+      "number": 2513,
+      "title": "Chương 2513: Toàn thế giới là kẻ địch (3)",
+      "file": "chapters/2513.json"
+    },
+    {
+      "number": 2514,
+      "title": "Chương 2514: Thế giới triển khai",
+      "file": "chapters/2514.json"
+    },
+    {
+      "number": 2515,
+      "title": "Chương 2515: Thế giới triển khai 2",
+      "file": "chapters/2515.json"
     }
   ]
 }
