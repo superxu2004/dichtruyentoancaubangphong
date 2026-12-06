@@ -4,14 +4,21 @@
   "instructions": "Kiểm tra mục text_replacements và series_title_fixes bên dưới. Xóa dòng nào bạn không muốn sửa hoặc thêm cặp mới theo dạng 'Sai': 'Chuẩn', lưu file rồi chạy workflow ở chế độ apply.",
   "text_replacements": {
     "Trương Dìch": "Trương Dịch",
+    "Trương Lịch": "Trương Dịch",
+    "Trương Tịch": "Trương Dịch",
     "Cao Trưởng Khong": "Cao Trường Không",
+    "Cao Thiên Võ": "Cao Thiên Vũ",
     "Tần Khởi Công": "Tần Khải Công",
     "Béo Xu": "Béo Từ",
     "Lý Khải Lạc": "Lý Khải Nhạc",
     "Chu Sê Bá Hợp": "Chu Sắt Bá Cách",
     "Châu Khả Nhi": "Chu Khả Nhi",
-    "Ách Nghiệt Chi Nha": "Ác Nghiệt Chi Nha",
-    "Bạch Long Tử Uyên": "Bạch Long Tử"
+    "Lục Khả Nhi": "Lục Khả Nhiên",
+    "Biên Quân Võ": "Biên Quân Vũ",
+    "Chú Du": "Chú Vưu",
+    "Trần Lương Ngọc": "Trần Linh Ngọc",
+    "Mễ Đề Nhĩ": "Mitiel",
+    "Ách Nghiệt Chi Nha": "Ác Nghiệt Chi Nha"
   },
   "replacement_notes": {
     "Trương Dìch": "Lỗi gõ phím từ Trương Dịch, xuất hiện 28 lần.",
