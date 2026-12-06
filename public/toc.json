@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "21:01 06/12/2026",
-  "version_ts": 1796565715,
-  "total_chapters": 3301,
+  "updated_at": "21:04 06/12/2026",
+  "version_ts": 1796565863,
+  "total_chapters": 3310,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -16513,6 +16513,51 @@
       "number": 3301,
       "title": "Chương 3301: Tin đồn 1",
       "file": "chapters/3301.json"
+    },
+    {
+      "number": 3302,
+      "title": "Chương 3302: Lời đồn (2)",
+      "file": "chapters/3302.json"
+    },
+    {
+      "number": 3303,
+      "title": "Chương 3303: Mầm mống ẩn họa của Bá vương chi chứng 1",
+      "file": "chapters/3303.json"
+    },
+    {
+      "number": 3304,
+      "title": "Chương 3304: Mầm mống ẩn họa của Chân vương chi chứng (2)",
+      "file": "chapters/3304.json"
+    },
+    {
+      "number": 3305,
+      "title": "Chương 3305: Cốc Thần giảng bài 1",
+      "file": "chapters/3305.json"
+    },
+    {
+      "number": 3306,
+      "title": "Chương 3306: Cốc thần giảng bài 2",
+      "file": "chapters/3306.json"
+    },
+    {
+      "number": 3307,
+      "title": "Chương 3307: Cốc Thần giảng bài 3",
+      "file": "chapters/3307.json"
+    },
+    {
+      "number": 3308,
+      "title": "Chương 3308: Cốc Thần giảng bài 4",
+      "file": "chapters/3308.json"
+    },
+    {
+      "number": 3309,
+      "title": "Chương 3309: Thất Sát Nhập Cung (1)",
+      "file": "chapters/3309.json"
+    },
+    {
+      "number": 3310,
+      "title": "Chương 3310: Thất sát nhập cung 2",
+      "file": "chapters/3310.json"
     }
   ]
 }
