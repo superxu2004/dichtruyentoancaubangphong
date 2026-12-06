@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "20:37 06/12/2026",
-  "version_ts": 1796564259,
-  "total_chapters": 3181,
+  "updated_at": "20:49 06/12/2026",
+  "version_ts": 1796564960,
+  "total_chapters": 3241,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -15913,6 +15913,306 @@
       "number": 3181,
       "title": "Chương 3181: Sức mạnh của Leviathan 2",
       "file": "chapters/3181.json"
+    },
+    {
+      "number": 3182,
+      "title": "Chương 3182: Sức mạnh của Leviathan (3)",
+      "file": "chapters/3182.json"
+    },
+    {
+      "number": 3183,
+      "title": "Chương 3183: 73000 điểm",
+      "file": "chapters/3183.json"
+    },
+    {
+      "number": 3184,
+      "title": "Chương 3184: 73000 điểm (2)",
+      "file": "chapters/3184.json"
+    },
+    {
+      "number": 3185,
+      "title": "Chương 3185: 73000 điểm 3",
+      "file": "chapters/3185.json"
+    },
+    {
+      "number": 3186,
+      "title": "Chương 3186: Hóa giải tai ách (1)",
+      "file": "chapters/3186.json"
+    },
+    {
+      "number": 3187,
+      "title": "Chương 3187: Hóa giải tai ương (2)",
+      "file": "chapters/3187.json"
+    },
+    {
+      "number": 3188,
+      "title": "Chương 3188: Hóa giải tai ách 3",
+      "file": "chapters/3188.json"
+    },
+    {
+      "number": 3189,
+      "title": "Chương 3189: Một sớm đột phá (1)",
+      "file": "chapters/3189.json"
+    },
+    {
+      "number": 3190,
+      "title": "Chương 3190: Một sớm đột phá (2)",
+      "file": "chapters/3190.json"
+    },
+    {
+      "number": 3191,
+      "title": "Chương 3191: Một đêm đột phá (3)",
+      "file": "chapters/3191.json"
+    },
+    {
+      "number": 3192,
+      "title": "Chương 3192: Thanh Mộc Thái 初 (1)",
+      "file": "chapters/3192.json"
+    },
+    {
+      "number": 3193,
+      "title": "Chương 3193: Thanh Mộc Thái 初 2",
+      "file": "chapters/3193.json"
+    },
+    {
+      "number": 3194,
+      "title": "Chương 3194: Thanh Mộc Thái 初 3",
+      "file": "chapters/3194.json"
+    },
+    {
+      "number": 3195,
+      "title": "Chương 3195: Sổ tay tu hành 1",
+      "file": "chapters/3195.json"
+    },
+    {
+      "number": 3196,
+      "title": "Chương 3196: Tu hành bút ký (2)",
+      "file": "chapters/3196.json"
+    },
+    {
+      "number": 3197,
+      "title": "Chương 3197: Tu hành bút ký 3",
+      "file": "chapters/3197.json"
+    },
+    {
+      "number": 3198,
+      "title": "Chương 3198: Cho Mộng魇 tộc một bài học (1)",
+      "file": "chapters/3198.json"
+    },
+    {
+      "number": 3199,
+      "title": "Chương 3199: Cho Mộng Yểm tộc một chút giáo训 (2)",
+      "file": "chapters/3199.json"
+    },
+    {
+      "number": 3200,
+      "title": "Chương 3200: Cho Mộng Yểm tộc một chút giáo huấn (3)",
+      "file": "chapters/3200.json"
+    },
+    {
+      "number": 3201,
+      "title": "Chương 3201: Phệ Mộng 1",
+      "file": "chapters/3201.json"
+    },
+    {
+      "number": 3202,
+      "title": "Chương 3202: Phệ Mộng 2",
+      "file": "chapters/3202.json"
+    },
+    {
+      "number": 3203,
+      "title": "Chương 3203: Cửu độ không gian",
+      "file": "chapters/3203.json"
+    },
+    {
+      "number": 3204,
+      "title": "Chương 3204: Cửu độ không gian (2)",
+      "file": "chapters/3204.json"
+    },
+    {
+      "number": 3205,
+      "title": "Chương 3205: Cửu Độ Không Gian 3",
+      "file": "chapters/3205.json"
+    },
+    {
+      "number": 3206,
+      "title": "Chương 3206: Ranh giới của mộng và ảo",
+      "file": "chapters/3206.json"
+    },
+    {
+      "number": 3207,
+      "title": "Chương 3207: Ranh giới của mộng và huyễn 2",
+      "file": "chapters/3207.json"
+    },
+    {
+      "number": 3208,
+      "title": "Chương 3208: Ranh giới của mộng và huyễn 3",
+      "file": "chapters/3208.json"
+    },
+    {
+      "number": 3209,
+      "title": "Chương 3209: Bước lên ván cờ",
+      "file": "chapters/3209.json"
+    },
+    {
+      "number": 3210,
+      "title": "Chương 3210: Bước lên ván cờ 2",
+      "file": "chapters/3210.json"
+    },
+    {
+      "number": 3211,
+      "title": "Chương 3211: Bước lên ván cờ (3)",
+      "file": "chapters/3211.json"
+    },
+    {
+      "number": 3212,
+      "title": "Chương 3212: Cảm ơn món quà của tộc Mộng Yểm",
+      "file": "chapters/3212.json"
+    },
+    {
+      "number": 3213,
+      "title": "Chương 3213: Cảm tạ món quà của tộc Mộng Yểm (2)",
+      "file": "chapters/3213.json"
+    },
+    {
+      "number": 3214,
+      "title": "Chương 3214: Cảm ơn món quà của Mộng Yểm tộc (3)",
+      "file": "chapters/3214.json"
+    },
+    {
+      "number": 3215,
+      "title": "Chương 3215: Sự quy thuận của Cao Trường Không",
+      "file": "chapters/3215.json"
+    },
+    {
+      "number": 3216,
+      "title": "Chương 3216: Sự quy thuận của Cao Trường Không (2)",
+      "file": "chapters/3216.json"
+    },
+    {
+      "number": 3217,
+      "title": "Chương 3217: Cao Trường Không đầu thành (3)",
+      "file": "chapters/3217.json"
+    },
+    {
+      "number": 3218,
+      "title": "Chương 3218: Bái sư Hòa Trọng",
+      "file": "chapters/3218.json"
+    },
+    {
+      "number": 3219,
+      "title": "Chương 3219: Bái sư Hợp Trọng 2",
+      "file": "chapters/3219.json"
+    },
+    {
+      "number": 3220,
+      "title": "Chương 3220: Bái sư Hòa Trọng 3",
+      "file": "chapters/3220.json"
+    },
+    {
+      "number": 3221,
+      "title": "Chương 3221: Giải mã phiến đá亵瀆 1",
+      "file": "chapters/3221.json"
+    },
+    {
+      "number": 3222,
+      "title": "Chương 3222: Giải mã phiến đá褻瀆 2",
+      "file": "chapters/3222.json"
+    },
+    {
+      "number": 3223,
+      "title": "Chương 3223: Giải mã phi thần thạch bản 3",
+      "file": "chapters/3223.json"
+    },
+    {
+      "number": 3224,
+      "title": "Chương 3224: Tràng thử luyện tinh không 1",
+      "file": "chapters/3224.json"
+    },
+    {
+      "number": 3225,
+      "title": "Chương 3225: Bãi luyện binh tinh không (2)",
+      "file": "chapters/3225.json"
+    },
+    {
+      "number": 3226,
+      "title": "Chương 3226: Đấu trường Tinh Không 3",
+      "file": "chapters/3226.json"
+    },
+    {
+      "number": 3227,
+      "title": "Chương 3227: Đấu trường Tinh Không 4",
+      "file": "chapters/3227.json"
+    },
+    {
+      "number": 3228,
+      "title": "Chương 3228: Chủng tộc vũ trụ 1",
+      "file": "chapters/3228.json"
+    },
+    {
+      "number": 3229,
+      "title": "Chương 3229: Chủng tộc vũ trụ (2)",
+      "file": "chapters/3229.json"
+    },
+    {
+      "number": 3230,
+      "title": "Chương 3230: VŨ TRỤ CHỦNG TỘC 3",
+      "file": "chapters/3230.json"
+    },
+    {
+      "number": 3231,
+      "title": "Chương 3231: Chủng tộc vũ trụ 4",
+      "file": "chapters/3231.json"
+    },
+    {
+      "number": 3232,
+      "title": "Chương 3232: Thiên Vấn Cửu U",
+      "file": "chapters/3232.json"
+    },
+    {
+      "number": 3233,
+      "title": "Chương 3233: Thiên Vấn Cửu U 2",
+      "file": "chapters/3233.json"
+    },
+    {
+      "number": 3234,
+      "title": "Chương 3234: Thiên Vấn Cửu U 3",
+      "file": "chapters/3234.json"
+    },
+    {
+      "number": 3235,
+      "title": "Chương 3235: Bất Động Tôn",
+      "file": "chapters/3235.json"
+    },
+    {
+      "number": 3236,
+      "title": "Chương 3236: Bất Động Tôn 2",
+      "file": "chapters/3236.json"
+    },
+    {
+      "number": 3237,
+      "title": "Chương 3237: Bất Động Tôn 3",
+      "file": "chapters/3237.json"
+    },
+    {
+      "number": 3238,
+      "title": "Chương 3238: Tộc Vĩnh Hằng",
+      "file": "chapters/3238.json"
+    },
+    {
+      "number": 3239,
+      "title": "Chương 3239: Tộc Vĩnh Hằng 2",
+      "file": "chapters/3239.json"
+    },
+    {
+      "number": 3240,
+      "title": "Chương 3240: Tộc Hằng Vĩnh 3",
+      "file": "chapters/3240.json"
+    },
+    {
+      "number": 3241,
+      "title": "Chương 3241: Khảo nghiệm lực lượng (1)",
+      "file": "chapters/3241.json"
     }
   ]
 }
