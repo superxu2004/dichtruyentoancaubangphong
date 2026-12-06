@@ -12,29 +12,35 @@ DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "script
 META, GLOSSARY, STATE, FLAG = DATA / "book_meta.json", DATA / "glossary.json", DATA / "state.json", ROOT / ".has_more"
 JUNK = re.compile(r"novel543|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|繼續閱讀|继续阅读|請記住本站|最新章節|溫馨提示|免費閱讀|手機閱讀|筆趣閣", re.I)
 MAX_RUN_SEC = 25 * 60
+PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
 
 
 def norm_title(num, raw):
     clean = re.sub(r"^(?:(?:chương|chuong|第)\s*\d+\s*(?:chương|章)?\s*[:：.\-–—]*\s*)+", "", (raw or "").strip(), flags=re.I).strip()
+    m_tth = re.search(r"[\(（【]?\s*(Thượng|Trung|Hạ)\s*[\)）】]?\s*$", clean, flags=re.I)
+    if m_tth:
+        base = clean[:m_tth.start()].strip()
+        clean = f"{base} ({PART_MAP[m_tth.group(1).lower()]})"
+    else:
+        m_num = re.search(r"(?:^|\s|[-–—:：])(\d+)\s*$", clean)
+        if m_num and 1 <= int(m_num.group(1)) <= 20:
+            base = clean[:m_num.start()].strip(" -–—:：")
+            if base:
+                clean = f"{base} ({int(m_num.group(1))})"
     return f"Chương {num}: {clean}" if clean else f"Chương {num}"
 
 
-def fix_existing_titles():
-    fixed = 0
-    for p in sorted(CHAPS.glob("*.json")):
-        try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-            num = int(d["number"])
-            new_t = norm_title(num, d.get("title", ""))
-            if d.get("title") != new_t:
-                d["title"] = new_t
-                p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
-                fixed += 1
-        except Exception:
-            pass
-    if fixed:
-        print(f"[Sửa tiêu đề] Đã chuẩn hóa lại số thứ tự cho {fixed} chương cũ.")
-    return fixed
+def get_recent_titles(current_num, count=3):
+    titles = []
+    for n in range(max(1, current_num - count), current_num):
+        p = CHAPS / f"{n:04d}.json"
+        if p.exists():
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                titles.append(d.get("title", ""))
+            except Exception:
+                pass
+    return [t for t in titles if t]
 
 
 class StopBatch(Exception):
@@ -201,7 +207,7 @@ class Translator:
         skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
         pool, saw_quota = [], False
         for ki, key in enumerate(keys, 1):
-            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=90_000))
+            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
             found = []
             try:
                 for m in c.models.list():
@@ -211,8 +217,8 @@ class Translator:
                         found.append(n)
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
-            sc = lambda x: 0 if "flash-lite" in x.lower() else 1 if ("2.5-flash" in x.lower() or "3-flash" in x.lower()) else 2 if "flash" in x.lower() else 3
-            cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]))[:6]
+            sc = lambda x: 0 if "pro" in x.lower() else 1 if ("3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2 if ("flash" in x.lower() and "lite" not in x.lower()) else 3 if "lite" in x.lower() else 4
+            cands = list(dict.fromkeys(sorted(found, key=sc) + ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-flash-latest"]))[:6]
             ok, bak = [], []
             for m_name in cands:
                 try:
@@ -236,11 +242,15 @@ class Translator:
             if saw_quota:
                 raise StopBatch("Tất cả Key/Model đều đang hết hạn mức ngày.", True)
             raise RuntimeError("Không tìm thấy Key/Model khả dụng.")
-        print("[Pool] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
+        print("[Pool Chất lượng cao] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
         return pool
 
-    def ask(self, prompt, sys_msg=None, temp=0.35):
-        cfg = types.GenerateContentConfig(system_instruction=sys_msg, temperature=temp)
+    def ask(self, prompt, sys_msg=None, temp=0.2, json_mode=False):
+        cfg = types.GenerateContentConfig(
+            system_instruction=sys_msg,
+            temperature=temp,
+            response_mime_type="application/json" if json_mode else None,
+        )
         tried = 0
         while self.pool:
             c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
@@ -276,15 +286,56 @@ class Translator:
                     time.sleep(4)
         raise StopBatch("Tất cả Key/Model đều đã hết hạn mức ngày.", True)
 
-    def trans_chap(self, num, r_title, r_text, ctx=""):
+    def apply_post_fix(self, text):
+        pfix = self.glos.get("post_fix_terms", {})
+        clean = {k.strip(): v.strip() for k, v in pfix.items() if k.strip() and v.strip() and k.strip() != v.strip()}
+        if not clean:
+            return text
+        ordered = sorted(clean.keys(), key=len, reverse=True)
+        pat = re.compile(r"(?<![^\W\d_])(?:" + "|".join(re.escape(k) for k in ordered) + r")(?![^\W\d_])")
+        return pat.sub(lambda m: clean[m.group(0)], text)
+
+    def learn_new_terms(self, raw_zh, trans_vi):
+        known = self.glos.get("terms", {})
+        if len(known) >= 800:
+            return
+        try:
+            prompt = (
+                "Trích xuất tối đa 8 danh từ riêng MỚI (tên nhân vật, thế lực, địa danh, chiêu thức/dị năng đặc biệt) xuất hiện trong đoạn truyện Trung - Việt dưới đây.\n"
+                "Chỉ lấy các tên thực sự quan trọng, không lấy từ thông thường. Trả về JSON dạng {\"Hán\": \"Việt\"}.\n\n"
+                f"Bản Trung:\n{raw_zh[:3500]}\n\nBản Việt:\n{trans_vi[:3500]}"
+            )
+            out = self.ask(prompt, temp=0.1, json_mode=True)
+            new_items = json.loads(out)
+            added = 0
+            for zh, vi in new_items.items():
+                zh, vi = str(zh).strip(), str(vi).strip()
+                if 2 <= len(zh) <= 8 and 2 <= len(vi) <= 30 and zh not in known:
+                    known[zh] = vi
+                    added += 1
+            if added:
+                self.glos["terms"] = known
+                GLOSSARY.write_text(json.dumps(self.glos, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"    [Từ điển] Tự học thêm {added} thuật ngữ/tên mới.")
+        except Exception:
+            pass
+
+    def trans_chap(self, num, r_title, r_text, ctx="", prev_titles=None, auto_learn=True):
         rules = "\n".join(f"- {r}" for r in self.glos.get("style_rules", []))
-        terms = "\n".join(f"- {k} -> {v}" for k, v in self.glos.get("terms", {}).items()) or "(Giữ nhất quán tên Hán Việt)"
-        sys_msg = f"Dịch giả tiểu thuyết ({self.glos.get('genre', 'Tiểu thuyết Trung Quốc')}).\n{rules}\n- Chỉ trả về bản dịch tiếng Việt đầy đủ, không tóm tắt.\nTừ điển:\n{terms}"
+        terms = "\n".join(f"- {k} -> {v}" for k, v in list(self.glos.get("terms", {}).items())[-250:]) or "張奕 -> Trương Dịch"
+        sys_msg = (
+            f"Dịch giả tiểu thuyết chuyên nghiệp ({self.glos.get('genre', 'Tiểu thuyết tận thế, dị năng')}).\n"
+            f"{rules}\n"
+            "- Giữ nhất quán tuyệt đối tên nhân vật, địa danh, cấp bậc theo Từ điển.\n"
+            "- Nếu tiêu đề chương là phần tiếp theo của cụm chương liền trước (ví dụ '(2)', '(3)'), phải giữ nguyên y hệt phần tên tiếng Việt của chương trước và đánh số phần trong ngoặc đơn dạng: Tên Chương (2).\n"
+            "- Chỉ trả về bản dịch tiếng Việt đầy đủ, mượt mà, không tóm tắt.\n"
+            f"Từ điển:\n{terms}"
+        )
         clean_raw_title = re.sub(r"^(?:第\s*\d+\s*章|\d+\s*[.、:：\-])\s*", "", (r_title or "").strip()).strip()
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 3200:
+            if cur and clen + len(p) > 14000:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
@@ -292,11 +343,17 @@ class Translator:
                 clen += len(p) + 2
         if cur:
             chunks.append("\n\n".join(cur))
+
+        prev_t_note = ("Tiêu đề 3 chương liền trước:\n" + "\n".join(f"- {t}" for t in prev_titles) + "\n\n") if prev_titles else ""
         parts, v_title = [], f"Chương {num}"
         for idx, ch in enumerate(chunks, 1):
-            note = f"[Ngữ cảnh trước:\n{ctx}\n]\n\n" if ctx else ""
+            note = f"[{prev_t_note}Đoạn cuối chương trước:\n{ctx}\n]\n\n" if (ctx or prev_t_note) else ""
             if idx == 1:
-                out = self.ask(f"{note}Dịch sang tiếng Việt. Dòng 1 ghi đúng: TIÊU ĐỀ: Chương {num}: <Tên chương>\nDòng 2 trống, từ dòng 3 là toàn bộ nội dung:\n\nTên chương gốc: {clean_raw_title}\nNội dung:\n{ch}", sys_msg)
+                out = self.ask(
+                    f"{note}Dịch sang tiếng Việt. Dòng 1 ghi đúng: TIÊU ĐỀ: Chương {num}: <Tên chương>\n"
+                    f"Dòng 2 trống, từ dòng 3 là toàn bộ nội dung:\n\nTên chương gốc: {clean_raw_title}\nNội dung:\n{ch}",
+                    sys_msg,
+                )
                 lines = out.splitlines()
                 if lines and "TIÊU ĐỀ:" in lines[0].upper():
                     t = re.sub(r"^.*?TIÊU ĐỀ:\s*", "", lines[0], flags=re.I).strip()
@@ -308,9 +365,14 @@ class Translator:
                 part = self.ask(f"{note}Dịch tiếp đầy đủ phần {idx}/{len(chunks)} của {v_title}:\n\n{ch}", sys_msg)
             parts.append(part)
             tail = [x.strip() for x in part.splitlines() if x.strip()]
-            ctx = "\n".join(tail[-2:])[-500:]
+            ctx = "\n".join(tail[-5:])[-1800:]
             time.sleep(1.0)
-        return v_title, "\n\n".join(parts), ctx
+
+        full_vi = self.apply_post_fix("\n\n".join(parts))
+        v_title = self.apply_post_fix(v_title)
+        if auto_learn:
+            self.learn_new_terms(r_text, full_vi)
+        return v_title, full_vi, ctx
 
 
 def main():
@@ -342,15 +404,12 @@ def main():
         return
 
     CHAPS.mkdir(parents=True, exist_ok=True)
-    fixed = fix_existing_titles()
     keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
     quota_hit, done, pending, rem = False, 0, [], 0
     try:
         tr = Translator(keys, glos)
     except StopBatch as sb:
         print(f"[Tạm dừng] {sb}")
-        if fixed > 0:
-            subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
         return
 
     with Fetcher() as f:
@@ -373,7 +432,8 @@ def main():
                 rt, rb = fetch_chap(f, item["url"], item["title"], bid, known)
                 if len(rb) < 50:
                     continue
-                vt, vb, nctx = tr.trans_chap(num, rt, rb, st["last_context"])
+                prev_titles = get_recent_titles(num, 3)
+                vt, vb, nctx = tr.trans_chap(num, rt, rb, st["last_context"], prev_titles=prev_titles, auto_learn=(len(pending) <= 10))
             except StopBatch as sb:
                 print(f"[Tạm dừng] {sb}")
                 quota_hit = sb.quota
@@ -388,7 +448,7 @@ def main():
             time.sleep(random.uniform(1.0, 2.0))
         rem = len(all_ch) - len(st["processed_urls"])
 
-    if done > 0 or fixed > 0:
+    if done > 0:
         subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
     elif pending and not quota_hit:
         raise RuntimeError("Không dịch được chương nào trong lượt này.")

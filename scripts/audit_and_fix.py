@@ -66,10 +66,10 @@ def pick_best_casing(names):
     return max(names, key=score)
 
 
-def get_strong_client_and_model(keys):
-    skip = ("lite", "embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
-    for key in keys:
-        c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
+def get_available_model(keys):
+    skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
+    for ki, key in enumerate(keys, 1):
+        c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=45_000))
         found = []
         try:
             for m in c.models.list():
@@ -77,19 +77,21 @@ def get_strong_client_and_model(keys):
                 acts = getattr(m, "supported_actions", None) or []
                 if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
                     found.append(n)
-        except Exception:
-            pass
-        rank = lambda x: 0 if "pro" in x.lower() else 1 if ("3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2
-        cands = list(dict.fromkeys(sorted(found, key=rank) + ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-flash-latest"]))
+        except Exception as e:
+            print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
+        rank = lambda x: 0 if "pro" in x.lower() else 1 if ("3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2 if ("flash" in x.lower() and "lite" not in x.lower()) else 3 if "lite" in x.lower() else 4
+        cands = list(dict.fromkeys(sorted(found, key=rank) + ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-flash-latest"]))[:8]
         for m_name in cands:
             try:
                 r = c.models.generate_content(model=m_name, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
                 if r and (r.text or "").strip():
-                    print(f"[AI Audit] Sử dụng model mạnh: {m_name}")
+                    print(f"[AI Audit] Sử dụng model: Key#{ki}:{m_name}")
                     return c, m_name
-            except Exception:
+            except Exception as e:
+                print(f"  [Test] Key#{ki}:{m_name} lỗi -> {str(e).replace(chr(10), ' ')[:120]}")
                 continue
-    raise RuntimeError("Không kết nối được model Gemini bản mạnh nào.")
+    print("[Cảnh báo] Toàn bộ model Gemini đang hết hạn mức hoặc quá tải -> chuyển sang xuất báo cáo bằng thuật toán cục bộ.")
+    return None, None
 
 
 def run_audit(chapters):
@@ -113,9 +115,8 @@ def run_audit(chapters):
                 first_seen[phrase] = num
 
     frequent = [(p, cnt, first_seen[p]) for p, cnt in counts.most_common() if cnt >= 3]
-    print(f"[Audit] Tìm thấy {len(frequent)} cụm tên riêng xuất hiện >= 3 lần.")
+    print(f"[Audit] Tìm thấy {len(frequent)} cụm tên riêng xuất hiện từ 3 lần trở lên.")
 
-    # Tìm các cụm chương liền kề cùng tên cốt lõi (sửa tự động 100%)
     auto_title_groups = []
     i = 0
     while i < len(parsed):
@@ -135,7 +136,6 @@ def run_audit(chapters):
                 auto_title_groups.append({"base_name": best_name, "changes": changes})
         i = j
 
-    # Tìm các cụm chương liền kề có đánh số phần (1, 2, 3...) nhưng tên tiếng Việt bị dịch lệch khác nhau
     mismatched_series = []
     i = 0
     while i < len(parsed):
@@ -152,67 +152,81 @@ def run_audit(chapters):
         else:
             i += 1
 
-    keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
-    client, model_name = get_strong_client_and_model(keys)
-
-    # Nhóm tên theo âm tiết đầu để AI dễ đối chiếu lỗi dịch lệch (vd: Trương Dịch vs Trương Yết)
     by_first = defaultdict(list)
     for p, cnt, fs in frequent[:700]:
-        by_first[p.split()[0]].append(f"{p} ({cnt} lần, từ ch.{fs})")
-    grouped_lines = []
-    for k in sorted(by_first.keys(), key=lambda x: -len(by_first[x])):
-        grouped_lines.append(f"- Nhóm '{k}': " + "; ".join(by_first[k][:25]))
+        by_first[p.split()[0]].append((p, cnt, fs))
 
-    prompt_terms = (
-        "Bạn là biên tập viên rà soát lỗi dịch thuật bộ tiểu thuyết tận thế 'Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế' (nhân vật chính: Trương Dịch - 張奕).\n"
-        "Dưới đây là danh sách các cụm tên riêng (nhân vật, phe phái, địa danh, dị năng, tổ chức) được trích từ bản dịch 3.300+ chương kèm tần suất xuất hiện.\n"
-        "Hãy tìm TẤT CẢ các cặp/nhóm bị dịch KHÔNG NHẤT QUÁN từ cùng một tên gốc tiếng Trung (ví dụ: 'Trương Yết' hoặc 'Trương Diệc' bị dịch nhầm từ 'Trương Dịch'; 'Ô Mễ Gia' vs 'Omega'; tên nhân vật phụ bị đổi họ hoặc đổi chữ đệm giữa các chương).\n"
-        "LƯU Ý QUAN TRỌNG: Tuyệt đối KHÔNG gộp 2 nhân vật khác nhau thật (ví dụ anh em cùng họ như Lương Duyệt và Lương Phong thì KHÔNG sửa).\n"
-        "Trả về DUY NHẤT JSON hợp lệ theo cấu trúc:\n"
-        '{"text_replacements": {"Tên_Sai_1": "Tên_Chuẩn", "Tên_Sai_2": "Tên_Chuẩn"}, "notes": {"Tên_Sai_1": "Lý do ngắn gọn và số lần xuất hiện"}}\n\n'
-        "Danh sách cụm tên riêng:\n" + "\n".join(grouped_lines[:180])
-    )
-    r1 = client.models.generate_content(
-        model=model_name,
-        contents=prompt_terms,
-        config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"),
-    )
-    ai_terms = json.loads((r1.text or "{}").strip())
+    keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
+    client, model_name = get_available_model(keys)
 
-    ai_series_fixes = []
-    if mismatched_series:
-        series_txt = []
-        for idx, grp in enumerate(mismatched_series[:80]):
-            lines = ", ".join(f"Ch.{x['num']}: {x['title']}" for x in grp)
-            series_txt.append(f"Cụm {idx}: {lines}")
-        prompt_series = (
-            "Dưới đây là các cụm chương liên tiếp trong truyện nhưng phần tên chương tiếng Việt giữa các phần (1, 2, 3...) bị dịch lệch từ ngữ.\n"
-            "Với mỗi cụm thực sự là cùng một tiêu đề gốc bị dịch khác từ (ví dụ 'Đánh cắp thiên hỏa 1', 'Trộm Thiên Hỏa 2', 'Cướp Thiên Hỏa 3'), hãy chọn 1 tên tiếng Việt chuẩn và hay nhất, viết hoa đẹp, và xuất tiêu đề mới dạng 'Chương <số>: <Tên chuẩn> (<phần>)'.\n"
-            "Nếu cụm nào thực chất là các chương độc lập khác hẳn nội dung nhau thì bỏ qua.\n"
-            "Trả về DUY NHẤT JSON hợp lệ:\n"
-            '{"series_fixes": [{"unified_name": "Tên chuẩn", "chapters": {"2290": "Chương 2290: Tên chuẩn (1)", "2291": "Chương 2291: Tên chuẩn (2)"}}]}\n\n'
-            + "\n".join(series_txt)
-        )
-        r2 = client.models.generate_content(
-            model=model_name,
-            contents=prompt_series,
-            config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"),
-        )
-        ai_series_fixes = json.loads((r2.text or "{}").strip()).get("series_fixes", [])
+    reps, notes, ai_series_fixes = {}, {}, []
+    if client and model_name:
+        try:
+            grouped_lines = []
+            for k in sorted(by_first.keys(), key=lambda x: -len(by_first[x])):
+                items_str = "; ".join(f"{p} ({cnt} lần, từ ch.{fs})" for p, cnt, fs in by_first[k][:25])
+                grouped_lines.append(f"- Nhóm '{k}': {items_str}")
 
-    # Đảm bảo luôn có Trương Yết -> Trương Dịch nếu xuất hiện trong kho
-    reps = ai_terms.get("text_replacements", {})
+            prompt_terms = (
+                "Bạn là biên tập viên rà soát lỗi dịch thuật bộ tiểu thuyết tận thế 'Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế' (nhân vật chính: Trương Dịch - 張奕).\n"
+                "Dưới đây là danh sách các cụm tên riêng được trích từ bản dịch 3.300+ chương kèm tần suất xuất hiện.\n"
+                "Hãy tìm TẤT CẢ các cặp/nhóm bị dịch KHÔNG NHẤT QUÁN từ cùng một tên gốc tiếng Trung (ví dụ: 'Trương Yết' hoặc 'Trương Diệc' bị dịch nhầm từ 'Trương Dịch'; 'Ô Mễ Gia' vs 'Omega'; tên nhân vật phụ bị đổi họ hoặc đổi chữ đệm giữa các chương).\n"
+                "LƯU Ý QUAN TRỌNG: Tuyệt đối KHÔNG gộp 2 nhân vật khác nhau thật.\n"
+                "Trả về DUY NHẤT JSON hợp lệ theo cấu trúc:\n"
+                '{"text_replacements": {"Tên_Sai_1": "Tên_Chuẩn"}, "notes": {"Tên_Sai_1": "Lý do ngắn gọn và số lần xuất hiện"}}\n\n'
+                "Danh sách cụm tên riêng:\n" + "\n".join(grouped_lines[:180])
+            )
+            r1 = client.models.generate_content(
+                model=model_name,
+                contents=prompt_terms,
+                config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"),
+            )
+            ai_terms = json.loads((r1.text or "{}").strip())
+            reps.update(ai_terms.get("text_replacements", {}))
+            notes.update(ai_terms.get("notes", {}))
+
+            if mismatched_series:
+                series_txt = []
+                for idx, grp in enumerate(mismatched_series[:80]):
+                    lines = ", ".join(f"Ch.{x['num']}: {x['title']}" for x in grp)
+                    series_txt.append(f"Cụm {idx}: {lines}")
+                prompt_series = (
+                    "Dưới đây là các cụm chương liên tiếp nhưng phần tên chương tiếng Việt giữa các phần (1, 2, 3...) bị dịch lệch từ ngữ.\n"
+                    "Với mỗi cụm thực sự là cùng một tiêu đề gốc bị dịch khác từ, hãy chọn 1 tên tiếng Việt chuẩn và hay nhất, viết hoa đẹp, và xuất tiêu đề mới dạng 'Chương <số>: <Tên chuẩn> (<phần>)'.\n"
+                    "Trả về DUY NHẤT JSON hợp lệ:\n"
+                    '{"series_fixes": [{"unified_name": "Tên chuẩn", "chapters": {"2290": "Chương 2290: Tên chuẩn (1)"}}]}\n\n'
+                    + "\n".join(series_txt)
+                )
+                r2 = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt_series,
+                    config=types.GenerateContentConfig(temperature=0.1, response_mime_type="application/json"),
+                )
+                ai_series_fixes = json.loads((r2.text or "{}").strip()).get("series_fixes", [])
+        except Exception as e:
+            print(f"[Cảnh báo] AI dừng giữa chừng ({str(e)[:120]}), giữ phần kết quả đã quét được.")
+
     if counts.get("Trương Yết", 0) > 0 and "Trương Yết" not in reps:
         reps["Trương Yết"] = "Trương Dịch"
+        notes["Trương Yết"] = f"Xuất hiện {counts['Trương Yết']} lần, dịch lệch từ Trương Dịch (張奕)"
+
+    # Xuất thêm danh sách nhóm tên cùng họ/tiền tố để bạn tự kiểm tra nhanh nếu cần
+    grouped_preview = {
+        k: [f"{p} ({cnt} lần)" for p, cnt, _ in v[:15]]
+        for k, v in sorted(by_first.items(), key=lambda x: -sum(i[1] for i in x[1]))[:40]
+        if len(v) >= 2
+    }
 
     report_data = {
         "total_chapters_scanned": len(chapters),
+        "ai_model_used": model_name or "local_fallback_only",
         "instructions": "Kiểm tra mục text_replacements và series_title_fixes bên dưới. Xóa dòng nào bạn không muốn sửa hoặc thêm cặp mới theo dạng 'Sai': 'Chuẩn', lưu file rồi chạy workflow ở chế độ apply.",
         "text_replacements": reps,
-        "replacement_notes": ai_terms.get("notes", {}),
+        "replacement_notes": notes,
         "series_title_fixes": ai_series_fixes,
         "auto_consecutive_title_groups_count": len(auto_title_groups),
         "sample_auto_title_fixes": auto_title_groups[:15],
+        "grouped_proper_nouns_reference": grouped_preview,
     }
     REPORT.write_text(json.dumps(report_data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[Audit] Hoàn tất! Đã lưu báo cáo tại {REPORT} ({len(reps)} cặp tên riêng, {len(ai_series_fixes)} cụm tiêu đề lệch nghĩa, {len(auto_title_groups)} cụm tiêu đề trùng tên tự động).")
@@ -232,13 +246,11 @@ def run_apply(chapters):
     rep_data = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.exists() else {}
     pat, clean_reps = build_replacer(rep_data.get("text_replacements", {}))
 
-    # Map các sửa tiêu đề cụm lệch nghĩa đã duyệt trong report
     manual_title_map = {}
     for grp in rep_data.get("series_title_fixes", []):
         for k_num, new_t in (grp.get("chapters") or {}).items():
             manual_title_map[int(k_num)] = new_t.strip()
 
-    # Bước 1: Áp dụng thay thế từ vựng + sửa tiêu đề từ report cho từng chương
     text_changed_files = 0
     for num, p, d in chapters:
         orig_title = d.get("title", "")
@@ -253,7 +265,6 @@ def run_apply(chapters):
             d["content"] = new_content
             text_changed_files += 1
 
-    # Bước 2: Chuẩn hóa toàn bộ cụm chương liền kề trùng tên về dạng Tên Chương (1), (2), (3)...
     parsed = []
     for num, p, d in chapters:
         base, part = parse_chapter_title(num, d.get("title", ""))
@@ -276,18 +287,15 @@ def run_apply(chapters):
                     title_fixed_count += 1
         else:
             item = parsed[i]
-            # Xóa nhãn (1) lẻ loi nếu chương đứng một mình không có phần (2) đi kèm
             clean_single = f"Chương {item['num']}: {item['base']}" if item["part"] == 1 else f"Chương {item['num']}: {item['base']}" + (f" ({item['part']})" if item["part"] else "")
             if item["data"].get("title") != clean_single:
                 item["data"]["title"] = clean_single
                 title_fixed_count += 1
         i = j
 
-    # Ghi toàn bộ file đã cập nhật
     for _, p, d in chapters:
         p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Bước 3: Nạp bộ quy tắc chuẩn vào data/glossary.json để khóa cứng cho chương mới về sau
     glos = json.loads(GLOSSARY.read_text(encoding="utf-8")) if GLOSSARY.exists() else {"genre": "Tiểu thuyết tận thế, dị năng, sinh tồn", "style_rules": [], "terms": {}}
     glos.setdefault("post_fix_terms", {})
     glos["post_fix_terms"].update(clean_reps)
