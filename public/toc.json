@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "20:25 06/12/2026",
-  "version_ts": 1796563521,
-  "total_chapters": 3121,
+  "updated_at": "20:37 06/12/2026",
+  "version_ts": 1796564259,
+  "total_chapters": 3181,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -15613,6 +15613,306 @@
       "number": 3121,
       "title": "Chương 3121: Bình minh đối với mặc thị lục 1",
       "file": "chapters/3121.json"
+    },
+    {
+      "number": 3122,
+      "title": "Chương 3122: Bình minh đối đầu Mặc thị lục (2)",
+      "file": "chapters/3122.json"
+    },
+    {
+      "number": 3123,
+      "title": "Chương 3123: Bình Minh đối với Mặc S示錄 3",
+      "file": "chapters/3123.json"
+    },
+    {
+      "number": 3124,
+      "title": "Chương 3124: Cấm chỉ thông hành (1)",
+      "file": "chapters/3124.json"
+    },
+    {
+      "number": 3125,
+      "title": "Chương 3125: Cấm hành 2",
+      "file": "chapters/3125.json"
+    },
+    {
+      "number": 3126,
+      "title": "Chương 3126: Cấm đoán thông hành 3",
+      "file": "chapters/3126.json"
+    },
+    {
+      "number": 3127,
+      "title": "Chương 3127: Cấm hành 4",
+      "file": "chapters/3127.json"
+    },
+    {
+      "number": 3128,
+      "title": "Chương 3128: Ngươi không giết được ta (1)",
+      "file": "chapters/3128.json"
+    },
+    {
+      "number": 3129,
+      "title": "Chương 3129: Ngươi không thể giết ta (2)",
+      "file": "chapters/3129.json"
+    },
+    {
+      "number": 3130,
+      "title": "Chương 3130: Ngươi không giết được ta 3",
+      "file": "chapters/3130.json"
+    },
+    {
+      "number": 3131,
+      "title": "Chương 3131: Ngươi không giết được ta 4",
+      "file": "chapters/3131.json"
+    },
+    {
+      "number": 3132,
+      "title": "Chương 3132: Rơi xuống vực sâu 1",
+      "file": "chapters/3132.json"
+    },
+    {
+      "number": 3133,
+      "title": "Chương 3133: Rơi vào vực sâu (2)",
+      "file": "chapters/3133.json"
+    },
+    {
+      "number": 3134,
+      "title": "Chương 3134: Rơi vào vực sâu (3)",
+      "file": "chapters/3134.json"
+    },
+    {
+      "number": 3135,
+      "title": "Chương 3135: Vùng đất của Leviathan (1)",
+      "file": "chapters/3135.json"
+    },
+    {
+      "number": 3136,
+      "title": "Chương 3136: Vùng đất Leviathan 2",
+      "file": "chapters/3136.json"
+    },
+    {
+      "number": 3137,
+      "title": "Chương 3137: Vùng đất của Leviathan 3",
+      "file": "chapters/3137.json"
+    },
+    {
+      "number": 3138,
+      "title": "Chương 3138: Quân cờ giấu tay 1",
+      "file": "chapters/3138.json"
+    },
+    {
+      "number": 3139,
+      "title": "Chương 3139: Hậu thủ (2)",
+      "file": "chapters/3139.json"
+    },
+    {
+      "number": 3140,
+      "title": "Chương 3140: Hậu thủ 3",
+      "file": "chapters/3140.json"
+    },
+    {
+      "number": 3141,
+      "title": "Chương 3141: Di dân Kraken (1)",
+      "file": "chapters/3141.json"
+    },
+    {
+      "number": 3142,
+      "title": "Chương 3142: Dân di cư Kraken 2",
+      "file": "chapters/3142.json"
+    },
+    {
+      "number": 3143,
+      "title": "Chương 3143: Di dân Kraken (3)",
+      "file": "chapters/3143.json"
+    },
+    {
+      "number": 3144,
+      "title": "Chương 3144: Xứ di tích 1",
+      "file": "chapters/3144.json"
+    },
+    {
+      "number": 3145,
+      "title": "Chương 3145: Vùng đất di tích (2)",
+      "file": "chapters/3145.json"
+    },
+    {
+      "number": 3146,
+      "title": "Chương 3146: Vùng đất di tích 3",
+      "file": "chapters/3146.json"
+    },
+    {
+      "number": 3147,
+      "title": "Chương 3147: Ngọn lửa thánh kiếm 1",
+      "file": "chapters/3147.json"
+    },
+    {
+      "number": 3148,
+      "title": "Chương 3148: Ngọn lửa Thánh kiếm (2)",
+      "file": "chapters/3148.json"
+    },
+    {
+      "number": 3149,
+      "title": "Chương 3149: Ngọn lửa Thánh kiếm 3",
+      "file": "chapters/3149.json"
+    },
+    {
+      "number": 3150,
+      "title": "Chương 3150: Ngọn lửa Thánh kiếm 4",
+      "file": "chapters/3150.json"
+    },
+    {
+      "number": 3151,
+      "title": "Chương 3151: Cây sự sống (1)",
+      "file": "chapters/3151.json"
+    },
+    {
+      "number": 3152,
+      "title": "Chương 3152: Cây Sự Sống (2)",
+      "file": "chapters/3152.json"
+    },
+    {
+      "number": 3153,
+      "title": "Chương 3153: Cây Sự Sống 3",
+      "file": "chapters/3153.json"
+    },
+    {
+      "number": 3154,
+      "title": "Chương 3154: Hỏa Sí Thiên Sứ (1)",
+      "file": "chapters/3154.json"
+    },
+    {
+      "number": 3155,
+      "title": "Chương 3155: Sức mạnh của Xích Thiên Sứ (2)",
+      "file": "chapters/3155.json"
+    },
+    {
+      "number": 3156,
+      "title": "Chương 3156: Dực Thiên Sứ 3",
+      "file": "chapters/3156.json"
+    },
+    {
+      "number": 3157,
+      "title": "Chương 3157: Sự tử đạo của kẻ tín đồ cực đoan 1",
+      "file": "chapters/3157.json"
+    },
+    {
+      "number": 3158,
+      "title": "Chương 3158: Kẻ cuồng tín tuẫn đạo 2",
+      "file": "chapters/3158.json"
+    },
+    {
+      "number": 3159,
+      "title": "Chương 3159: Sự tuẫn đạo của kẻ cuồng tín 3",
+      "file": "chapters/3159.json"
+    },
+    {
+      "number": 3160,
+      "title": "Chương 3160: Lịnh, cứu (1)",
+      "file": "chapters/3160.json"
+    },
+    {
+      "number": 3161,
+      "title": "Chương 3161: Linh, cứu (2)",
+      "file": "chapters/3161.json"
+    },
+    {
+      "number": 3162,
+      "title": "Chương 3162: Linh, cứu 3",
+      "file": "chapters/3162.json"
+    },
+    {
+      "number": 3163,
+      "title": "Chương 3163: Tiên trong tranh (1)",
+      "file": "chapters/3163.json"
+    },
+    {
+      "number": 3164,
+      "title": "Chương 3164: Họa trung tiên 2",
+      "file": "chapters/3164.json"
+    },
+    {
+      "number": 3165,
+      "title": "Chương 3165: Họa trung tiên 3",
+      "file": "chapters/3165.json"
+    },
+    {
+      "number": 3166,
+      "title": "Chương 3166: Họa trung tiên 4",
+      "file": "chapters/3166.json"
+    },
+    {
+      "number": 3167,
+      "title": "Chương 3167: Hoàng hậu quy lai 1",
+      "file": "chapters/3167.json"
+    },
+    {
+      "number": 3168,
+      "title": "Chương 3168: Nữ hoàng trở về 2",
+      "file": "chapters/3168.json"
+    },
+    {
+      "number": 3169,
+      "title": "Chương 3169: Nữ hoàng quy lai 3",
+      "file": "chapters/3169.json"
+    },
+    {
+      "number": 3170,
+      "title": "Chương 3170: Diệt tộc (1)",
+      "file": "chapters/3170.json"
+    },
+    {
+      "number": 3171,
+      "title": "Chương 3171: Diệt tộc (2)",
+      "file": "chapters/3171.json"
+    },
+    {
+      "number": 3172,
+      "title": "Chương 3172: Diệt tộc (3)",
+      "file": "chapters/3172.json"
+    },
+    {
+      "number": 3173,
+      "title": "Chương 3173: Diệt tộc (4)",
+      "file": "chapters/3173.json"
+    },
+    {
+      "number": 3174,
+      "title": "Chương 3174: Diệt tộc (5)",
+      "file": "chapters/3174.json"
+    },
+    {
+      "number": 3175,
+      "title": "Chương 3175: Diệt tộc 6",
+      "file": "chapters/3175.json"
+    },
+    {
+      "number": 3176,
+      "title": "Chương 3176: Đại đại tế ti 1",
+      "file": "chapters/3176.json"
+    },
+    {
+      "number": 3177,
+      "title": "Chương 3177: Đại Tế ty thứ tư (2)",
+      "file": "chapters/3177.json"
+    },
+    {
+      "number": 3178,
+      "title": "Chương 3178: Đại Đại tế ti (3)",
+      "file": "chapters/3178.json"
+    },
+    {
+      "number": 3179,
+      "title": "Chương 3179: Đại Tế Ty Thứ Tư 4",
+      "file": "chapters/3179.json"
+    },
+    {
+      "number": 3180,
+      "title": "Chương 3180: Sức mạnh của Leviathan (1)",
+      "file": "chapters/3180.json"
+    },
+    {
+      "number": 3181,
+      "title": "Chương 3181: Sức mạnh của Leviathan 2",
+      "file": "chapters/3181.json"
     }
   ]
 }
