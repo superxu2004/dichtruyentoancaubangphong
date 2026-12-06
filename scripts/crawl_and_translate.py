@@ -11,6 +11,30 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "scripts"
 META, GLOSSARY, STATE, FLAG = DATA / "book_meta.json", DATA / "glossary.json", DATA / "state.json", ROOT / ".has_more"
 JUNK = re.compile(r"novel543|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|繼續閱讀|继续阅读|請記住本站|最新章節|溫馨提示|免費閱讀|手機閱讀|筆趣閣", re.I)
+MAX_RUN_SEC = 25 * 60
+
+
+def norm_title(num, raw):
+    clean = re.sub(r"^(?:(?:chương|chuong|第)\s*\d+\s*(?:chương|章)?\s*[:：.\-–—]*\s*)+", "", (raw or "").strip(), flags=re.I).strip()
+    return f"Chương {num}: {clean}" if clean else f"Chương {num}"
+
+
+def fix_existing_titles():
+    fixed = 0
+    for p in sorted(CHAPS.glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            num = int(d["number"])
+            new_t = norm_title(num, d.get("title", ""))
+            if d.get("title") != new_t:
+                d["title"] = new_t
+                p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+                fixed += 1
+        except Exception:
+            pass
+    if fixed:
+        print(f"[Sửa tiêu đề] Đã chuẩn hóa lại số thứ tự cho {fixed} chương cũ.")
+    return fixed
 
 
 class StopBatch(Exception):
@@ -177,7 +201,8 @@ class Translator:
         skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
         pool, saw_quota = [], False
         for ki, key in enumerate(keys, 1):
-            c, found = genai.Client(api_key=key), []
+            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=90_000))
+            found = []
             try:
                 for m in c.models.list():
                     n = getattr(m, "name", "") or ""
@@ -202,7 +227,7 @@ class Translator:
                     print(f"  [Test] Key#{ki}:{m_name} lỗi -> {short}")
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         saw_quota = True
-                    elif any(k in msg for k in ("503", "unavailable", "high demand")):
+                    elif any(k in msg for k in ("503", "unavailable", "high demand", "timeout", "timed out")):
                         bak.append(m_name)
             chosen = ok + [m for m in bak if m not in ok][:2]
             for m_name in chosen:
@@ -235,16 +260,16 @@ class Translator:
                         if self.pool:
                             self.idx %= len(self.pool)
                         break
-                    if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded")):
+                    if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timeout", "timed out", "deadline", "disconnected", "connection")):
                         if i < 2:
                             time.sleep(8)
                             continue
                         tried += 1
                         if tried >= len(self.pool):
-                            raise StopBatch(f"Máy chủ quá tải 503 ({short})", False) from e
+                            raise StopBatch(f"Máy chủ quá tải/timeout ({short})", False) from e
                         self.idx = (self.idx + 1) % len(self.pool)
                         _, nk, nm = self.pool[self.idx]
-                        print(f"  [Đổi do 503] {k_lbl}:{m_name} -> {nk}:{nm} | {short}")
+                        print(f"  [Đổi do 503/timeout] {k_lbl}:{m_name} -> {nk}:{nm} | {short}")
                         break
                     if i == 2:
                         raise
@@ -255,6 +280,7 @@ class Translator:
         rules = "\n".join(f"- {r}" for r in self.glos.get("style_rules", []))
         terms = "\n".join(f"- {k} -> {v}" for k, v in self.glos.get("terms", {}).items()) or "(Giữ nhất quán tên Hán Việt)"
         sys_msg = f"Dịch giả tiểu thuyết ({self.glos.get('genre', 'Tiểu thuyết Trung Quốc')}).\n{rules}\n- Chỉ trả về bản dịch tiếng Việt đầy đủ, không tóm tắt.\nTừ điển:\n{terms}"
+        clean_raw_title = re.sub(r"^(?:第\s*\d+\s*章|\d+\s*[.、:：\-])\s*", "", (r_title or "").strip()).strip()
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
@@ -270,12 +296,11 @@ class Translator:
         for idx, ch in enumerate(chunks, 1):
             note = f"[Ngữ cảnh trước:\n{ctx}\n]\n\n" if ctx else ""
             if idx == 1:
-                out = self.ask(f"{note}Dịch sang tiếng Việt. Dòng 1 ghi đúng: TIÊU ĐỀ: Chương {num}: <Tên chương>\nDòng 2 trống, từ dòng 3 là toàn bộ nội dung:\n\nTiêu đề: {r_title}\nNội dung:\n{ch}", sys_msg)
+                out = self.ask(f"{note}Dịch sang tiếng Việt. Dòng 1 ghi đúng: TIÊU ĐỀ: Chương {num}: <Tên chương>\nDòng 2 trống, từ dòng 3 là toàn bộ nội dung:\n\nTên chương gốc: {clean_raw_title}\nNội dung:\n{ch}", sys_msg)
                 lines = out.splitlines()
                 if lines and "TIÊU ĐỀ:" in lines[0].upper():
                     t = re.sub(r"^.*?TIÊU ĐỀ:\s*", "", lines[0], flags=re.I).strip()
-                    if t:
-                        v_title = t
+                    v_title = norm_title(num, t)
                     part = "\n".join(lines[1:]).strip()
                 else:
                     part = out
@@ -289,6 +314,7 @@ class Translator:
 
 
 def main():
+    t0 = time.monotonic()
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=DIR_URL)
     ap.add_argument("--limit", type=int, default=60)
@@ -316,12 +342,15 @@ def main():
         return
 
     CHAPS.mkdir(parents=True, exist_ok=True)
+    fixed = fix_existing_titles()
     keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
     quota_hit, done, pending, rem = False, 0, [], 0
     try:
         tr = Translator(keys, glos)
     except StopBatch as sb:
         print(f"[Tạm dừng] {sb}")
+        if fixed > 0:
+            subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
         return
 
     with Fetcher() as f:
@@ -335,6 +364,9 @@ def main():
         pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
         print(f"Đã dịch: {len(st['processed_urls'])} | Còn lại: {len(pending)}")
         for item in pending[: args.limit]:
+            if done > 0 and time.monotonic() - t0 > MAX_RUN_SEC:
+                print("[Tạm dừng] Đạt ngưỡng 25 phút/lô -> lưu an toàn và chuyển sang lô tiếp.")
+                break
             num = st["next_chapter_num"]
             print(f"--> [{num}/{len(all_ch)}] {item['title']}")
             try:
@@ -356,7 +388,7 @@ def main():
             time.sleep(random.uniform(1.0, 2.0))
         rem = len(all_ch) - len(st["processed_urls"])
 
-    if done > 0:
+    if done > 0 or fixed > 0:
         subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
     elif pending and not quota_hit:
         raise RuntimeError("Không dịch được chương nào trong lượt này.")

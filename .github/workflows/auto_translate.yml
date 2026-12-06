@@ -22,6 +22,7 @@ permissions:
 jobs:
   update-novel:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Tải kho mã nguồn
         uses: actions/checkout@v4
