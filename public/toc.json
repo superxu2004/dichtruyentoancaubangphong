@@ -4,9 +4,9 @@
   "author": "Đang cập nhật",
   "description": "Bản dịch tự động cập nhật hằng ngày từ nguồn https://www.novel543.com/0217319021/dir",
   "has_cover": false,
-  "updated_at": "13:15 06/12/2026",
-  "version_ts": 1796537708,
-  "total_chapters": 2275,
+  "updated_at": "13:27 06/12/2026",
+  "version_ts": 1796538446,
+  "total_chapters": 2335,
   "epub_url": "truyen.epub",
   "chapters": [
     {
@@ -11383,6 +11383,306 @@
       "number": 2275,
       "title": "Chương 2275: Tri thức chính là sức mạnh a",
       "file": "chapters/2275.json"
+    },
+    {
+      "number": 2276,
+      "title": "Chương 2276: Véc-tơ bùng nổ",
+      "file": "chapters/2276.json"
+    },
+    {
+      "number": 2277,
+      "title": "Chương 2277: Đầu không bị chóng mặt sao?",
+      "file": "chapters/2277.json"
+    },
+    {
+      "number": 2278,
+      "title": "Chương 2278: Lưu tinh bạo",
+      "file": "chapters/2278.json"
+    },
+    {
+      "number": 2279,
+      "title": "Chương 2279: Lưu Tinh Bạo (Hạ)",
+      "file": "chapters/2279.json"
+    },
+    {
+      "number": 2280,
+      "title": "Chương 2280: Kết cục đã định",
+      "file": "chapters/2280.json"
+    },
+    {
+      "number": 2281,
+      "title": "Chương 2281: Xem ra, chúng ta đã sai",
+      "file": "chapters/2281.json"
+    },
+    {
+      "number": 2282,
+      "title": "Chương 2282: Toàn bộ năng lực của Trương Dịch",
+      "file": "chapters/2282.json"
+    },
+    {
+      "number": 2283,
+      "title": "Chương 2283: Bản nguyên cấp kỵ sĩ",
+      "file": "chapters/2283.json"
+    },
+    {
+      "number": 2284,
+      "title": "Chương 2284: Con đường Omega (1)",
+      "file": "chapters/2284.json"
+    },
+    {
+      "number": 2285,
+      "title": "Chương 2285: Con đường Omega 2",
+      "file": "chapters/2285.json"
+    },
+    {
+      "number": 2286,
+      "title": "Chương 2286: Con đường Ô Mễ Gia 3",
+      "file": "chapters/2286.json"
+    },
+    {
+      "number": 2287,
+      "title": "Chương 2287: Thu phong quét lá vàng (1)",
+      "file": "chapters/2287.json"
+    },
+    {
+      "number": 2288,
+      "title": "Chương 2288: Gió thu càn quét lá khô 2",
+      "file": "chapters/2288.json"
+    },
+    {
+      "number": 2289,
+      "title": "Chương 2289: Thu phong tảo lạc diệp 3",
+      "file": "chapters/2289.json"
+    },
+    {
+      "number": 2290,
+      "title": "Chương 2290: Đánh cắp thiên hỏa 1",
+      "file": "chapters/2290.json"
+    },
+    {
+      "number": 2291,
+      "title": "Chương 2291: Trộm Thiên Hỏa 2",
+      "file": "chapters/2291.json"
+    },
+    {
+      "number": 2292,
+      "title": "Chương 2292: Cướp Thiên Hỏa 3",
+      "file": "chapters/2292.json"
+    },
+    {
+      "number": 2293,
+      "title": "Chương 2293: Giá trị của sinh mệnh (1)",
+      "file": "chapters/2293.json"
+    },
+    {
+      "number": 2294,
+      "title": "Chương 2294: Giá trị của sinh mệnh (2)",
+      "file": "chapters/2294.json"
+    },
+    {
+      "number": 2295,
+      "title": "Chương 2295: Giá trị của sinh mệnh (3)",
+      "file": "chapters/2295.json"
+    },
+    {
+      "number": 2296,
+      "title": "Chương 2296: Nguyệt băng 1",
+      "file": "chapters/2296.json"
+    },
+    {
+      "number": 2297,
+      "title": "Chương 2297: Nguyệt Băng 2",
+      "file": "chapters/2297.json"
+    },
+    {
+      "number": 2298,
+      "title": "Chương 2298: Nguyệt Băng 3",
+      "file": "chapters/2298.json"
+    },
+    {
+      "number": 2299,
+      "title": "Chương 2299: Dương uy quốc ta 1",
+      "file": "chapters/2299.json"
+    },
+    {
+      "number": 2300,
+      "title": "Chương 2300: Dương uy nước ta (2)",
+      "file": "chapters/2300.json"
+    },
+    {
+      "number": 2301,
+      "title": "Chương 2301: Giương oai nước ta (3)",
+      "file": "chapters/2301.json"
+    },
+    {
+      "number": 2302,
+      "title": "Chương 2302: Càn Khôn Đại Na Di (1)",
+      "file": "chapters/2302.json"
+    },
+    {
+      "number": 2303,
+      "title": "Chương 2303: Càn Khôn Đại Na Di (2)",
+      "file": "chapters/2303.json"
+    },
+    {
+      "number": 2304,
+      "title": "Chương 2304: Càn Khôn Đại Na Di (3)",
+      "file": "chapters/2304.json"
+    },
+    {
+      "number": 2305,
+      "title": "Chương 2305: Thiên hải nhất thể hóa (1)",
+      "file": "chapters/2305.json"
+    },
+    {
+      "number": 2306,
+      "title": "Chương 2306: Thiên hải nhất thể hóa (2)",
+      "file": "chapters/2306.json"
+    },
+    {
+      "number": 2307,
+      "title": "Chương 2307: Thiên Hải Nhất Thể Hóa (3)",
+      "file": "chapters/2307.json"
+    },
+    {
+      "number": 2308,
+      "title": "Chương 2308: Mảnh vỡ mặt trăng (1)",
+      "file": "chapters/2308.json"
+    },
+    {
+      "number": 2309,
+      "title": "Chương 2309: Mảnh vỡ mặt trăng (2)",
+      "file": "chapters/2309.json"
+    },
+    {
+      "number": 2310,
+      "title": "Chương 2310: Mảnh vỡ mặt trăng (3)",
+      "file": "chapters/2310.json"
+    },
+    {
+      "number": 2311,
+      "title": "Chương 2311: Sắp sửa sụp đổ (1)",
+      "file": "chapters/2311.json"
+    },
+    {
+      "number": 2312,
+      "title": "Chương 2312: Sụp đổ cận kề (2)",
+      "file": "chapters/2312.json"
+    },
+    {
+      "number": 2313,
+      "title": "Chương 2313: Sụp đổ đến nơi (3)",
+      "file": "chapters/2313.json"
+    },
+    {
+      "number": 2314,
+      "title": "Chương 2314: Di dân tinh tế (1)",
+      "file": "chapters/2314.json"
+    },
+    {
+      "number": 2315,
+      "title": "Chương 2315: Di dân tinh tế (2)",
+      "file": "chapters/2315.json"
+    },
+    {
+      "number": 2316,
+      "title": "Chương 2316: Người Nguyệt (1)",
+      "file": "chapters/2316.json"
+    },
+    {
+      "number": 2317,
+      "title": "Chương 2317: Người trên mặt trăng (2)",
+      "file": "chapters/2317.json"
+    },
+    {
+      "number": 2318,
+      "title": "Chương 2318: Người Mặt Trăng (3)",
+      "file": "chapters/2318.json"
+    },
+    {
+      "number": 2319,
+      "title": "Chương 2319: Kế hoạch đăng nguyệt (1)",
+      "file": "chapters/2319.json"
+    },
+    {
+      "number": 2320,
+      "title": "Chương 2320: Kế hoạch đăng nguyệt (2)",
+      "file": "chapters/2320.json"
+    },
+    {
+      "number": 2321,
+      "title": "Chương 2321: Kế hoạch đổ bộ mặt trăng (3)",
+      "file": "chapters/2321.json"
+    },
+    {
+      "number": 2322,
+      "title": "Chương 2322: Bôn nguyệt (1)",
+      "file": "chapters/2322.json"
+    },
+    {
+      "number": 2323,
+      "title": "Chương 2323: Bôn Nguyệt (2)",
+      "file": "chapters/2323.json"
+    },
+    {
+      "number": 2324,
+      "title": "Chương 2324: Bôn nguyệt (3)",
+      "file": "chapters/2324.json"
+    },
+    {
+      "number": 2325,
+      "title": "Chương 2325: Trên mặt trăng (1)",
+      "file": "chapters/2325.json"
+    },
+    {
+      "number": 2326,
+      "title": "Chương 2326: Trên mặt trăng (2)",
+      "file": "chapters/2326.json"
+    },
+    {
+      "number": 2327,
+      "title": "Chương 2327: Trên mặt trăng (3)",
+      "file": "chapters/2327.json"
+    },
+    {
+      "number": 2328,
+      "title": "Chương 2328: Quân đoàn người mặt trăng (1)",
+      "file": "chapters/2328.json"
+    },
+    {
+      "number": 2329,
+      "title": "Chương 2329: Quân đoàn người mặt trăng (2)",
+      "file": "chapters/2329.json"
+    },
+    {
+      "number": 2330,
+      "title": "Chương 2330: Quân đoàn người Mặt Trăng (3)",
+      "file": "chapters/2330.json"
+    },
+    {
+      "number": 2331,
+      "title": "Chương 2331: Đế quốc Ám Nguyệt (1)",
+      "file": "chapters/2331.json"
+    },
+    {
+      "number": 2332,
+      "title": "Chương 2332: Đế quốc Ám Nguyệt (2)",
+      "file": "chapters/2332.json"
+    },
+    {
+      "number": 2333,
+      "title": "Chương 2333: Đế quốc Huyết Nguyệt (3)",
+      "file": "chapters/2333.json"
+    },
+    {
+      "number": 2334,
+      "title": "Chương 2334: Nữ tu sĩ Nguyệt Đen và Hỏa chủng (1)",
+      "file": "chapters/2334.json"
+    },
+    {
+      "number": 2335,
+      "title": "Chương 2335: Nữ Tế Sư Hắc Nguyệt và Hỏa Chủng (2)",
+      "file": "chapters/2335.json"
     }
   ]
 }
