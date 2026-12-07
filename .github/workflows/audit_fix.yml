@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Chế độ chạy (audit = quét lỗi ra báo cáo | apply = sửa toàn bộ & xuất Web/EPUB)'
+        description: 'Chế độ chạy (audit = quét lỗi ra báo cáo | apply = sửa toàn bộ & xuất Web)'
         required: true
         default: 'audit'
         type: choice
@@ -12,8 +12,13 @@ on:
           - audit
           - apply
 
+concurrency:
+  group: novel543-audit-fix
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  actions: write
 
 jobs:
   audit-or-fix:
@@ -35,30 +40,11 @@ jobs:
       - name: Chạy kiểm tra / sửa lỗi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ "${{ github.event.inputs.mode }}" = "apply" ]; then
-            if [ ! -f /usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf ]; then
-              sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
-            fi
-          fi
-          python scripts/audit_and_fix.py --mode "${{ github.event.inputs.mode }}"
-
-      - name: Đăng EPUB lên GitHub Releases (khi apply)
-        if: github.event.inputs.mode == 'apply'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -f public/truyen.epub ]; then
-            if ! gh release view latest >/dev/null 2>&1; then
-              gh release create latest public/truyen.epub --title "EPUB mới nhất" --notes "Bản đã chuẩn hóa"
-            else
-              gh release upload latest public/truyen.epub --clobber
-            fi
-            rm -f public/truyen.epub
-          fi
+        run: python scripts/audit_and_fix.py --mode "${{ github.event.inputs.mode }}"
 
       - name: Lưu báo cáo hoặc bản đã sửa lên GitHub
         run: |
+          rm -f public/truyen.epub
           git config --global user.name "Novel Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add -A data/ public/
@@ -66,4 +52,14 @@ jobs:
             git commit -m "Audit/fix novel chapters (${{ github.event.inputs.mode }})"
             git pull --rebase --autostash origin main
             git push origin main
+          fi
+
+      - name: Tự động gọi lượt apply kế tiếp nếu còn chữ Hán sót
+        if: success() && github.event.inputs.mode == 'apply'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f .has_more_hanzi ]; then
+            sleep 20
+            gh workflow run audit_fix.yml -f mode=apply
           fi

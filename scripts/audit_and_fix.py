@@ -6,14 +6,14 @@ from google.genai import types
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "scripts"
-GLOSSARY, REPORT = DATA / "glossary.json", DATA / "audit_report.json"
+GLOSSARY, REPORT, MORE_FLAG = DATA / "glossary.json", DATA / "audit_report.json", ROOT / ".has_more_hanzi"
 
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
 UP = "A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴÝỶỸ"
 LO = "a-zàáâãèéêìíòóôõùúăđĩũơưạảấầẩẫậắằẳẵặẹẻẽềềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵýỷỹ"
 PROPER_RE = re.compile(rf"\b[{UP}][{LO}]+(?:\s+[{UP}][{LO}]+){{1,3}}\b")
 PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
-MAX_APPLY_SEC = 23 * 60
+MAX_APPLY_SEC = 22 * 60
 
 STOP_FIRST = {
     "Nhưng", "Khi", "Thấy", "Còn", "Lúc", "Trong", "Tại", "Sau", "Bởi", "Tuy", "Thế",
@@ -114,15 +114,27 @@ def pick_best_casing(names):
 
 
 class AIPool:
-    def __init__(self, keys):
+    def __init__(self, keys, prefer_fast=False):
+        self.prefer_fast = prefer_fast
         self.pool = self._build_pool(keys)
         self.idx = 0
+
+    def _make_cfg(self, temp=0.1, json_mode=True, no_think=False, max_tokens=None):
+        kw = {"temperature": temp}
+        if json_mode:
+            kw["response_mime_type"] = "application/json"
+        if max_tokens:
+            kw["max_output_tokens"] = max_tokens
+        tc = getattr(types, "ThinkingConfig", None)
+        if no_think and tc is not None:
+            kw["thinking_config"] = tc(thinking_budget=0)
+        return types.GenerateContentConfig(**kw)
 
     def _build_pool(self, keys):
         skip = ("embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio", "robotics", "computer-use", "deep-research", "gemma", "vision", "live")
         pool = []
         for ki, key in enumerate(keys, 1):
-            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
+            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=90_000))
             found = []
             try:
                 for m in c.models.list():
@@ -132,33 +144,67 @@ class AIPool:
                         found.append(n)
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
-            rank = lambda x: 0 if "pro" in x.lower() else 1 if ("3.8-flash" in x.lower() or "3.6-flash" in x.lower() or "3.5-flash" in x.lower()) else 2 if ("flash" in x.lower() and "lite" not in x.lower()) else 3 if "lite" in x.lower() else 4
-            cands = list(dict.fromkeys(sorted(found, key=rank) + ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-flash-latest"]))[:8]
+
+            if self.prefer_fast:
+                rank = lambda x: (
+                    0 if "lite" in x.lower()
+                    else 1 if ("3.8-flash" in x.lower() or "3.6-flash" in x.lower() or "3.5-flash" in x.lower())
+                    else 2 if "flash" in x.lower()
+                    else 3 if "pro" in x.lower()
+                    else 4
+                )
+            else:
+                rank = lambda x: (
+                    0 if "pro" in x.lower()
+                    else 1 if ("lite" not in x.lower() and ("3.8-flash" in x.lower() or "3.6-flash" in x.lower() or "3.5-flash" in x.lower()))
+                    else 2 if ("lite" not in x.lower() and "flash" in x.lower())
+                    else 3 if "lite" in x.lower()
+                    else 4
+                )
+
+            cands = list(dict.fromkeys(sorted(found, key=rank) + ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest"]))[:8]
             ok, bak = [], []
             for m_name in cands:
-                try:
-                    r = c.models.generate_content(model=m_name, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
-                    if r and (r.text or "").strip():
-                        ok.append(m_name)
-                        if len(ok) >= 4:
+                use_no_think = False
+                passed = False
+                for try_nt in (True, False):
+                    try:
+                        r = c.models.generate_content(
+                            model=m_name,
+                            contents="OK",
+                            config=self._make_cfg(json_mode=False, no_think=try_nt, max_tokens=5),
+                        )
+                        if r and (r.text or "").strip():
+                            use_no_think = try_nt
+                            passed = True
                             break
-                except Exception as e:
-                    short = str(e).replace("\n", " ")[:120]
-                    if any(k in short.lower() for k in ("503", "unavailable", "high demand", "timeout")):
-                        bak.append(m_name)
-            for m_name in (ok + [m for m in bak if m not in ok][:2]):
-                pool.append((c, f"Key#{ki}", m_name))
+                    except Exception as e:
+                        short = str(e).replace("\n", " ")[:120]
+                        low = short.lower()
+                        if try_nt and any(k in low for k in ("thinking", "budget", "invalid_argument", "400")):
+                            continue
+                        if any(k in low for k in ("503", "unavailable", "high demand", "timeout")):
+                            bak.append((m_name, False))
+                        break
+                if passed:
+                    ok.append((m_name, use_no_think))
+                    if len(ok) >= 4:
+                        break
+            seen_m = {m for m, _ in ok}
+            for m_name, nt in (ok + [(m, n) for m, n in bak if m not in seen_m][:2]):
+                pool.append((c, f"Key#{ki}", m_name, nt))
+
         if pool:
-            print("[AI Pool] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
+            print("[AI Pool] Sẵn sàng:", ", ".join(f"{k}:{m}{'(nhanh)' if nt else ''}" for _, k, m, nt in pool))
         else:
             print("[Cảnh báo] Không có model Gemini nào khả dụng lúc này.")
         return pool
 
     def ask_json(self, prompt, temp=0.1):
-        cfg = types.GenerateContentConfig(temperature=temp, response_mime_type="application/json")
         tried = 0
         while self.pool:
-            c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
+            c, k_lbl, m_name, nt = self.pool[self.idx % len(self.pool)]
+            cfg = self._make_cfg(temp=temp, json_mode=True, no_think=nt)
             for i in range(1, 3):
                 try:
                     r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
@@ -168,7 +214,7 @@ class AIPool:
                     msg = short.lower()
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         if i == 1 and "day" not in msg and "limit: 0" not in msg:
-                            time.sleep(10)
+                            time.sleep(12)
                             continue
                         print(f"  [Hết quota] Bỏ {k_lbl}:{m_name}")
                         self.pool.pop(self.idx % len(self.pool))
@@ -177,7 +223,7 @@ class AIPool:
                         break
                     if any(k in msg for k in ("503", "500", "502", "504", "unavailable", "high demand", "overloaded", "timeout", "timed out", "deadline", "connection")):
                         if i < 2:
-                            time.sleep(5)
+                            time.sleep(15)
                             continue
                         tried += 1
                         if tried >= len(self.pool):
@@ -238,7 +284,7 @@ def run_audit(chapters):
     print(f"[Audit] Phát hiện {len(hanzi_titles)} tiêu đề sót chữ Hán và {hanzi_content_paras} đoạn nội dung sót chữ Hán (ở {hanzi_content_chaps} chương).")
 
     keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
-    ai = AIPool(keys)
+    ai = AIPool(keys, prefer_fast=False)
 
     title_fixes = {}
     if ai.pool:
@@ -277,7 +323,7 @@ def run_audit(chapters):
                 break
             except Exception as e:
                 print(f"  [Cảnh báo] Bỏ qua lô tiêu đề {batch[0][0]}-{batch[-1][0]}: {str(e)[:120]}")
-            time.sleep(0.6)
+            time.sleep(0.5)
 
     reps, notes = {}, {}
     for k, hits in known_hits.items():
@@ -316,7 +362,7 @@ def run_audit(chapters):
                 break
             except Exception as e:
                 print(f"  [Cảnh báo] Lỗi lô thuật ngữ: {str(e)[:120]}")
-            time.sleep(0.6)
+            time.sleep(0.5)
 
     report_data = {
         "total_chapters_scanned": len(chapters),
@@ -339,7 +385,6 @@ def fix_remaining_hanzi(chapters, glos, t0):
 
     hanzi_t_nums = [num for num, _, d in chapters if CJK_RE.search(d.get("title", ""))]
 
-    # Tách riêng từng CÂU có chứa chữ Hán để giảm dung lượng gửi/nhận xuống 5-10 lần, chống lỗi 504
     chap_splits = {}
     dirty_items = []
     dirty_para_count = 0
@@ -363,17 +408,16 @@ def fix_remaining_hanzi(chapters, glos, t0):
 
     if not hanzi_t_nums and not dirty_items:
         print("[Hanzi] Không còn chữ Hán sót trong kho chương.")
-        return 0, 0
+        return 0, 0, 0, False
 
-    print(f"[Hanzi] Còn {len(hanzi_t_nums)} tiêu đề và {len(dirty_items)} câu dính chữ Hán (trong {dirty_para_count} đoạn) -> bắt đầu dịch nhanh...")
-    ai = AIPool(keys)
+    print(f"[Hanzi] Còn {len(hanzi_t_nums)} tiêu đề và {len(dirty_items)} câu dính chữ Hán (trong {dirty_para_count} đoạn) -> bắt đầu dịch tốc độ cao...")
+    ai = AIPool(keys, prefer_fast=True)
     if not ai.pool:
-        return 0, 0
+        return 0, 0, len(dirty_items), True
 
     terms_hint = ", ".join(f"{k}={v}" for k, v in list(glos.get("terms", {}).items())[-120:]) or "張奕=Trương Dịch, 創世紀=Sáng Thế Kỷ"
-    t_fixed, s_fixed = 0, 0
+    t_fixed, s_fixed, quota_hit = 0, 0, False
 
-    # 1. Dịch sạch tiêu đề dính chữ Hán
     for i in range(0, len(hanzi_t_nums), 20):
         if time.monotonic() - t0 > MAX_APPLY_SEC:
             break
@@ -397,16 +441,16 @@ def fix_remaining_hanzi(chapters, glos, t0):
                     t_fixed += 1
         except QuotaExhausted as qe:
             print(f"[Hanzi] Dừng do hết quota: {qe}")
-            return t_fixed, s_fixed
+            return t_fixed, s_fixed, len(dirty_items), True
         except Exception as e:
             print(f"[Hanzi] Bỏ qua lô tiêu đề: {str(e)[:120]}")
-        time.sleep(0.4)
+        time.sleep(0.3)
 
-    # 2. Gom lô động theo độ dài (tối đa 2.500 ký tự hoặc 25 câu/lần gọi -> chạy siêu nhanh, không dính 504)
+    # Gộp lô lớn hơn (tối đa 45 câu hoặc 4.500 ký tự) để giảm nửa số lượt gọi API
     batches, cur_b, cur_len = [], [], 0
     for item in dirty_items:
         seg_len = len(item[3].strip())
-        if cur_b and (len(cur_b) >= 25 or cur_len + seg_len > 2500):
+        if cur_b and (len(cur_b) >= 45 or cur_len + seg_len > 4500):
             batches.append(cur_b)
             cur_b, cur_len = [item], seg_len
         else:
@@ -415,17 +459,17 @@ def fix_remaining_hanzi(chapters, glos, t0):
     if cur_b:
         batches.append(cur_b)
 
-    print(f"[Hanzi] Đã chia gọn thành {len(batches)} lô nhỏ (tối đa 2.500 ký tự/lô).")
+    print(f"[Hanzi] Đã gom thành {len(batches)} lô (tối đa 45 câu / 4.500 ký tự mỗi lô).")
     touched_chaps = set()
     consec_timeouts = 0
 
     for bi, batch in enumerate(batches, 1):
         if time.monotonic() - t0 > MAX_APPLY_SEC:
-            print(f"[Hanzi] Đạt ngưỡng 23 phút tại lô {bi}/{len(batches)} -> lưu an toàn tiến độ.")
+            print(f"[Hanzi] Đạt ngưỡng 22 phút tại lô {bi}/{len(batches)} -> lưu an toàn và chuyển lô tiếp.")
             break
         payload = {f"{num}_{pi}_{si}": seg.strip() for num, pi, si, seg in batch}
         prompt = (
-            "Dịch TOÀN BỘ chữ Trung Quốc (chữ Hán) còn sót trong các câu tiếng Việt sau sang tiếng Việt tự nhiên, giữ nguyên phần tiếng Việt xung quanh. Không được để sót bất kỳ chữ Hán nào.\n"
+            "Dịch TOÀN BỘ chữ Trung Quốc (chữ Hán) còn sót trong các câu tiếng Việt sau sang tiếng Việt tự nhiên, giữ nguyên phần tiếng Việt xung quanh. Không để sót bất kỳ chữ Hán nào.\n"
             f"Từ điển: {terms_hint}\n"
             "Trả về DUY NHẤT JSON với đúng các khóa đã cho:\n"
             + json.dumps(payload, ensure_ascii=False)
@@ -444,20 +488,22 @@ def fix_remaining_hanzi(chapters, glos, t0):
                         chap_splits[num][1][pi][si] = lead_ws + fixed.strip() + trail_ws
                         touched_chaps.add(num)
                         s_fixed += 1
-            if bi % 20 == 0:
+            if bi % 10 == 0 or bi == len(batches):
                 print(f"  [Tiến độ] Lô {bi}/{len(batches)} | Đã dịch sạch {s_fixed}/{len(dirty_items)} câu.")
         except QuotaExhausted as qe:
             print(f"[Hanzi] Dừng tại lô {bi}/{len(batches)} do hết quota ngày: {qe}")
+            quota_hit = True
             break
         except BatchTimeout as bt:
             consec_timeouts += 1
-            print(f"  [Timeout lô {bi}/{len(batches)}] Bỏ qua lô này ({consec_timeouts}/5): {bt}")
-            if consec_timeouts >= 5:
-                print("[Hanzi] Quá tải liên tiếp 5 lô -> lưu an toàn tiến độ.")
+            print(f"  [Quá tải 503 lô {bi}/{len(batches)}] Nghỉ 20 giây chờ server hạ tải ({consec_timeouts}/8): {bt}")
+            if consec_timeouts >= 8:
+                print("[Hanzi] Server quá tải kéo dài 8 lô liên tiếp -> lưu an toàn tiến độ.")
                 break
+            time.sleep(20)
         except Exception as e:
             print(f"  [Cảnh báo lô {bi}/{len(batches)}] Bỏ qua: {str(e)[:120]}")
-        time.sleep(0.35)
+        time.sleep(0.3)
 
     for num in touched_chaps:
         paras, p_sents = chap_splits[num]
@@ -468,7 +514,7 @@ def fix_remaining_hanzi(chapters, glos, t0):
 
     rem_s = len(dirty_items) - s_fixed
     print(f"[Hanzi] Xong lượt này: đã dịch sạch {t_fixed} tiêu đề và {s_fixed}/{len(dirty_items)} câu (còn lại khoảng {rem_s} câu).")
-    return t_fixed, s_fixed
+    return t_fixed, s_fixed, rem_s, quota_hit
 
 
 def run_apply(chapters):
@@ -500,7 +546,7 @@ def run_apply(chapters):
             d["title"], d["content"] = nt, nc
             text_changed_files += 1
 
-    fix_remaining_hanzi(chapters, glos, t0)
+    t_fixed, s_fixed, rem_s, quota_hit = fix_remaining_hanzi(chapters, glos, t0)
 
     if pat:
         for _, _, d in chapters:
@@ -548,10 +594,16 @@ def run_apply(chapters):
     print(f"[Apply] Hoàn tất! Đã sửa từ vựng ở {text_changed_files} chương, chuẩn hóa tiêu đề ở {title_fixed_count} chương.")
     subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
 
+    if rem_s > 0 and (t_fixed + s_fixed) > 0 and not quota_hit:
+        MORE_FLAG.write_text(str(rem_s), encoding="utf-8")
+        print(f"[Tự nối tiếp] Còn {rem_s} câu chưa sạch -> tự động gọi lượt apply kế tiếp.")
+
 
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
+    if MORE_FLAG.exists():
+        MORE_FLAG.unlink()
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["audit", "apply"], required=True)
     args = ap.parse_args()
