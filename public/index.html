@@ -19,11 +19,13 @@
     .btn.pri { background:var(--pri); color:#fff; border-color:var(--pri); }
     .btn.pri:hover:not(:disabled) { opacity:.9; background:var(--pri); }
     .wrap { max-width:1100px; margin:0 auto; padding:18px 14px 48px; }
-    .hero { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:16px; }
+    .hero { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
     .hero h1 { margin:0 0 8px; font-size:22px; }
     .meta { color:var(--mut); font-size:14px; margin-bottom:12px; }
     .acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .status { font-size:13px; color:var(--mut); margin-top:8px; min-height:18px; }
+    .sec-latest { padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--bd); }
+    .sec-title { margin:0 0 10px; font-size:15px; font-weight:700; color:var(--pri); display:flex; align-items:center; gap:6px; }
     .bar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
     .inp { flex:1; min-width:180px; padding:8px 12px; border-radius:7px; border:1px solid var(--bd); background:var(--card); color:var(--txt); font-size:15px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:8px; }
@@ -62,6 +64,12 @@
         <div class="status" id="upStatus"></div>
       </div>
 
+      <div id="latestSec" class="sec-latest hide">
+        <div class="sec-title">20 chương mới nhất</div>
+        <div class="grid" id="latestGrid"></div>
+      </div>
+
+      <div class="sec-title">Danh sách chương</div>
       <div class="bar">
         <input class="inp" id="q" type="search" placeholder="Tìm số chương hoặc tên chương...">
         <button class="btn" id="bSort">Mới nhất ↓</button>
@@ -111,6 +119,15 @@
     };
     applyPrefs();
 
+    function renderLatest() {
+      const last = Number(localStorage.getItem('lastChap') || 0);
+      const latest = chaps.slice(-20).reverse();
+      $('latestSec').classList.toggle('hide', latest.length === 0);
+      $('latestGrid').innerHTML = latest.map(c =>
+        `<a class="item${c.number === last ? ' cur' : ''}" href="#${c.number}" title="${esc(c.title)}">${esc(c.title)}</a>`
+      ).join('');
+    }
+
     function renderGrid() {
       const kw = $('q').value.trim().toLowerCase();
       const last = Number(localStorage.getItem('lastChap') || 0);
@@ -136,6 +153,7 @@
       $('home').classList.remove('hide');
       document.title = toc.title || 'Đọc Truyện';
       updateResumeBtn();
+      renderLatest();
       renderGrid();
     }
 
@@ -220,7 +238,9 @@
         const r = await fetch('toc.json?t=' + Date.now());
         if (!r.ok) throw new Error('HTTP ' + r.status);
         toc = await r.json();
-        chaps = (toc.chapters || []).map(c => ({ number: Number(c.number ?? c.num), title: c.title || `Chương ${c.number ?? c.num}` }));
+        chaps = (toc.chapters || [])
+          .map(c => ({ number: Number(c.number ?? c.num), title: c.title || `Chương ${c.number ?? c.num}` }))
+          .sort((a, b) => a.number - b.number);
         $('brand').textContent = toc.title || 'Đọc Truyện';
         $('bookTitle').textContent = toc.title || 'Đọc Truyện';
         $('bookMeta').textContent = `Tổng số: ${chaps.length} chương` + (toc.updated_at ? ` • Cập nhật: ${toc.updated_at}` : '');
