@@ -10,6 +10,10 @@ on:
         description: 'Số chương dịch mỗi lô (mặc định 60)'
         required: false
         default: '60'
+      retranslate:
+        description: 'Dịch lại chương lỗi (VD: 3310-3314 hoặc 3312). Để trống để cào chương mới'
+        required: false
+        default: ''
 
 concurrency:
   group: novel543-auto-update
@@ -38,36 +42,30 @@ jobs:
 
       - name: Check new chapters
         id: check
-        run: python scripts/crawl_and_translate.py --check-only
+        run: |
+          if [ -n "${{ github.event.inputs.retranslate }}" ]; then
+            echo "has_new=true" >> "$GITHUB_OUTPUT"
+            echo "Chế độ dịch lại chương: ${{ github.event.inputs.retranslate }}"
+          else
+            python scripts/crawl_and_translate.py --check-only
+          fi
 
       - name: Translate and build
         if: steps.check.outputs.has_new == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ ! -f /usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
-          fi
-          LIMIT="${{ github.event.inputs.limit || '60' }}"
-          python scripts/crawl_and_translate.py --limit "$LIMIT"
-
-      - name: Đăng EPUB lên GitHub Releases
-        if: steps.check.outputs.has_new == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -f public/truyen.epub ]; then
-            if ! gh release view latest >/dev/null 2>&1; then
-              gh release create latest public/truyen.epub --title "EPUB mới nhất" --notes "Tự động cập nhật"
-            else
-              gh release upload latest public/truyen.epub --clobber
-            fi
-            rm -f public/truyen.epub
+          if [ -n "${{ github.event.inputs.retranslate }}" ]; then
+            python scripts/crawl_and_translate.py --retranslate "${{ github.event.inputs.retranslate }}"
+          else
+            LIMIT="${{ github.event.inputs.limit || '60' }}"
+            python scripts/crawl_and_translate.py --limit "$LIMIT"
           fi
 
       - name: Đẩy bản dịch mới lên GitHub
         if: steps.check.outputs.has_new == 'true'
         run: |
+          rm -f public/truyen.epub
           git config --global user.name "Novel Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add -A data/ public/
@@ -78,7 +76,7 @@ jobs:
           fi
 
       - name: Tự động gọi lô kế tiếp nếu chưa hết chương cũ
-        if: success() && steps.check.outputs.has_new == 'true'
+        if: success() && steps.check.outputs.has_new == 'true' && github.event.inputs.retranslate == ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
