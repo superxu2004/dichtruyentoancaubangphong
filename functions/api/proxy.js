@@ -1,8 +1,9 @@
 const ALLOWED_HOSTS = new Set([
-  'www.novels.com.tw',
-  'novels.com.tw',
   'www.novel543.com',
   'novel543.com',
+  'm.xsw.tw',
+  'www.xsw.tw',
+  'xsw.tw',
 ]);
 
 export async function onRequestGet(context) {
@@ -24,13 +25,17 @@ export async function onRequestGet(context) {
   }
 
   const ref = reqUrl.searchParams.get('ref') || `${parsed.origin}/`;
+  const isMobile = parsed.hostname.startsWith('m.');
+  const ua = isMobile
+    ? 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
+    : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
   try {
     const res = await fetch(parsed.toString(), {
       method: 'GET',
       redirect: 'follow',
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'User-Agent': ua,
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
         'Accept-Language': 'zh-TW,zh;q=0.9,vi;q=0.8,en;q=0.7',
         'Referer': ref,
