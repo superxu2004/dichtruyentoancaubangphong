@@ -1,10 +1,12 @@
 import argparse, json, os, random, re, subprocess, sys, time
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, urljoin, urlparse
 from bs4 import BeautifulSoup
 from curl_cffi import requests as cffi_requests
 from google import genai
 from google.genai import types
+
+PROXY_ENDPOINT = os.getenv("CF_PROXY_URL", "https://dichtruyentoancaubangphong.pages.dev/api/proxy")
 
 SOURCES = [
     {
@@ -193,6 +195,7 @@ class StopBatch(Exception):
 class Fetcher:
     def __init__(self):
         self.s = cffi_requests.Session(impersonate="chrome")
+        self.proxy_hosts = set()
 
     def __enter__(self):
         return self
@@ -200,29 +203,74 @@ class Fetcher:
     def __exit__(self, *a):
         self.s.close()
 
+    def _check_html(self, r):
+        ct = (r.headers.get("content-type") or "").lower()
+        if "charset=" not in ct:
+            r.encoding = "utf-8"
+        txt = r.text
+        if any(k in txt for k in ("Just a moment...", "Checking your browser", "Enable JavaScript and cookies")):
+            raise RuntimeError("Cloudflare Challenge")
+        return txt
+
+    def _get_via_proxy(self, url, ref):
+        if not PROXY_ENDPOINT:
+            raise RuntimeError("Chưa cấu hình PROXY_ENDPOINT")
+        p_url = f"{PROXY_ENDPOINT}?url={quote(url, safe='')}&ref={quote(ref, safe='')}"
+        for i in range(1, 3):
+            try:
+                r = self.s.get(p_url, timeout=30)
+                if r.status_code in (403, 404):
+                    up = r.headers.get("X-Upstream-Status", "")
+                    tag = f"nguồn trả {up}" if up else "chưa deploy /api/proxy"
+                    raise RuntimeError(f"Proxy HTTP {r.status_code} ({tag})")
+                r.raise_for_status()
+                return self._check_html(r)
+            except Exception:
+                if i == 2:
+                    raise
+                time.sleep(2.0)
+
     def get(self, url, ref=None):
+        p = urlparse(url)
+        host = p.netloc
         if not ref:
-            p = urlparse(url)
-            ref = f"{p.scheme}://{p.netloc}/"
+            ref = f"{p.scheme}://{host}/"
+
+        if host in self.proxy_hosts:
+            return self._get_via_proxy(url, ref)
+
         hdrs = {
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
             "Referer": ref,
         }
-        for i in range(1, 4):
+        direct_err = None
+        for i in range(1, 3):
             try:
                 r = self.s.get(url, headers=hdrs, timeout=25)
-                if r.status_code == 403:
-                    raise RuntimeError("HTTP 403")
+                if r.status_code in (403, 404):
+                    direct_err = RuntimeError(f"HTTP {r.status_code}")
+                    break
                 r.raise_for_status()
-                r.encoding = r.encoding or "utf-8"
-                if any(k in r.text for k in ("Just a moment...", "Checking your browser", "Enable JavaScript and cookies")):
-                    raise RuntimeError("Cloudflare Challenge")
-                return r.text
-            except Exception:
-                if i == 3:
-                    raise
-                time.sleep(i * 2.5 + random.uniform(0.4, 1.2))
+                return self._check_html(r)
+            except Exception as e:
+                direct_err = e
+                if "Cloudflare Challenge" in str(e):
+                    break
+                if i < 2:
+                    time.sleep(i * 2.0 + random.uniform(0.4, 1.0))
+
+        # Tự động chuyển qua cầu nối Cloudflare Pages khi IP GitHub bị chặn hoặc lỗi
+        if PROXY_ENDPOINT:
+            try:
+                print(f"    [Cầu nối] Truy cập trực tiếp {host} lỗi ({direct_err}) -> thử qua Cloudflare Proxy...")
+                txt = self._get_via_proxy(url, ref)
+                self.proxy_hosts.add(host)
+                print(f"    [Cầu nối] Thành công! Chuyển toàn bộ lượt tải {host} sang Cloudflare Proxy.")
+                return txt
+            except Exception as pe:
+                raise RuntimeError(f"Trực tiếp: {direct_err} | Qua Proxy: {pe}") from pe
+        raise direct_err
 
 
 def parse_dir_novel543(html, url):
@@ -343,7 +391,6 @@ def get_paras(soup):
 
 
 def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, total, stem_url, visited, known):
-    # 1. Xử lý riêng cho novels.com.tw (#next_url trỏ sang trang tiếp của cùng chương hoặc chương kế)
     if src_type == "novels_tw":
         nxt_el = soup.select_one("#next_url[href], a.next_page[href]")
         if nxt_el:
@@ -359,7 +406,6 @@ def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, tot
                     if is_next_page_txt or is_sub_path:
                         return u
 
-    # 2. Thanh điều hướng chân trang (novel543)
     foot = soup.select(".foot-nav a[href]")
     if foot:
         u = urljoin(cur, foot[-1]["href"].strip()).split("#")[0]
@@ -369,7 +415,6 @@ def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, tot
         if p.rsplit("/", 1)[-1].count("_") >= 2 and p not in visited and p not in known:
             return u
 
-    # 3. Link phân trang dạng <stem>_2.html hoặc <stem>-2.html
     sub_pat = re.compile(rf"^{re.escape(stem_path)}[_-](\d+)\.html$")
     cands = []
     for t in soup.find_all(["a", "link"], href=True):
@@ -396,7 +441,6 @@ def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, tot
                 return u
         return cands[0][1]
 
-    # 4. Nút chữ "Trang sau / Tiếp tục đọc" (tránh bấm sang "Chương sau")
     for a in soup.find_all("a", href=True):
         txt = a.get_text(" ", strip=True)
         rel = " ".join(a.get("rel") or []).lower()
@@ -468,7 +512,6 @@ def find_anchor_index(chaps, st, ref_titles, target_zh_num):
     proc_urls = st.get("processed_urls", {})
     proc_by_clean = {norm_url_key(u): int(n) for u, n in proc_urls.items()}
 
-    # 1. Khớp trực tiếp theo URL đã từng cào
     best_url_idx, best_url_local = -1, -1
     for i, c in enumerate(chaps):
         n = proc_urls.get(c["url"])
@@ -481,21 +524,17 @@ def find_anchor_index(chaps, st, ref_titles, target_zh_num):
     if best_url_idx >= 0 and best_url_local >= last_num:
         return best_url_idx
 
-    # Nếu toàn bộ chương của nguồn này đều đã cào rồi nhưng nguồn này đang chậm hơn nguồn kia
     if best_url_idx == len(chaps) - 1:
         return len(chaps) - 1
 
-    # Nếu số chương gốc mới nhất của nguồn này <= mốc số chương mình đã dịch thì nguồn này chưa có chương mới
     tail_nums = [extract_zh_num(c["title"]) for c in chaps[-15:] if extract_zh_num(c["title"]) is not None]
     if target_zh_num is not None and tail_nums and max(tail_nums) <= target_zh_num:
         return len(chaps) - 1
 
-    # 2. Khớp theo tiêu đề gốc / số chương gốc của chương mới nhất đã dịch
     start_scan = max(0, best_url_idx + 1) if best_url_idx >= 0 else max(0, len(chaps) - 250)
     if ref_titles:
         latest_ref = ref_titles[-1]
         latest_ref_num = extract_zh_num(latest_ref) or target_zh_num
-        # Ưu tiên khớp đồng thời số chương gốc & nội dung tiêu đề (hoặc giống tên >= 0.75)
         for i in range(len(chaps) - 1, start_scan - 1, -1):
             c_title = chaps[i]["title"]
             c_num = extract_zh_num(c_title)
@@ -505,13 +544,11 @@ def find_anchor_index(chaps, st, ref_titles, target_zh_num):
             if sim >= 0.8:
                 return i
 
-    # 3. Khớp riêng theo target_zh_num (số chương gốc tiếng Trung)
     if target_zh_num is not None:
         for i in range(len(chaps) - 1, start_scan - 1, -1):
             if extract_zh_num(chaps[i]["title"]) == target_zh_num:
                 return i
 
-    # 4. Dự phòng khi nguồn chính chết ngay lần đồng bộ đầu tiên (chưa từng lưu last_zh_num)
     if best_url_idx < 0 and not ref_titles and target_zh_num is None:
         for i in range(len(chaps) - 1, max(-1, len(chaps) - 250), -1):
             if extract_zh_num(chaps[i]["title"]) == last_num and abs(i - (last_num - 1)) <= 120:
@@ -532,12 +569,11 @@ def scan_all_sources(f, st):
                 continue
             loaded.append({"src": src, "book_title": r_book, "chaps": chaps, "known": {urlparse(c["url"]).path for c in chaps}})
         except Exception as e:
-            print(f"[Cảnh báo] Nguồn {src['name']} đang lỗi/bị chặn: {str(e)[:140]}")
+            print(f"[Cảnh báo] Nguồn {src['name']} đang lỗi/bị chặn: {str(e)[:180]}")
 
     if not loaded:
         raise RuntimeError("Cả 2 nguồn truyện đều không truy cập được lúc này.")
 
-    # Tìm tiêu đề gốc tham chiếu của chương mới nhất (last_num) từ bất kỳ nguồn nào khớp URL
     last_num = max(0, int(st.get("next_chapter_num", 1)) - 1)
     proc_urls = st.get("processed_urls", {})
     proc_by_clean = {norm_url_key(u): int(n) for u, n in proc_urls.items()}
@@ -572,12 +608,10 @@ def scan_all_sources(f, st):
 
 
 def find_backup_chapter(loaded, exclude_name, target_title, target_zh_num, fallback_num=None):
-    """Tìm chương tương ứng trên nguồn dự phòng nếu nguồn đang chọn lỗi khi mở trang chương."""
     for entry in loaded:
         if entry["src"]["name"] == exclude_name:
             continue
         chaps = entry["chaps"]
-        # Ưu tiên khớp theo số chương gốc + tiêu đề
         for c in reversed(chaps[-250:]):
             c_num = extract_zh_num(c["title"])
             if target_zh_num is not None and c_num == target_zh_num:
@@ -599,7 +633,6 @@ class Translator:
         self.idx = 0
 
     def _build_pool(self, keys):
-        # CẤM TUYỆT ĐỐI dòng "lite" khi dịch chương mới để tránh lỗi dính chữ, nuốt từ và dịch sai tên
         skip = (
             "embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio",
             "robotics", "computer-use", "deep-research", "gemma", "vision", "live", "lite"
@@ -987,7 +1020,6 @@ def main():
         print(f"[Tạm dừng] {sb}")
         return
 
-    # Chế độ dịch lại các chương cũ/mới bị lỗi (có tự dự phòng sang nguồn 2 nếu nguồn cũ lỗi)
     target_retrans = parse_chap_range(args.retranslate)
     if target_retrans:
         print(f"[Dịch lại] Bắt đầu dịch lại {len(target_retrans)} chương: {target_retrans}")
@@ -1050,7 +1082,6 @@ def main():
         if target_zh_num is not None and st.get("last_zh_num") is None:
             st["last_zh_num"] = target_zh_num
 
-        # Chọn nguồn có nhiều chương mới nhất (ưu tiên bên nào ra trước)
         chosen = max(loaded, key=lambda e: len(e["pending"]))
         pending = chosen["pending"]
         print(f"--> Chọn nguồn [{chosen['src']['name']}] ({len(pending)} chương mới).")
