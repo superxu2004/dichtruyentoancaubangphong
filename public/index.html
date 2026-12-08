@@ -23,7 +23,7 @@
     .hero h1 { margin:0 0 8px; font-size:22px; }
     .meta { color:var(--mut); font-size:14px; margin-bottom:12px; }
     .acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    .status { font-size:13px; color:var(--mut); margin-top:8px; min-height:18px; }
+    .status { font-size:14px; color:var(--mut); margin-top:10px; min-height:20px; }
     .sec-latest { padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--bd); }
     .sec-title { margin:0 0 10px; font-size:15px; font-weight:700; color:var(--pri); display:flex; align-items:center; gap:6px; }
     .bar { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
@@ -96,10 +96,12 @@
   <script>
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
     const THEMES = ['sepia', 'dark', 'light'];
     const ICONS = { sepia: '📜', dark: '🌙', light: '☀' };
+    const GH_REPO = 'superxu2004/dichtruyentoancaubangphong';
 
-    let toc = null, chaps = [], desc = false, curIdx = -1;
+    let toc = null, chaps = [], desc = false, curIdx = -1, updating = false;
     let sz = Math.min(32, Math.max(14, Number(localStorage.getItem('fontSz') || 20)));
     let theme = localStorage.getItem('theme') || 'sepia';
     if (!THEMES.includes(theme)) theme = 'sepia';
@@ -144,6 +146,27 @@
       const target = found ? found.number : (chaps[0] ? chaps[0].number : 1);
       $('bResume').textContent = found ? `Đọc tiếp Chương ${found.number}` : 'Đọc từ đầu';
       $('bResume').onclick = () => { location.hash = '#' + target; };
+    }
+
+    function updateBookHeader() {
+      $('brand').textContent = toc.title || 'Đọc Truyện';
+      $('bookTitle').textContent = toc.title || 'Đọc Truyện';
+      $('bookMeta').textContent = `Tổng số: ${chaps.length} chương` + (toc.updated_at ? ` • Cập nhật: ${toc.updated_at}` : '');
+    }
+
+    async function loadToc() {
+      const r = await fetch('toc.json?t=' + Date.now());
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      toc = await r.json();
+      chaps = (toc.chapters || [])
+        .map(c => ({ number: Number(c.number ?? c.num), title: c.title || `Chương ${c.number ?? c.num}` }))
+        .sort((a, b) => a.number - b.number);
+      updateBookHeader();
+      if (curIdx === -1) {
+        updateResumeBtn();
+        renderLatest();
+        renderGrid();
+      }
     }
 
     function showHome() {
@@ -191,6 +214,171 @@
       else showHome();
     }
 
+    function parseApiResponse(raw) {
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) {}
+      if (data && typeof data === 'object') {
+        return {
+          data,
+          text: String(data.msg || data.message || data.error || '').trim(),
+          state: String(data.state || data.status || '').toLowerCase()
+        };
+      }
+      const clean = String(raw || '').trim();
+      return { data: null, text: clean.startsWith('{') ? '' : clean, state: '' };
+    }
+
+    async function waitDeployAndReload(oldCount, oldUpdated, st) {
+      for (let k = 0; k < 18; k++) {
+        try {
+          await loadToc();
+          if (chaps.length > oldCount) {
+            st.textContent = `Đã cập nhật thêm ${chaps.length - oldCount} chương mới (Tổng: ${chaps.length} chương).`;
+            return true;
+          }
+          if (toc && toc.updated_at && toc.updated_at !== oldUpdated) {
+            st.textContent = 'Đã cập nhật dữ liệu mới nhất lên trang web.';
+            return true;
+          }
+        } catch (e) {}
+        await sleep(5000);
+      }
+      return false;
+    }
+
+    $('bUpdate').onclick = async () => {
+      if (updating) return;
+      const btn = $('bUpdate'), st = $('upStatus');
+      updating = true;
+      btn.disabled = true;
+      st.textContent = 'Đang gửi yêu cầu kiểm tra chương mới...';
+
+      const oldCount = chaps.length;
+      const oldUpdated = toc ? toc.updated_at : '';
+      const clickTime = Date.now();
+      let apiUrl = '', res = null;
+
+      for (const url of ['/api/update', '/update']) {
+        try {
+          const r = await fetch(url, { method: 'POST' });
+          if (r.status !== 404) { apiUrl = url; res = r; break; }
+        } catch (e) {}
+      }
+
+      if (!res) {
+        st.textContent = 'Không gọi được máy chủ cập nhật.';
+        updating = false;
+        btn.disabled = false;
+        return;
+      }
+
+      const init = parseApiResponse(await res.text());
+      if (!res.ok) {
+        st.textContent = init.text || 'Không thể gửi yêu cầu cập nhật. Thử lại sau.';
+        updating = false;
+        btn.disabled = false;
+        return;
+      }
+
+      st.textContent = init.text || 'Đã gửi yêu cầu! Đang khởi động bộ kiểm tra chương mới...';
+      const prevId = Number((init.data && init.data.prev_id) || 0);
+      const doneStates = new Set(['done', 'completed', 'success', 'finished', 'updated', 'no_new', 'unchanged', 'none', 'failed', 'error', 'cancelled', 'timeout']);
+      let useBackendPoll = Boolean(apiUrl);
+      let finished = false;
+
+      for (let i = 0; i < 72; i++) {
+        await sleep(5000);
+
+        if (useBackendPoll) {
+          try {
+            const q = prevId ? `?prev_id=${prevId}&t=${Date.now()}` : `?t=${Date.now()}`;
+            const pr = await fetch(apiUrl + q);
+            if (pr.ok) {
+              const p = parseApiResponse(await pr.text());
+              if (p.data) {
+                if (p.text) st.textContent = p.text;
+                if (doneStates.has(p.state) || p.data.done === true) {
+                  if (['failed', 'error', 'cancelled', 'timeout'].includes(p.state)) {
+                    st.textContent = p.text || 'Quá trình cập nhật gặp lỗi trên hệ thống.';
+                  } else {
+                    try { await loadToc(); } catch (e) {}
+                    if (chaps.length > oldCount) {
+                      st.textContent = `Đã cập nhật thêm ${chaps.length - oldCount} chương mới (Tổng: ${chaps.length} chương).`;
+                    } else if (['updated'].includes(p.state)) {
+                      st.textContent = 'Đã dịch xong chương mới! Đang chờ trang web tải bản mới...';
+                      const ok = await waitDeployAndReload(oldCount, oldUpdated, st);
+                      if (!ok) st.textContent = p.text || 'Đã xong! Tải lại trang sau vài chục giây để xem chương mới.';
+                    } else {
+                      st.textContent = p.text || 'Đã kiểm tra xong — hiện chưa có chương mới.';
+                    }
+                  }
+                  finished = true;
+                  break;
+                }
+                continue;
+              }
+            }
+            useBackendPoll = false;
+          } catch (e) {
+            useBackendPoll = false;
+          }
+        }
+
+        // Dự phòng theo dõi trực tiếp trạng thái chạy trên GitHub Actions
+        try {
+          const gr = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/auto_translate.yml/runs?per_page=3`);
+          if (!gr.ok) continue;
+          const gj = await gr.json();
+          const runs = gj.workflow_runs || [];
+          const run = prevId
+            ? runs.find(r => r.id > prevId)
+            : runs.find(r => new Date(r.created_at).getTime() >= clickTime - 60000);
+
+          if (!run) continue;
+
+          if (run.status !== 'completed') {
+            st.textContent = run.status === 'queued'
+              ? 'Đang chờ hệ thống khởi chạy kiểm tra chương mới...'
+              : 'Đang kiểm tra và dịch chương mới...';
+            continue;
+          }
+
+          if (run.conclusion !== 'success') {
+            st.textContent = 'Quá trình kiểm tra trên hệ thống gặp lỗi. Bạn kiểm tra lại trong GitHub Actions.';
+            finished = true;
+            break;
+          }
+
+          // Kiểm tra xem lượt chạy vừa rồi có đẩy bản dịch mới lên kho hay không
+          let hasNewCommit = false;
+          try {
+            const cr = await fetch(`https://api.github.com/repos/${GH_REPO}/commits/main`);
+            if (cr.ok) {
+              const cj = await cr.json();
+              const commitTime = new Date(cj.commit.committer.date).getTime();
+              if (commitTime >= new Date(run.created_at).getTime()) hasNewCommit = true;
+            }
+          } catch (e) {}
+
+          if (hasNewCommit) {
+            st.textContent = 'Đã dịch xong chương mới! Đang chờ trang web cập nhật...';
+            const ok = await waitDeployAndReload(oldCount, oldUpdated, st);
+            if (!ok) st.textContent = 'Đã đẩy chương mới lên hệ thống. Bạn nhấn F5 sau 30 giây để đọc.';
+          } else {
+            st.textContent = 'Đã kiểm tra xong — hiện chưa có chương mới.';
+          }
+          finished = true;
+          break;
+        } catch (e) {}
+      }
+
+      if (!finished) {
+        st.textContent = 'Hết thời gian chờ tự động. Bạn kiểm tra tiến độ trong GitHub Actions hoặc tải lại trang.';
+      }
+      updating = false;
+      btn.disabled = false;
+    };
+
     $('q').oninput = renderGrid;
     $('bSort').onclick = () => {
       desc = !desc;
@@ -208,42 +396,11 @@
       if (e.key === 'ArrowRight' && curIdx < chaps.length - 1) location.hash = '#' + chaps[curIdx + 1].number;
     });
 
-    $('bUpdate').onclick = async () => {
-      const btn = $('bUpdate'), st = $('upStatus');
-      btn.disabled = true;
-      st.textContent = 'Đang gửi yêu cầu kiểm tra chương mới...';
-      let res = null;
-      for (const url of ['/api/update', '/update']) {
-        try {
-          const r = await fetch(url, { method: 'POST' });
-          if (r.status !== 404) { res = r; break; }
-        } catch (e) {}
-      }
-      if (!res) {
-        st.textContent = 'Không gọi được API cập nhật.';
-        btn.disabled = false;
-        return;
-      }
-      const raw = await res.text();
-      let text = raw;
-      try { const j = JSON.parse(raw); text = j.message || j.error || raw; } catch (e) {}
-      st.textContent = res.ok ? (text || 'Đã gửi lệnh cập nhật! Đợi 1–2 phút rồi tải lại trang.') : ('Lỗi: ' + text);
-      btn.disabled = false;
-    };
-
     window.addEventListener('hashchange', route);
 
     (async () => {
       try {
-        const r = await fetch('toc.json?t=' + Date.now());
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        toc = await r.json();
-        chaps = (toc.chapters || [])
-          .map(c => ({ number: Number(c.number ?? c.num), title: c.title || `Chương ${c.number ?? c.num}` }))
-          .sort((a, b) => a.number - b.number);
-        $('brand').textContent = toc.title || 'Đọc Truyện';
-        $('bookTitle').textContent = toc.title || 'Đọc Truyện';
-        $('bookMeta').textContent = `Tổng số: ${chaps.length} chương` + (toc.updated_at ? ` • Cập nhật: ${toc.updated_at}` : '');
+        await loadToc();
         route();
       } catch (e) {
         $('msg').textContent = 'Lỗi tải dữ liệu: ' + e.message;
