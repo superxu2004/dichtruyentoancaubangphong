@@ -6,11 +6,28 @@ from curl_cffi import requests as cffi_requests
 from google import genai
 from google.genai import types
 
-DIR_URL = "https://www.novel543.com/0217319021/dir"
+SOURCES = [
+    {
+        "name": "novel543",
+        "type": "novel543",
+        "url": "https://www.novel543.com/0217319021/dir",
+        "referer": "https://www.novel543.com/",
+    },
+    {
+        "name": "novels.com.tw",
+        "type": "novels_tw",
+        "url": "https://www.novels.com.tw/novels/noquanqiubingfengwodazaolemorianquanwu/",
+        "referer": "https://www.novels.com.tw/",
+    },
+]
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "scripts"
 META, GLOSSARY, STATE, FLAG = DATA / "book_meta.json", DATA / "glossary.json", DATA / "state.json", ROOT / ".has_more"
-JUNK = re.compile(r"novel543|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|繼續閱讀|继续阅读|請記住本站|最新章節|溫馨提示|免費閱讀|手機閱讀|筆趣閣", re.I)
+JUNK = re.compile(
+    r"novel543|novels\.com\.tw|繁體小說|繁体小说|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|請點擊下一頁|请点击下一页|繼續閱讀|继续阅读|請記住本站|最新章節|溫馨提示|免費閱讀|手機閱讀|筆趣閣",
+    re.I,
+)
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
 MAX_RUN_SEC = 25 * 60
 PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
@@ -91,6 +108,40 @@ def parse_chap_range(spec):
     return sorted(set(nums))
 
 
+def extract_zh_num(title):
+    t = (title or "").strip()
+    m = re.search(r"第\s*(\d+)\s*[章話话回節节]", t)
+    if m:
+        return int(m.group(1))
+    m = re.match(r"^\s*(\d{1,5})\s*[\.、:：\-\s]", t)
+    if m:
+        return int(m.group(1))
+    return None
+
+
+def zh_title_core(title):
+    t = (title or "").strip()
+    t = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", t)
+    t = re.sub(r"^(?:第\s*\d+\s*[章話话回節节]|\d{1,5}\s*[\.、:：\-])\s*", "", t)
+    return "".join(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff0-9]+", t))
+
+
+def title_similarity(t1, t2):
+    c1, c2 = zh_title_core(t1), zh_title_core(t2)
+    if not c1 or not c2:
+        return 0.0
+    if c1 == c2:
+        return 1.0
+    if (c1 in c2 or c2 in c1) and min(len(c1), len(c2)) >= 3:
+        return min(len(c1), len(c2)) / max(len(c1), len(c2))
+    s1, s2 = set(c1), set(c2)
+    return len(s1 & s2) / max(1, len(s1 | s2))
+
+
+def norm_url_key(u):
+    return (u or "").split("#")[0].split("?")[0]
+
+
 def norm_title(num, raw):
     clean = re.sub(r"^(?:(?:chương|chuong|第)\s*\d+\s*(?:chương|章)?\s*[:：.\-–—]*\s*)+", "", (raw or "").strip(), flags=re.I).strip()
     m_tth = re.search(r"[\(（【]?\s*(Thượng|Trung|Hạ)\s*[\)）】]?\s*$", clean, flags=re.I)
@@ -149,8 +200,15 @@ class Fetcher:
     def __exit__(self, *a):
         self.s.close()
 
-    def get(self, url, ref="https://www.novel543.com/"):
-        hdrs = {"Accept": "text/html,*/*;q=0.8", "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8", "Referer": ref}
+    def get(self, url, ref=None):
+        if not ref:
+            p = urlparse(url)
+            ref = f"{p.scheme}://{p.netloc}/"
+        hdrs = {
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+            "Referer": ref,
+        }
         for i in range(1, 4):
             try:
                 r = self.s.get(url, headers=hdrs, timeout=25)
@@ -158,16 +216,17 @@ class Fetcher:
                     raise RuntimeError("HTTP 403")
                 r.raise_for_status()
                 r.encoding = r.encoding or "utf-8"
-                if "Just a moment..." in r.text or "Checking your browser" in r.text:
+                if any(k in r.text for k in ("Just a moment...", "Checking your browser", "Enable JavaScript and cookies")):
                     raise RuntimeError("Cloudflare Challenge")
                 return r.text
             except Exception:
                 if i == 3:
                     raise
-                time.sleep(i * 3 + random.uniform(0.5, 1.5))
+                time.sleep(i * 2.5 + random.uniform(0.4, 1.2))
 
 
-def parse_dir(html, url, bid):
+def parse_dir_novel543(html, url):
+    bid = re.search(r"novel543\.com/(\d+)", url).group(1)
     soup = BeautifulSoup(html, "html.parser")
     el = soup.select_one("h1, .title, .book-title, title")
     title = re.sub(r"[-_|｜].*$", "", el.get_text(strip=True)).strip() if el else ""
@@ -192,40 +251,143 @@ def parse_dir(html, url, bid):
     return title, []
 
 
+def parse_dir_novels_tw(html, url):
+    m_slug = re.search(r"/novels/([^/?#]+)", url)
+    slug = m_slug.group(1) if m_slug else ""
+    soup = BeautifulSoup(html, "html.parser")
+    el = soup.select_one(".novel_info_title h1, h1, .book-title, title")
+    title = re.sub(r"[-_|｜].*$", "", el.get_text(strip=True)).strip() if el else ""
+
+    roots = []
+    for sel in ("#ul_all_chapters", "#catalog", ".listmain", ".chapter-list", ".chaplist", "ul.all"):
+        box = soup.select_one(sel)
+        if box:
+            sub_uls = box.find_all("ul")
+            if len(sub_uls) >= 2:
+                best_ul = max(sub_uls, key=lambda u: len(u.find_all("a", href=True)))
+                if len(best_ul.find_all("a", href=True)) >= 20:
+                    roots.append(best_ul)
+            roots.append(box)
+    roots.append(soup)
+
+    slug_pat = re.compile(rf"/novels/{re.escape(slug)}/[^/?#]+\.html", re.I) if slug else re.compile(r"/[^/?#]+\.html$", re.I)
+
+    for root in roots:
+        strict = root is soup
+        raw_chaps = []
+        for a in root.find_all("a", href=True):
+            href = a["href"].strip()
+            if not href or href.startswith(("#", "javascript:")):
+                continue
+            u = urljoin(url, href).split("#")[0]
+            path = urlparse(u).path
+            if not path.endswith(".html"):
+                continue
+            if strict and not slug_pat.search(path):
+                continue
+            if slug and f"/novels/{slug}/" not in path and not re.search(r"/\d+\.html$", path):
+                continue
+            txt = a.get_text(" ", strip=True)
+            if not txt:
+                continue
+            raw_chaps.append({"url": u, "title": txt})
+
+        if len(raw_chaps) < 2:
+            continue
+
+        # Loại bỏ cụm "chương mới nhất" hay bị kẹp ở đầu danh sách (VD 12 chương mới nhất xếp trước chương 1)
+        if len(raw_chaps) > 30:
+            nums_head = [extract_zh_num(c["title"]) for c in raw_chaps[:30]]
+            for idx in range(1, min(25, len(nums_head))):
+                prev_n, cur_n = nums_head[idx - 1], nums_head[idx]
+                if prev_n and cur_n and prev_n > 100 and cur_n <= 20:
+                    raw_chaps = raw_chaps[idx:]
+                    break
+
+        chaps, seen = [], set()
+        for c in raw_chaps:
+            uk = norm_url_key(c["url"])
+            if uk not in seen:
+                seen.add(uk)
+                chaps.append(c)
+
+        if len(chaps) >= 2:
+            n0 = next((extract_zh_num(c["title"]) for c in chaps[:10] if extract_zh_num(c["title"]) is not None), None)
+            n1 = next((extract_zh_num(c["title"]) for c in reversed(chaps[-10:]) if extract_zh_num(c["title"]) is not None), None)
+            if n0 is not None and n1 is not None and n0 > n1:
+                chaps.reverse()
+            return title, chaps
+
+    return title, []
+
+
+def parse_dir_by_source(src, html):
+    if src["type"] == "novel543":
+        return parse_dir_novel543(html, src["url"])
+    return parse_dir_novels_tw(html, src["url"])
+
+
 def get_paras(soup):
-    box = soup.select_one("div.chapter-content .content, div.chapter-content, div.content, #chaptercontent, article")
+    box = soup.select_one(
+        "div.chapter-content .content, div.chapter-content, div.content, #content, #chaptercontent, .read-content, .txtnav, article"
+    )
     if not box:
         box = max(soup.find_all("div"), key=lambda d: len(d.find_all("p", recursive=False)), default=None)
     if not box:
         return []
-    for b in box.select("script, style, ins, .ads, .adv, a, .foot-nav"):
+    for b in box.select("script, style, ins, .ads, .adv, a, .foot-nav, .page_chapter, .bottem, .read_nav"):
         b.decompose()
     ps = box.find_all("p")
     lines = [p.get_text(" ", strip=True) for p in ps] if ps else box.get_text("\n", strip=True).splitlines()
     return [x.strip() for x in lines if len(x.strip()) > 1 and not JUNK.search(x)]
 
 
-def next_part(html, soup, cur, bid, stem_path, fname, idx, total, stem_url, visited, known):
+def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, total, stem_url, visited, known):
+    # 1. Xử lý riêng cho novels.com.tw (#next_url trỏ sang trang tiếp của cùng chương hoặc chương kế)
+    if src_type == "novels_tw":
+        nxt_el = soup.select_one("#next_url[href], a.next_page[href]")
+        if nxt_el:
+            txt = nxt_el.get_text(" ", strip=True)
+            href = nxt_el["href"].strip()
+            if href and not href.startswith(("#", "javascript:")):
+                u = urljoin(cur, href).split("#")[0]
+                p = urlparse(u).path
+                is_next_chap_txt = bool(re.search(r"下一章|目錄|目录|書頁|书页|返回", txt))
+                is_next_page_txt = bool(re.search(r"下一[頁页]|下[頁页]|繼續閱讀|继续阅读", txt))
+                is_sub_path = bool(re.match(rf"^{re.escape(stem_path)}[_-](\d+)\.html$", p))
+                if not is_next_chap_txt and p.endswith(".html") and p not in visited and p not in known:
+                    if is_next_page_txt or is_sub_path:
+                        return u
+
+    # 2. Thanh điều hướng chân trang (novel543)
     foot = soup.select(".foot-nav a[href]")
     if foot:
-        u = urljoin(cur, foot[-1]["href"].strip()).split("#")[0].split("?")[0]
+        u = urljoin(cur, foot[-1]["href"].strip()).split("#")[0]
+        if src_type == "novel543":
+            u = u.split("?")[0]
         p = urlparse(u).path
-        if p.rsplit("/", 1)[-1].count("_") >= 2 and p not in visited:
+        if p.rsplit("/", 1)[-1].count("_") >= 2 and p not in visited and p not in known:
             return u
+
+    # 3. Link phân trang dạng <stem>_2.html hoặc <stem>-2.html
     sub_pat = re.compile(rf"^{re.escape(stem_path)}[_-](\d+)\.html$")
     cands = []
     for t in soup.find_all(["a", "link"], href=True):
         h = t["href"].strip()
-        if h and not h.startswith("javascript:"):
-            u = urljoin(cur, h).split("#")[0].split("?")[0]
+        if h and not h.startswith(("#", "javascript:")):
+            u = urljoin(cur, h).split("#")[0]
+            if src_type == "novel543":
+                u = u.split("?")[0]
             p = urlparse(u).path
             m = sub_pat.match(p)
-            if m and p not in visited:
+            if m and p not in visited and p not in known:
                 cands.append((int(m.group(1)), u))
-    for rh, ps in re.findall(rf"['\"]([^'\"\s]*?{re.escape(fname)}[_-](\d+)\.html)['\"]", html):
-        u = urljoin(cur, rh).split("#")[0].split("?")[0]
+    for rh, ps in re.findall(rf"['\"]([^'\"\s]*?{re.escape(fname)}[_-](\d+)\.html(?:\?[^'\"\s]*)?)['\"]", html):
+        u = urljoin(cur, rh).split("#")[0]
+        if src_type == "novel543":
+            u = u.split("?")[0]
         p = urlparse(u).path
-        if p not in visited and sub_pat.match(p):
+        if p not in visited and p not in known and sub_pat.match(p):
             cands.append((int(ps), u))
     if cands:
         cands.sort()
@@ -233,26 +395,36 @@ def next_part(html, soup, cur, bid, stem_path, fname, idx, total, stem_url, visi
             if pn > idx:
                 return u
         return cands[0][1]
+
+    # 4. Nút chữ "Trang sau / Tiếp tục đọc" (tránh bấm sang "Chương sau")
     for a in soup.find_all("a", href=True):
+        txt = a.get_text(" ", strip=True)
         rel = " ".join(a.get("rel") or []).lower()
-        if "next" in rel or re.search(r"下一[頁页]|下[頁页]|繼續閱讀|继续阅读", a.get_text(strip=True)):
-            u = urljoin(cur, a["href"].strip()).split("#")[0].split("?")[0]
+        if re.search(r"下一章|目錄|目录|書頁|书页", txt):
+            continue
+        if "next" in rel or re.search(r"下一[頁页]|下[頁页]|繼續閱讀|继续阅读", txt):
+            u = urljoin(cur, a["href"].strip()).split("#")[0]
+            if src_type == "novel543":
+                u = u.split("?")[0]
             p = urlparse(u).path
-            if p.startswith(f"/{bid}/") and p.endswith(".html") and p not in visited and p not in known:
+            if (not base_prefix or p.startswith(base_prefix)) and p.endswith(".html") and p not in visited and p not in known:
                 return u
-    if idx < total:
+
+    if idx < total and src_type == "novel543":
         u = f"{stem_url}_{idx + 1}.html"
         if urlparse(u).path not in visited:
             return u
     return None
 
 
-def fetch_chap(f, first_url, fb_title, bid, known):
-    stem_url = re.sub(r"\.html$", "", first_url)
-    stem_path = urlparse(stem_url).path
+def fetch_chap(f, src, first_url, fb_title, known):
+    parsed_first = urlparse(first_url)
+    stem_url = re.sub(r"\.html.*$", "", first_url)
+    stem_path = re.sub(r"\.html$", "", parsed_first.path)
     fname = stem_path.rsplit("/", 1)[-1]
+    base_prefix = parsed_first.path.rsplit("/", 1)[0] + "/"
     title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", fb_title).strip()
-    cur, ref, paras, visited, idx, total = first_url, f"https://www.novel543.com/{bid}/dir", [], set(), 1, 1
+    cur, ref, paras, visited, idx, total = first_url, src["url"], [], set(), 1, 1
     while cur and idx <= 15:
         visited.add(urlparse(cur).path)
         try:
@@ -264,18 +436,18 @@ def fetch_chap(f, first_url, fb_title, bid, known):
             break
         soup = BeautifulSoup(html, "html.parser")
         if idx == 1:
-            for sel in ("h1.title", "h1", "title"):
+            for sel in ("h1.title", ".read_title h1", "h1", "title"):
                 el = soup.select_one(sel)
                 if el:
                     mp = re.search(r"[\(（【]\s*\d+\s*/\s*(\d+)\s*[\)）】]", el.get_text(strip=True))
                     if mp:
                         total = max(total, int(mp.group(1)))
-            h1 = soup.select_one("h1.title, h1")
+            h1 = soup.select_one("h1.title, .read_title h1, h1")
             if h1 and h1.get_text(strip=True):
                 title = re.sub(r"[\(（【]\s*\d+\s*/\s*\d+\s*[\)）】]\s*$", "", h1.get_text(strip=True)).strip()
-        nxt = next_part(html, soup, cur, bid, stem_path, fname, idx, total, stem_url, visited, known)
+        nxt = next_part(src["type"], html, soup, cur, base_prefix, stem_path, fname, idx, total, stem_url, visited, known)
         p = get_paras(soup)
-        print(f"    [Phần {idx}] Tải được {len(p)} đoạn ({cur})")
+        print(f"    [{src['name']} - Phần {idx}] Tải được {len(p)} đoạn ({cur})")
         if idx > 1 and not p:
             break
         paras.extend(p)
@@ -285,6 +457,139 @@ def fetch_chap(f, first_url, fb_title, bid, known):
         time.sleep(random.uniform(0.6, 1.2))
     print(f"    -> Tổng gộp {idx} phần ({len(paras)} đoạn).")
     return title, "\n\n".join(paras)
+
+
+def find_anchor_index(chaps, st, ref_titles, target_zh_num):
+    """Tìm vị trí chính xác của chương đã dịch cuối cùng (last_num) trong danh sách chương của một nguồn."""
+    last_num = max(0, int(st.get("next_chapter_num", 1)) - 1)
+    if last_num == 0:
+        return -1
+
+    proc_urls = st.get("processed_urls", {})
+    proc_by_clean = {norm_url_key(u): int(n) for u, n in proc_urls.items()}
+
+    # 1. Khớp trực tiếp theo URL đã từng cào
+    best_url_idx, best_url_local = -1, -1
+    for i, c in enumerate(chaps):
+        n = proc_urls.get(c["url"])
+        if n is None:
+            n = proc_by_clean.get(norm_url_key(c["url"]))
+        if n is not None and int(n) >= best_url_local:
+            best_url_local = int(n)
+            best_url_idx = i
+
+    if best_url_idx >= 0 and best_url_local >= last_num:
+        return best_url_idx
+
+    # Nếu toàn bộ chương của nguồn này đều đã cào rồi nhưng nguồn này đang chậm hơn nguồn kia
+    if best_url_idx == len(chaps) - 1:
+        return len(chaps) - 1
+
+    # Nếu số chương gốc mới nhất của nguồn này <= mốc số chương mình đã dịch thì nguồn này chưa có chương mới
+    tail_nums = [extract_zh_num(c["title"]) for c in chaps[-15:] if extract_zh_num(c["title"]) is not None]
+    if target_zh_num is not None and tail_nums and max(tail_nums) <= target_zh_num:
+        return len(chaps) - 1
+
+    # 2. Khớp theo tiêu đề gốc / số chương gốc của chương mới nhất đã dịch
+    start_scan = max(0, best_url_idx + 1) if best_url_idx >= 0 else max(0, len(chaps) - 250)
+    if ref_titles:
+        latest_ref = ref_titles[-1]
+        latest_ref_num = extract_zh_num(latest_ref) or target_zh_num
+        # Ưu tiên khớp đồng thời số chương gốc & nội dung tiêu đề (hoặc giống tên >= 0.75)
+        for i in range(len(chaps) - 1, start_scan - 1, -1):
+            c_title = chaps[i]["title"]
+            c_num = extract_zh_num(c_title)
+            sim = title_similarity(c_title, latest_ref)
+            if latest_ref_num is not None and c_num == latest_ref_num and (sim >= 0.35 or not zh_title_core(c_title)):
+                return i
+            if sim >= 0.8:
+                return i
+
+    # 3. Khớp riêng theo target_zh_num (số chương gốc tiếng Trung)
+    if target_zh_num is not None:
+        for i in range(len(chaps) - 1, start_scan - 1, -1):
+            if extract_zh_num(chaps[i]["title"]) == target_zh_num:
+                return i
+
+    # 4. Dự phòng khi nguồn chính chết ngay lần đồng bộ đầu tiên (chưa từng lưu last_zh_num)
+    if best_url_idx < 0 and not ref_titles and target_zh_num is None:
+        for i in range(len(chaps) - 1, max(-1, len(chaps) - 250), -1):
+            if extract_zh_num(chaps[i]["title"]) == last_num and abs(i - (last_num - 1)) <= 120:
+                return i
+
+    return None
+
+
+def scan_all_sources(f, st):
+    """Quét song song mục lục các nguồn và tự căn chỉnh mốc chương chống trùng lặp."""
+    loaded = []
+    for src in SOURCES:
+        try:
+            html = f.get(src["url"], src["referer"])
+            r_book, chaps = parse_dir_by_source(src, html)
+            if not chaps:
+                print(f"[Cảnh báo] Nguồn {src['name']} không lấy được danh sách chương.")
+                continue
+            loaded.append({"src": src, "book_title": r_book, "chaps": chaps, "known": {urlparse(c["url"]).path for c in chaps}})
+        except Exception as e:
+            print(f"[Cảnh báo] Nguồn {src['name']} đang lỗi/bị chặn: {str(e)[:140]}")
+
+    if not loaded:
+        raise RuntimeError("Cả 2 nguồn truyện đều không truy cập được lúc này.")
+
+    # Tìm tiêu đề gốc tham chiếu của chương mới nhất (last_num) từ bất kỳ nguồn nào khớp URL
+    last_num = max(0, int(st.get("next_chapter_num", 1)) - 1)
+    proc_urls = st.get("processed_urls", {})
+    proc_by_clean = {norm_url_key(u): int(n) for u, n in proc_urls.items()}
+
+    ref_titles = list(st.get("last_zh_titles", []))
+    target_zh_num = st.get("last_zh_num")
+
+    if last_num > 0:
+        for entry in loaded:
+            for c in entry["chaps"]:
+                n = proc_urls.get(c["url"])
+                if n is None:
+                    n = proc_by_clean.get(norm_url_key(c["url"]))
+                if n is not None and int(n) == last_num:
+                    if not ref_titles or ref_titles[-1] != c["title"]:
+                        ref_titles.append(c["title"])
+                    zh_n = extract_zh_num(c["title"])
+                    if zh_n is not None:
+                        target_zh_num = zh_n
+                    break
+
+    for entry in loaded:
+        anchor = find_anchor_index(entry["chaps"], st, ref_titles, target_zh_num)
+        entry["anchor"] = anchor
+        entry["pending"] = entry["chaps"][anchor + 1 :] if anchor is not None else []
+        if anchor is None:
+            print(f"  [Nguồn {entry['src']['name']}] Tổng {len(entry['chaps'])} chương | Chưa thể tự khớp mốc chương (bỏ qua an toàn).")
+        else:
+            print(f"  [Nguồn {entry['src']['name']}] Tổng {len(entry['chaps'])} chương | Đã khớp tại #{anchor + 1} | Chưa dịch: {len(entry['pending'])}")
+
+    return loaded, ref_titles, target_zh_num
+
+
+def find_backup_chapter(loaded, exclude_name, target_title, target_zh_num, fallback_num=None):
+    """Tìm chương tương ứng trên nguồn dự phòng nếu nguồn đang chọn lỗi khi mở trang chương."""
+    for entry in loaded:
+        if entry["src"]["name"] == exclude_name:
+            continue
+        chaps = entry["chaps"]
+        # Ưu tiên khớp theo số chương gốc + tiêu đề
+        for c in reversed(chaps[-250:]):
+            c_num = extract_zh_num(c["title"])
+            if target_zh_num is not None and c_num == target_zh_num:
+                return entry, c
+            if target_title and title_similarity(c["title"], target_title) >= 0.8:
+                return entry, c
+        if fallback_num and 1 <= fallback_num <= len(chaps):
+            c = chaps[fallback_num - 1]
+            c_num = extract_zh_num(c["title"])
+            if c_num is None or c_num == fallback_num:
+                return entry, c
+    return None, None
 
 
 class Translator:
@@ -585,7 +890,6 @@ class Translator:
         )
         clean_raw_title = re.sub(r"^(?:第\s*\d+\s*章|\d+\s*[.、:：\-])\s*", "", (r_title or "").strip()).strip()
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
-        # Chia nhỏ hơn (~4.500 ký tự/lượt) để AI dịch tập trung, chính xác và không nuốt từ
         chunks, cur, clen = [], [], 0
         for p in paras:
             if cur and clen + len(p) > 4500:
@@ -621,7 +925,6 @@ class Translator:
             ctx = "\n".join(tail[-12:])[-2800:]
             time.sleep(0.8)
 
-        # Quy trình hậu kỳ chuẩn: Dọn chữ Hán -> Khớp từ điển -> Biên tập lại -> Soát lỗi âm tiết tiếng Việt
         v_title, full_vi = self.clean_leftover_hanzi(v_title, "\n\n".join(parts), sys_msg)
         v_title = self.apply_post_fix(v_title)
         full_vi = self.apply_post_fix(full_vi)
@@ -638,35 +941,41 @@ class Translator:
         return v_title, full_vi, ctx
 
 
+def detect_source_for_url(url):
+    for s in SOURCES:
+        if urlparse(s["url"]).netloc in (url or ""):
+            return s
+    return SOURCES[0]
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(line_buffering=True)
     t0 = time.monotonic()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default=DIR_URL)
+    ap.add_argument("--url", default="")
     ap.add_argument("--limit", type=int, default=60)
     ap.add_argument("--check-only", action="store_true")
-    ap.add_argument("--retranslate", default="", help="Dịch lại các chương cụ thể, VD: 3310-3314 hoặc 3311,3312")
+    ap.add_argument("--retranslate", default="", help="Dịch lại các chương cụ thể, VD: 3310-3314 hoặc 3312")
     args = ap.parse_args()
     if FLAG.exists():
         FLAG.unlink()
-    bid = re.search(r"novel543\.com/(\d+)", args.url).group(1)
+
     glos = json.loads(GLOSSARY.read_text(encoding="utf-8")) if GLOSSARY.exists() else {}
     st = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     st.setdefault("processed_urls", {})
     st.setdefault("next_chapter_num", 1)
     st.setdefault("last_context", "")
+    st.setdefault("last_zh_titles", [])
 
     if args.check_only:
         with Fetcher() as f:
-            _, all_ch = parse_dir(f.get(args.url), args.url, bid)
-        if not all_ch:
-            raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
-        pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
-        print(f"Kiểm tra nhanh: Tổng {len(all_ch)} chương | Chưa dịch: {len(pending)}")
+            loaded, _, _ = scan_all_sources(f, st)
+        max_new = max((len(e["pending"]) for e in loaded), default=0)
+        print(f"Kiểm tra nhanh 2 nguồn: tối đa {max_new} chương mới cần dịch.")
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-                fh.write(f"has_new={'true' if pending else 'false'}\n")
+                fh.write(f"has_new={'true' if max_new > 0 else 'false'}\n")
         return
 
     CHAPS.mkdir(parents=True, exist_ok=True)
@@ -678,27 +987,40 @@ def main():
         print(f"[Tạm dừng] {sb}")
         return
 
-    # Chế độ dịch lại các chương cũ/mới bị lỗi
+    # Chế độ dịch lại các chương cũ/mới bị lỗi (có tự dự phòng sang nguồn 2 nếu nguồn cũ lỗi)
     target_retrans = parse_chap_range(args.retranslate)
     if target_retrans:
         print(f"[Dịch lại] Bắt đầu dịch lại {len(target_retrans)} chương: {target_retrans}")
         num_to_url = {int(v): k for k, v in st.get("processed_urls", {}).items()}
         with Fetcher() as f:
-            _, all_ch = parse_dir(f.get(args.url), args.url, bid)
-            known = {urlparse(c["url"]).path for c in all_ch}
+            loaded, _, _ = scan_all_sources(f, st)
+            by_name = {e["src"]["name"]: e for e in loaded}
             for num in target_retrans:
                 if done > 0 and time.monotonic() - t0 > MAX_RUN_SEC:
                     print("[Tạm dừng] Đạt ngưỡng 25 phút -> lưu an toàn các chương đã dịch lại.")
                     break
                 p = CHAPS / f"{num:04d}.json"
                 old_data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-                src_url = old_data.get("source_url") or num_to_url.get(num) or (all_ch[num - 1]["url"] if 1 <= num <= len(all_ch) else None)
+                src_url = old_data.get("source_url") or num_to_url.get(num)
+                src_obj = detect_source_for_url(src_url) if src_url else loaded[0]["src"]
+                entry = by_name.get(src_obj["name"]) or loaded[0]
+                if not src_url and 1 <= num <= len(entry["chaps"]):
+                    src_url = entry["chaps"][num - 1]["url"]
                 if not src_url:
                     print(f"  [Bỏ qua] Không tìm thấy link gốc cho Chương {num}.")
                     continue
-                print(f"--> [Dịch lại Chương {num}] {src_url}")
+
+                print(f"--> [Dịch lại Chương {num}] ({entry['src']['name']}) {src_url}")
                 try:
-                    rt, rb = fetch_chap(f, src_url, old_data.get("title", f"Chương {num}"), bid, known)
+                    try:
+                        rt, rb = fetch_chap(f, entry["src"], src_url, old_data.get("title", f"Chương {num}"), entry["known"])
+                    except Exception as fe:
+                        print(f"    [Cảnh báo] Lỗi cào từ {entry['src']['name']}: {str(fe)[:120]} -> thử nguồn dự phòng...")
+                        b_entry, b_chap = find_backup_chapter(loaded, entry["src"]["name"], "", num, fallback_num=num)
+                        if not b_entry:
+                            raise
+                        src_url = b_chap["url"]
+                        rt, rb = fetch_chap(f, b_entry["src"], src_url, b_chap["title"], b_entry["known"])
                     if len(rb) < 50:
                         continue
                     prev_titles = get_recent_titles(num, 3)
@@ -722,23 +1044,53 @@ def main():
         return
 
     with Fetcher() as f:
-        r_book, all_ch = parse_dir(f.get(args.url), args.url, bid)
-        print(f"Truyện: '{r_book}' | Tổng chương: {len(all_ch)}")
-        if not all_ch:
-            raise RuntimeError("Không lấy được danh sách chương từ mục lục.")
+        loaded, ref_titles, target_zh_num = scan_all_sources(f, st)
+        if ref_titles and not st.get("last_zh_titles"):
+            st["last_zh_titles"] = ref_titles[-10:]
+        if target_zh_num is not None and st.get("last_zh_num") is None:
+            st["last_zh_num"] = target_zh_num
+
+        # Chọn nguồn có nhiều chương mới nhất (ưu tiên bên nào ra trước)
+        chosen = max(loaded, key=lambda e: len(e["pending"]))
+        pending = chosen["pending"]
+        print(f"--> Chọn nguồn [{chosen['src']['name']}] ({len(pending)} chương mới).")
+
         if not META.exists():
-            META.write_text(json.dumps({"id": f"novel543-{bid}", "title": "Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế", "author": "Đang cập nhật", "description": f"Bản dịch tự động từ {args.url}", "source_url": args.url}, ensure_ascii=False, indent=2), encoding="utf-8")
-        known = {urlparse(c["url"]).path for c in all_ch}
-        pending = [c for c in all_ch if c["url"] not in st["processed_urls"]]
-        print(f"Đã dịch: {len(st['processed_urls'])} | Còn lại: {len(pending)}")
+            META.write_text(
+                json.dumps(
+                    {
+                        "id": "novel543-0217319021",
+                        "title": "Toàn Cầu Băng Phong: Ta Chế Tạo Phòng An Toàn Tận Thế",
+                        "author": "Đang cập nhật",
+                        "description": f"Bản dịch tự động từ {SOURCES[0]['url']} & {SOURCES[1]['url']}",
+                        "source_url": SOURCES[0]["url"],
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+
         for item in pending[: args.limit]:
             if done > 0 and time.monotonic() - t0 > MAX_RUN_SEC:
                 print("[Tạm dừng] Đạt ngưỡng 25 phút/lô -> lưu an toàn và chuyển sang lô tiếp.")
                 break
             num = st["next_chapter_num"]
-            print(f"--> [{num}/{len(all_ch)}] {item['title']}")
+            cur_entry, cur_item = chosen, item
+            print(f"--> [Chương {num} | {cur_entry['src']['name']}] {cur_item['title']}")
             try:
-                rt, rb = fetch_chap(f, item["url"], item["title"], bid, known)
+                try:
+                    rt, rb = fetch_chap(f, cur_entry["src"], cur_item["url"], cur_item["title"], cur_entry["known"])
+                except Exception as fe:
+                    print(f"    [Cảnh báo] Lỗi tải từ {cur_entry['src']['name']}: {str(fe)[:120]} -> tự chuyển sang nguồn dự phòng...")
+                    b_entry, b_chap = find_backup_chapter(
+                        loaded, cur_entry["src"]["name"], cur_item["title"], extract_zh_num(cur_item["title"])
+                    )
+                    if not b_entry:
+                        raise
+                    cur_entry, cur_item = b_entry, b_chap
+                    rt, rb = fetch_chap(f, cur_entry["src"], cur_item["url"], cur_item["title"], cur_entry["known"])
+
                 if len(rb) < 50:
                     continue
                 prev_titles = get_recent_titles(num, 3)
@@ -748,15 +1100,23 @@ def main():
                 print(f"[Tạm dừng] {sb}")
                 quota_hit = sb.quota
                 break
-            (CHAPS / f"{num:04d}.json").write_text(json.dumps({"number": num, "title": vt, "source_url": item["url"], "content": vb}, ensure_ascii=False, indent=2), encoding="utf-8")
-            st["processed_urls"][item["url"]] = num
+
+            (CHAPS / f"{num:04d}.json").write_text(
+                json.dumps({"number": num, "title": vt, "source_url": cur_item["url"], "content": vb}, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            st["processed_urls"][cur_item["url"]] = num
             st["next_chapter_num"] = num + 1
             st["last_context"] = nctx
+            zh_n = extract_zh_num(cur_item["title"]) or extract_zh_num(rt)
+            if zh_n is not None:
+                st["last_zh_num"] = zh_n
+            st["last_zh_titles"] = (st.get("last_zh_titles", []) + [cur_item["title"]])[-10:]
             STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
             done += 1
             print(f"    Xong: {vt}")
             time.sleep(random.uniform(1.0, 2.0))
-        rem = len(all_ch) - len(st["processed_urls"])
+        rem = len(pending) - done
 
     if done > 0:
         subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
