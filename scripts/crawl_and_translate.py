@@ -199,6 +199,7 @@ class Fetcher:
     def __init__(self):
         self.s = cffi_requests.Session(impersonate="chrome")
         self.proxy_hosts = set()
+        self.insecure_hosts = set()
 
     def __enter__(self):
         return self
@@ -209,7 +210,9 @@ class Fetcher:
     def _check_html(self, r):
         ct = (r.headers.get("content-type") or "").lower()
         if "charset=" not in ct:
-            r.encoding = "utf-8"
+            head = r.content[:2048].decode("ascii", errors="ignore")
+            m = re.search(r"charset\s*=\s*['\"]?([a-zA-Z0-9_-]+)", head, re.I)
+            r.encoding = m.group(1) if m else "utf-8"
         txt = r.text
         if any(k in txt for k in ("Just a moment...", "Checking your browser", "Enable JavaScript and cookies")):
             raise RuntimeError("Cloudflare Challenge")
@@ -248,9 +251,9 @@ class Fetcher:
             "Referer": ref,
         }
         direct_err = None
-        for i in range(1, 3):
+        for i in range(1, 4):
             try:
-                r = self.s.get(url, headers=hdrs, timeout=25)
+                r = self.s.get(url, headers=hdrs, timeout=25, verify=(host not in self.insecure_hosts))
                 if r.status_code in (403, 404):
                     direct_err = RuntimeError(f"HTTP {r.status_code}")
                     break
@@ -258,10 +261,17 @@ class Fetcher:
                 return self._check_html(r)
             except Exception as e:
                 direct_err = e
+                low = str(e).lower()
+                if host not in self.insecure_hosts and any(
+                    k in low for k in ("ssl certificate", "curl: (60)", "unable to get local issuer", "certificate verify failed")
+                ):
+                    print(f"    [SSL] {host} thiếu chứng chỉ trung gian -> bỏ kiểm tra SSL và thử lại trực tiếp...")
+                    self.insecure_hosts.add(host)
+                    continue
                 if "Cloudflare Challenge" in str(e):
                     break
-                if i < 2:
-                    time.sleep(i * 2.0 + random.uniform(0.4, 1.0))
+                if i < 3:
+                    time.sleep(i * 1.5 + random.uniform(0.4, 1.0))
 
         # Tự động chuyển qua cầu nối Cloudflare Pages khi IP GitHub bị chặn hoặc lỗi
         if PROXY_ENDPOINT:
