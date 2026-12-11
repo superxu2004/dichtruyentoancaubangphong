@@ -42,7 +42,7 @@
     .tts-in { max-width:780px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
     .tts-bar .btn { padding:6px 10px; font-size:13px; }
     .tts-sel { padding:6px 8px; border-radius:7px; border:1px solid var(--bd); background:var(--bg); color:var(--txt); font-size:13px; max-width:210px; }
-    .tts-voice { flex:1; min-width:130px; max-width:240px; }
+    .tts-voice { flex:1; min-width:140px; max-width:240px; }
     .tts-chk { display:inline-flex; align-items:center; gap:4px; font-size:13px; color:var(--mut); cursor:pointer; user-select:none; white-space:nowrap; }
     .tts-info { font-size:12px; color:var(--mut); margin-left:auto; white-space:nowrap; }
     .hide { display:none !important; }
@@ -118,7 +118,7 @@
         <option value="1.75">1.75x</option>
         <option value="2">2.0x</option>
       </select>
-      <select class="tts-sel tts-voice" id="tVoice" title="Chọn giọng đọc"></select>
+      <select class="tts-sel tts-voice" id="tVoice" title="Chọn giọng đọc tiếng Việt"></select>
       <label class="tts-chk" title="Tự động sang chương kế khi đọc hết">
         <input type="checkbox" id="tAuto"> Tự chuyển
       </label>
@@ -139,12 +139,22 @@
     let theme = localStorage.getItem('theme') || 'sepia';
     if (!THEMES.includes(theme)) theme = 'sepia';
 
-    // === TTS (Web Speech API) ===
-    const hasTTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
-    let ttsVoices = [], ttsParas = [], ttsState = 'idle', ttsParaIdx = 0, ttsSession = 0;
-    let curUtt = null, autoStartNext = false, wakeLock = null;
+    // === TTS Cloud Audio (Chạy trên Chrome, điện thoại, Safari) + Dự phòng giọng trình duyệt ===
+    const CLOUD_VOICES = [
+      { id: 'cloud:hoaimy', label: 'Giọng Nữ AI (Hoài My)' },
+      { id: 'cloud:namminh', label: 'Giọng Nam AI (Nam Minh)' },
+      { id: 'cloud:google', label: 'Giọng Việt Chuẩn (Google)' },
+    ];
+    const hasSpeechAPI = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+    let localViVoices = [];
+    let ttsParas = [], ttsState = 'idle', ttsParaIdx = 0, ttsSession = 0;
+    let autoStartNext = false, wakeLock = null;
     let ttsRate = Number(localStorage.getItem('ttsRate') || 1.15);
     let ttsAutoNext = localStorage.getItem('ttsAutoNext') !== '0';
+
+    const player = new Audio();
+    player.preload = 'auto';
+    const audioCache = new Map(); // key -> Promise<string(blobUrl)>
 
     $('tRate').value = ['0.8','0.9','1','1.15','1.3','1.5','1.75','2'].includes(String(ttsRate)) ? String(ttsRate) : '1.15';
     $('tAuto').checked = ttsAutoNext;
@@ -161,69 +171,57 @@
       } catch (e) {}
     }
 
-    function voiceScore(v) {
-      const lang = (v.lang || '').toLowerCase();
-      const name = (v.name || '').toLowerCase();
-      let sc = 0;
-      if (lang.startsWith('vi') || name.includes('vietnam') || name.includes('tiếng việt')) sc += 100;
-      if (name.includes('hoaimy') || name.includes('namminh')) sc += 50;
-      if (name.includes('online') || name.includes('natural')) sc += 30;
-      if (name.includes('microsoft') || name.includes('google')) sc += 10;
-      return sc;
-    }
-
-    function loadVoices() {
-      if (!hasTTS) return;
-      const all = speechSynthesis.getVoices() || [];
-      if (!all.length) return;
-      const sorted = [...all].sort((a, b) => voiceScore(b) - voiceScore(a));
-      const viOnly = sorted.filter(v => voiceScore(v) >= 100);
-      ttsVoices = viOnly.length ? viOnly : sorted;
-
-      const saved = localStorage.getItem('ttsVoice') || '';
-      $('tVoice').innerHTML = ttsVoices.map((v, i) => {
-        const cleanName = v.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*Vietnamese.*$/i, '').trim();
-        return `<option value="${i}">${esc(cleanName)}</option>`;
-      }).join('');
-
-      const matchIdx = ttsVoices.findIndex(v => v.name === saved);
-      $('tVoice').value = String(matchIdx >= 0 ? matchIdx : 0);
-    }
-
-    if (hasTTS) {
-      loadVoices();
-      if (typeof speechSynthesis.addEventListener === 'function') {
-        speechSynthesis.addEventListener('voiceschanged', loadVoices);
-      } else {
-        speechSynthesis.onvoiceschanged = loadVoices;
+    function refreshVoiceSelect() {
+      if (hasSpeechAPI) {
+        const all = speechSynthesis.getVoices() || [];
+        localViVoices = all.filter(v => {
+          const lang = (v.lang || '').toLowerCase();
+          const name = (v.name || '').toLowerCase();
+          return lang.startsWith('vi') || name.includes('vietnam') || name.includes('tiếng việt');
+        });
       }
-    } else {
-      $('tPlay').disabled = true;
-      $('tPrev').disabled = true;
-      $('tNext').disabled = true;
-      $('tStop').disabled = true;
-      $('tInfo').textContent = 'Trình duyệt không hỗ trợ đọc giọng nói';
+
+      const saved = localStorage.getItem('ttsVoiceId') || 'cloud:hoaimy';
+      const opts = [
+        ...CLOUD_VOICES.map(v => `<option value="${v.id}">${esc(v.label)}</option>`),
+        ...localViVoices.map((v, i) => {
+          const cleanName = v.name.replace(/^Microsoft\s+/i, '').replace(/\s*-\s*Vietnamese.*$/i, '').trim();
+          return `<option value="local:${i}">${esc(cleanName)} (Máy)</option>`;
+        }),
+      ];
+      $('tVoice').innerHTML = opts.join('');
+      const exists = Array.from($('tVoice').options).some(o => o.value === saved);
+      $('tVoice').value = exists ? saved : 'cloud:hoaimy';
+    }
+
+    refreshVoiceSelect();
+    if (hasSpeechAPI) {
+      if (typeof speechSynthesis.addEventListener === 'function') {
+        speechSynthesis.addEventListener('voiceschanged', refreshVoiceSelect);
+      } else {
+        speechSynthesis.onvoiceschanged = refreshVoiceSelect;
+      }
     }
 
     function splitSpeakChunks(text) {
       const clean = String(text || '').replace(/\s+/g, ' ').trim();
       if (!clean) return [];
-      if (clean.length <= 220) return [clean];
+      if (clean.length <= 165) return [clean];
       const parts = clean.split(/(?<=[.!?…;:])\s+/);
       const chunks = [];
       let buf = '';
       for (const part of parts) {
         if (!part) continue;
-        if (buf && buf.length + 1 + part.length > 220) {
+        if (buf && buf.length + 1 + part.length > 165) {
           chunks.push(buf);
           buf = part;
         } else {
           buf = buf ? `${buf} ${part}` : part;
         }
-        while (buf.length > 240) {
-          let cut = buf.lastIndexOf(',', 220);
-          if (cut < 80) cut = buf.lastIndexOf(' ', 220);
-          if (cut < 80) cut = 220;
+        while (buf.length > 175) {
+          let cut = buf.lastIndexOf(',', 165);
+          if (cut < 60) cut = buf.lastIndexOf(' ', 165);
+          if (cut < 60) cut = 165;
           chunks.push(buf.slice(0, cut + 1).trim());
           buf = buf.slice(cut + 1).trim();
         }
@@ -232,11 +230,44 @@
       return chunks;
     }
 
+    function getParaChunks(idx) {
+      if (idx < 0 || idx >= ttsParas.length) return [];
+      const raw = idx === 0 ? `${$('cTitle').textContent}. ${ttsParas[0]}` : ttsParas[idx];
+      return splitSpeakChunks(raw);
+    }
+
+    function fetchCloudAudioBlob(voiceKey, text) {
+      const key = `${voiceKey}|${text}`;
+      if (audioCache.has(key)) return audioCache.get(key);
+
+      const p = (async () => {
+        const url = `/api/tts?voice=${encodeURIComponent(voiceKey)}&text=${encodeURIComponent(text)}`;
+        const r = await fetch(url);
+        if (!r.ok) {
+          const msg = await r.text().catch(() => '');
+          throw new Error(r.status === 404 ? 'API_NOT_READY' : (msg || `HTTP ${r.status}`));
+        }
+        const blob = await r.blob();
+        if (!blob || blob.size < 150) throw new Error('Audio trống');
+        return URL.createObjectURL(blob);
+      })();
+
+      p.catch(() => audioCache.delete(key));
+      if (audioCache.size > 60) {
+        const firstKey = audioCache.keys().next().value;
+        const oldPromise = audioCache.get(firstKey);
+        audioCache.delete(firstKey);
+        if (oldPromise) oldPromise.then(u => URL.revokeObjectURL(u)).catch(() => {});
+      }
+      audioCache.set(key, p);
+      return p;
+    }
+
     function clearSpeakHighlight() {
       document.querySelectorAll('#cBody p.speaking').forEach(el => el.classList.remove('speaking'));
     }
 
-    function updateTtsUI() {
+    function updateTtsUI(customMsg = '') {
       $('cBody').classList.toggle('tts-active', ttsState !== 'idle');
       if (ttsState === 'playing') {
         $('tPlay').textContent = '⏸ Tạm dừng';
@@ -246,16 +277,17 @@
         $('tPlay').textContent = '▶ Nghe';
       }
       const total = ttsParas.length;
-      if (!hasTTS) return;
-      if (ttsState === 'idle') {
+      if (customMsg) {
+        $('tInfo').textContent = customMsg;
+      } else if (ttsState === 'idle') {
         $('tInfo').textContent = total ? `${total} đoạn` : '';
       } else {
         const idxShown = Math.min(ttsParaIdx + 1, total);
         $('tInfo').textContent = `Đoạn ${idxShown}/${total}`;
       }
-      $('tPrev').disabled = !hasTTS || ttsState === 'idle' || ttsParaIdx <= 0;
-      $('tNext').disabled = !hasTTS || ttsState === 'idle' || ttsParaIdx >= total - 1;
-      $('tStop').disabled = !hasTTS || ttsState === 'idle';
+      $('tPrev').disabled = ttsState === 'idle' || ttsParaIdx <= 0;
+      $('tNext').disabled = ttsState === 'idle' || ttsParaIdx >= total - 1;
+      $('tStop').disabled = ttsState === 'idle';
     }
 
     function highlightPara(idx) {
@@ -267,12 +299,34 @@
       }
     }
 
-    function stopTts(resetIdx = true) {
-      ttsSession++;
-      curUtt = null;
-      if (hasTTS) {
+    function updateMediaSession(paraIdx) {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `${$('cTitle').textContent} (Đoạn ${paraIdx + 1}/${ttsParas.length})`,
+          artist: (toc && toc.title) || 'Đọc Truyện',
+        });
+        navigator.mediaSession.setActionHandler('play', () => { if (ttsState === 'paused') speakFrom(ttsParaIdx); });
+        navigator.mediaSession.setActionHandler('pause', () => pauseTts());
+        navigator.mediaSession.setActionHandler('previoustrack', () => { if (ttsParaIdx > 0) speakFrom(ttsParaIdx - 1); });
+        navigator.mediaSession.setActionHandler('nexttrack', () => { if (ttsParaIdx < ttsParas.length - 1) speakFrom(ttsParaIdx + 1); });
+      } catch (e) {}
+    }
+
+    function stopAudioEngines() {
+      try {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      } catch (e) {}
+      if (hasSpeechAPI) {
         try { speechSynthesis.cancel(); } catch (e) {}
       }
+    }
+
+    function stopTts(resetIdx = true) {
+      ttsSession++;
+      stopAudioEngines();
       ttsState = 'idle';
       if (resetIdx) ttsParaIdx = 0;
       clearSpeakHighlight();
@@ -283,17 +337,14 @@
     function pauseTts() {
       if (ttsState !== 'playing') return;
       ttsSession++;
-      curUtt = null;
-      if (hasTTS) {
-        try { speechSynthesis.cancel(); } catch (e) {}
-      }
+      stopAudioEngines();
       ttsState = 'paused';
       setWakeLock(false);
       updateTtsUI();
     }
 
     function speakFrom(paraIdx) {
-      if (!hasTTS || !ttsParas.length) return;
+      if (!ttsParas.length) return;
       if (paraIdx < 0) paraIdx = 0;
       if (paraIdx >= ttsParas.length) {
         stopTts(true);
@@ -306,24 +357,83 @@
 
       ttsSession++;
       const mySession = ttsSession;
-      try { speechSynthesis.cancel(); } catch (e) {}
+      stopAudioEngines();
 
       ttsParaIdx = paraIdx;
       ttsState = 'playing';
       highlightPara(paraIdx);
       setWakeLock(true);
+      updateMediaSession(paraIdx);
       updateTtsUI();
 
-      const rawText = paraIdx === 0
-        ? `${$('cTitle').textContent}. ${ttsParas[0]}`
-        : ttsParas[paraIdx];
-      const chunks = splitSpeakChunks(rawText);
-      const vIdx = Number($('tVoice').value || 0);
-      const voice = ttsVoices[vIdx] || null;
+      const chunks = getParaChunks(paraIdx);
+      const voiceVal = $('tVoice').value || 'cloud:hoaimy';
       const rate = Number($('tRate').value || 1.15);
 
+      // Chế độ 1: Giọng Cloud Tiếng Việt (phát qua <audio> MP3)
+      if (voiceVal.startsWith('cloud:')) {
+        const cloudKey = voiceVal.slice(6);
+        let ci = 0;
+
+        const playChunk = async () => {
+          if (mySession !== ttsSession) return;
+          if (ci >= chunks.length) {
+            speakFrom(paraIdx + 1);
+            return;
+          }
+
+          // Tải trước câu tiếp theo trong lúc câu hiện tại đang đọc
+          if (ci + 1 < chunks.length) {
+            fetchCloudAudioBlob(cloudKey, chunks[ci + 1]).catch(() => {});
+          } else if (paraIdx + 1 < ttsParas.length) {
+            const nextParaChunks = getParaChunks(paraIdx + 1);
+            if (nextParaChunks[0]) fetchCloudAudioBlob(cloudKey, nextParaChunks[0]).catch(() => {});
+          }
+
+          try {
+            if (ci === 0) updateTtsUI(`Đang tải đoạn ${paraIdx + 1}/${ttsParas.length}...`);
+            const blobUrl = await fetchCloudAudioBlob(cloudKey, chunks[ci]);
+            if (mySession !== ttsSession) return;
+            updateTtsUI();
+
+            player.src = blobUrl;
+            player.playbackRate = rate;
+            player.onended = () => {
+              if (mySession !== ttsSession) return;
+              ci++;
+              playChunk();
+            };
+            player.onerror = () => {
+              if (mySession !== ttsSession) return;
+              updateTtsUI('Lỗi phát âm thanh — thử lại hoặc đổi giọng');
+              pauseTts();
+            };
+            await player.play();
+          } catch (err) {
+            if (mySession !== ttsSession) return;
+            const msg = String(err && err.message || '');
+            updateTtsUI(msg.includes('API_NOT_READY')
+              ? 'Cloudflare đang cập nhật /api/tts, đợi 30s rồi bấm lại'
+              : 'Lỗi tải giọng đọc — thử đổi giọng khác');
+            pauseTts();
+          }
+        };
+
+        playChunk();
+        return;
+      }
+
+      // Chế độ 2: Giọng cài sẵn trong máy (nếu người dùng chọn)
+      if (!hasSpeechAPI) {
+        updateTtsUI('Trình duyệt không hỗ trợ giọng nội bộ');
+        pauseTts();
+        return;
+      }
+      const localIdx = Number(voiceVal.slice(6) || 0);
+      const voice = localViVoices[localIdx] || null;
       let ci = 0;
-      const speakChunk = () => {
+
+      const speakLocalChunk = () => {
         if (mySession !== ttsSession) return;
         if (ci >= chunks.length) {
           speakFrom(paraIdx + 1);
@@ -333,27 +443,23 @@
         u.lang = (voice && voice.lang) ? voice.lang : 'vi-VN';
         if (voice) u.voice = voice;
         u.rate = rate;
-        curUtt = u;
-
         u.onend = () => {
           if (mySession !== ttsSession) return;
           ci++;
-          speakChunk();
+          speakLocalChunk();
         };
         u.onerror = e => {
           if (mySession !== ttsSession) return;
           if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
-          $('tInfo').textContent = 'Lỗi giọng đọc — thử đổi giọng khác';
+          updateTtsUI('Lỗi giọng đọc máy');
           pauseTts();
         };
         speechSynthesis.speak(u);
       };
-
-      setTimeout(speakChunk, 40);
+      setTimeout(speakLocalChunk, 30);
     }
 
     $('tPlay').onclick = () => {
-      if (!hasTTS) return;
       if (ttsState === 'playing') pauseTts();
       else speakFrom(ttsParaIdx);
     };
@@ -364,12 +470,15 @@
     $('tRate').onchange = () => {
       ttsRate = Number($('tRate').value || 1.15);
       localStorage.setItem('ttsRate', String(ttsRate));
-      if (ttsState === 'playing') speakFrom(ttsParaIdx);
+      if (($('tVoice').value || '').startsWith('cloud:')) {
+        player.playbackRate = ttsRate;
+      } else if (ttsState === 'playing') {
+        speakFrom(ttsParaIdx);
+      }
     };
 
     $('tVoice').onchange = () => {
-      const v = ttsVoices[Number($('tVoice').value || 0)];
-      if (v) localStorage.setItem('ttsVoice', v.name);
+      localStorage.setItem('ttsVoiceId', $('tVoice').value);
       if (ttsState === 'playing') speakFrom(ttsParaIdx);
     };
 
@@ -499,7 +608,7 @@
         $('ttsBar').classList.remove('hide');
         updateTtsUI();
         window.scrollTo(0, 0);
-        if (shouldAutoPlay && hasTTS && ttsParas.length) {
+        if (shouldAutoPlay && ttsParas.length) {
           speakFrom(0);
         }
       } catch (e) {
