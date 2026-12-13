@@ -22,6 +22,8 @@
     .hero { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
     .hero h1 { margin:0 0 8px; font-size:22px; }
     .meta { color:var(--mut); font-size:14px; margin-bottom:12px; }
+    .today-note { display:inline-flex; align-items:center; gap:6px; margin:0 0 12px; padding:7px 12px; border-radius:8px; font-size:13.5px; font-weight:500; background:#e6f4ea; color:#137333; border:1px solid #b7dfbf; }
+    [data-theme="dark"] .today-note { background:#183024; color:#81c995; border-color:#264d38; }
     .acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .status { font-size:14px; color:var(--mut); margin-top:10px; min-height:20px; }
     .sec-latest { padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--bd); }
@@ -66,6 +68,7 @@
       <div class="hero">
         <h1 id="bookTitle">Đọc Truyện</h1>
         <div class="meta" id="bookMeta"></div>
+        <div id="todayNotice" class="today-note hide"></div>
         <div class="acts">
           <button class="btn pri" id="bResume">Đọc từ đầu</button>
           <button class="btn" id="bUpdate">🔄 Yêu cầu Cập nhật</button>
@@ -139,6 +142,44 @@
     let theme = localStorage.getItem('theme') || 'sepia';
     if (!THEMES.includes(theme)) theme = 'sepia';
 
+    function getTodayVN() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      }).formatToParts(new Date());
+      const d = (parts.find(p => p.type === 'day') || {}).value || '';
+      const m = (parts.find(p => p.type === 'month') || {}).value || '';
+      const y = (parts.find(p => p.type === 'year') || {}).value || '';
+      return `${d}/${m}/${y}`;
+    }
+
+    function parseUpdatedDate(str) {
+      if (!str) return null;
+      const s = String(str).trim();
+      let m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}:\d{2}))?/);
+      if (m) {
+        return {
+          dateStr: `${m[1].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[3]}`,
+          timeStr: m[4] || '',
+        };
+      }
+      m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}:\d{2}))?/);
+      if (m) {
+        return {
+          dateStr: `${m[3].padStart(2, '0')}/${m[2].padStart(2, '0')}/${m[1]}`,
+          timeStr: m[4] || '',
+        };
+      }
+      return null;
+    }
+
+    function checkUpdatedToday() {
+      const parsed = parseUpdatedDate(toc && toc.updated_at);
+      return parsed && parsed.dateStr === getTodayVN() ? parsed : null;
+    }
+
     // === TTS liền mạch (Web Audio API cắt khoảng lặng + gom đoạn ngắn) ===
     const CLOUD_VOICES = [
       { id: 'cloud:hoaimy', label: 'Giọng Nữ AI (Hoài My)' },
@@ -155,7 +196,7 @@
     let audioCtx = null;
     const activeSources = new Set();
     let uiTimers = [];
-    const audioCache = new Map(); // key -> Promise<{ buffer, engine }>
+    const audioCache = new Map();
 
     $('tRate').value = ['0.8','0.9','1','1.15','1.3','1.5','1.75','2'].includes(String(ttsRate)) ? String(ttsRate) : '1.15';
     $('tAuto').checked = ttsAutoNext;
@@ -242,7 +283,6 @@
       return chunks;
     }
 
-    // Gom các đoạn xuống dòng ngắn lại thành từng cụm đọc liền mạch (~175 ký tự)
     function buildSpeakQueue(startIdx, maxLen = 175) {
       const queue = [];
       let buf = null;
@@ -283,7 +323,6 @@
       return queue;
     }
 
-    // Tự động cắt khoảng lặng thừa ở đầu & cuối MP3 để chuyển đoạn liền mạch
     function trimSilence(ctx, buffer, threshold = 0.006, padStartSec = 0.02, padEndSec = 0.05) {
       const ch = buffer.getChannelData(0);
       const sr = buffer.sampleRate;
@@ -457,7 +496,6 @@
         return;
       }
 
-      // Chế độ 1: Giọng Cloud Tiếng Việt phát liền mạch bằng Web Audio API
       if (voiceVal.startsWith('cloud:')) {
         const cloudKey = voiceVal.slice(6);
         const ctx = ensureAudioCtx();
@@ -479,7 +517,6 @@
               const idx = scheduledUpTo;
               const item = queue[idx];
 
-              // Tải trước 3 cụm tiếp theo song song trong nền
               for (let pf = idx + 1; pf <= Math.min(queue.length - 1, idx + 3); pf++) {
                 fetchCloudAudio(cloudKey, queue[pf].text).catch(() => {});
               }
@@ -550,7 +587,6 @@
         return;
       }
 
-      // Chế độ 2: Giọng cài sẵn trong máy (VD Edge Hoài My / Nam Minh Offline-Online)
       if (!hasSpeechAPI) {
         updateTtsUI('Trình duyệt không hỗ trợ giọng nội bộ');
         pauseTts();
@@ -682,6 +718,17 @@
       $('brand').textContent = toc.title || 'Đọc Truyện';
       $('bookTitle').textContent = toc.title || 'Đọc Truyện';
       $('bookMeta').textContent = `Tổng số: ${chaps.length} chương` + (toc.updated_at ? ` • Cập nhật: ${toc.updated_at}` : '');
+
+      const todayInfo = checkUpdatedToday();
+      const notice = $('todayNotice');
+      if (todayInfo) {
+        const atTime = todayInfo.timeStr ? ` (lúc ${todayInfo.timeStr})` : '';
+        notice.textContent = `✅ Hôm nay đã cập nhật rồi${atTime} — không cần bấm yêu cầu thêm.`;
+        notice.classList.remove('hide');
+      } else {
+        notice.textContent = '';
+        notice.classList.add('hide');
+      }
     }
 
     async function loadToc() {
@@ -708,6 +755,7 @@
       $('ttsBar').classList.add('hide');
       $('home').classList.remove('hide');
       document.title = toc.title || 'Đọc Truyện';
+      updateBookHeader();
       updateResumeBtn();
       renderLatest();
       renderGrid();
@@ -791,6 +839,14 @@
 
     $('bUpdate').onclick = async () => {
       if (updating) return;
+      const todayInfo = checkUpdatedToday();
+      if (todayInfo) {
+        const atTime = todayInfo.timeStr ? ` lúc ${todayInfo.timeStr}` : '';
+        if (!confirm(`Truyện hôm nay đã cập nhật rồi${atTime}. Bạn vẫn muốn yêu cầu kiểm tra lại chứ?`)) {
+          return;
+        }
+      }
+
       const btn = $('bUpdate'), st = $('upStatus');
       updating = true;
       btn.disabled = true;
