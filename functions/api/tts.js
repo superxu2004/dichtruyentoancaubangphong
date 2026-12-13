@@ -1,5 +1,7 @@
 const TRUSTED_CLIENT_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
-const SEC_MS_GEC_VERSION = '1-130.0.2849.68';
+const CHROMIUM_FULL_VERSION = '143.0.3650.75';
+const CHROMIUM_MAJOR_VERSION = '143';
+const SEC_MS_GEC_VERSION = `1-${CHROMIUM_FULL_VERSION}`;
 
 const EDGE_VOICES = {
   hoaimy: 'vi-VN-HoaiMyNeural',
@@ -14,6 +16,20 @@ function escapeXml(s) {
     "'": '&apos;',
     '"': '&quot;',
   }[c]));
+}
+
+function generateMuid() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function edgeTimestamp() {
+  const d = new Date();
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad = n => String(n).padStart(2, '0');
+  return `${days[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${pad(d.getUTCDate())} ${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} GMT+0000 (Coordinated Universal Time)`;
 }
 
 async function generateSecMsGec() {
@@ -44,14 +60,19 @@ async function fetchEdgeTts(text, voiceKey) {
   const resp = await fetch(wsUrl, {
     headers: {
       'Upgrade': 'websocket',
+      'Pragma': 'no-cache',
+      'Cache-Control': 'no-cache',
       'Origin': 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0',
+      'Accept-Encoding': 'gzip, deflate, br, zstd',
+      'Accept-Language': 'en-US,en;q=0.9',
+      'User-Agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${CHROMIUM_MAJOR_VERSION}.0.0.0 Safari/537.36 Edg/${CHROMIUM_MAJOR_VERSION}.0.0.0`,
+      'Cookie': `muid=${generateMuid()};`,
     },
   });
 
   const ws = resp.webSocket;
   if (!ws) {
-    throw new Error('Edge WebSocket unavailable: HTTP ' + resp.status);
+    throw new Error(`Edge WS HTTP ${resp.status}`);
   }
   ws.accept();
 
@@ -68,7 +89,7 @@ async function fetchEdgeTts(text, voiceKey) {
       else resolve(data);
     };
 
-    const timer = setTimeout(() => finish(new Error('Edge TTS timeout')), 5000);
+    const timer = setTimeout(() => finish(new Error('Edge TTS timeout')), 8000);
 
     ws.addEventListener('message', event => {
       if (typeof event.data === 'string') {
@@ -99,11 +120,11 @@ async function fetchEdgeTts(text, voiceKey) {
     });
 
     ws.addEventListener('error', () => finish(new Error('Edge WS error')));
-    ws.addEventListener('close', () => {
-      if (!settled) finish(new Error('Edge WS closed early'));
+    ws.addEventListener('close', e => {
+      if (!settled) finish(new Error(`Edge WS closed (${e.code || 0})`));
     });
 
-    const ts = new Date().toISOString();
+    const ts = edgeTimestamp();
     ws.send(
       `X-Timestamp:${ts}\r\n` +
       `Content-Type:application/json; charset=utf-8\r\n` +
@@ -119,13 +140,29 @@ async function fetchEdgeTts(text, voiceKey) {
     ws.send(
       `X-RequestId:${reqId}\r\n` +
       `Content-Type:application/ssml+xml\r\n` +
+      `X-Timestamp:${ts}Z\r\n` +
       `Path:ssml\r\n\r\n` +
       ssml
     );
   });
 }
 
-async function fetchGoogleTts(text) {
+function splitForGoogle(text, maxLen = 175) {
+  if (text.length <= maxLen) return [text];
+  const out = [];
+  let rem = text;
+  while (rem.length > maxLen) {
+    let cut = Math.max(rem.lastIndexOf('. ', maxLen), rem.lastIndexOf('! ', maxLen), rem.lastIndexOf('? ', maxLen), rem.lastIndexOf(', ', maxLen));
+    if (cut < 60) cut = rem.lastIndexOf(' ', maxLen);
+    if (cut < 60) cut = maxLen;
+    out.push(rem.slice(0, cut + 1).trim());
+    rem = rem.slice(cut + 1).trim();
+  }
+  if (rem) out.push(rem);
+  return out;
+}
+
+async function fetchGoogleOne(text) {
   const encoded = encodeURIComponent(text);
   const urls = [
     `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encoded}`,
@@ -158,24 +195,58 @@ async function fetchGoogleTts(text) {
   throw lastErr || new Error('Google TTS failed');
 }
 
+async function fetchGoogleTts(text) {
+  const parts = splitForGoogle(text, 175);
+  const buffers = [];
+  for (const p of parts) {
+    buffers.push(await fetchGoogleOne(p));
+  }
+  if (buffers.length === 1) return buffers[0];
+  const total = buffers.reduce((s, b) => s + b.byteLength, 0);
+  const merged = new Uint8Array(total);
+  let off = 0;
+  for (const b of buffers) {
+    merged.set(b, off);
+    off += b.byteLength;
+  }
+  return merged;
+}
+
 export async function onRequestGet(context) {
   const reqUrl = new URL(context.request.url);
   const rawText = (reqUrl.searchParams.get('text') || '').replace(/\s+/g, ' ').trim();
   const voice = (reqUrl.searchParams.get('voice') || 'hoaimy').toLowerCase();
+  const isDebug = reqUrl.searchParams.get('debug') === '1';
 
   if (!rawText) {
     return new Response('Missing text', { status: 400 });
   }
-  const text = rawText.slice(0, 220);
+  const text = rawText.slice(0, 450);
+
+  if (isDebug) {
+    const info = { voice, text };
+    try {
+      const b = await fetchEdgeTts(text, voice === 'namminh' ? 'namminh' : 'hoaimy');
+      info.edgeOk = true;
+      info.edgeBytes = b.byteLength;
+    } catch (e) {
+      info.edgeOk = false;
+      info.edgeError = String(e.message || e);
+    }
+    return new Response(JSON.stringify(info, null, 2), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  }
 
   let audioBytes = null;
   let usedEngine = voice;
+  let edgeError = '';
 
   if (voice === 'hoaimy' || voice === 'namminh') {
     try {
       audioBytes = await fetchEdgeTts(text, voice);
-    } catch {
-      // Tự động dự phòng sang Google Tiếng Việt nếu Edge tạm nghẽn
+    } catch (e) {
+      edgeError = String(e.message || e).replace(/[^\x20-\x7E]/g, '').slice(0, 140);
       usedEngine = 'google-fallback';
     }
   }
@@ -188,12 +259,12 @@ export async function onRequestGet(context) {
     }
   }
 
-  return new Response(audioBytes, {
-    status: 200,
-    headers: {
-      'Content-Type': 'audio/mpeg',
-      'Cache-Control': 'public, max-age=86400',
-      'X-TTS-Engine': usedEngine,
-    },
-  });
+  const headers = {
+    'Content-Type': 'audio/mpeg',
+    'Cache-Control': 'public, max-age=86400',
+    'X-TTS-Engine': usedEngine,
+  };
+  if (edgeError) headers['X-TTS-Error'] = edgeError;
+
+  return new Response(audioBytes, { status: 200, headers });
 }
