@@ -27,19 +27,13 @@ SOURCES = [
         "url": "https://m.xsw.tw/1755855/",
         "referer": "https://m.xsw.tw/",
     },
-    {
-        "name": "ttkan.co",
-        "type": "ttkan",
-        "url": "https://www.ttkan.co/novel/chapters/binghemoshi_wodunjilebaiyiwuzi-jiyidehai",
-        "referer": "https://www.ttkan.co/",
-    },
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, CHAPS, SCRIPTS = ROOT / "data", ROOT / "data" / "chapters", ROOT / "scripts"
 META, GLOSSARY, STATE, FLAG = DATA / "book_meta.json", DATA / "glossary.json", DATA / "state.json", ROOT / ".has_more"
 JUNK = re.compile(
-    r"novel543|xsw\.tw|ixdzs8|愛下電子書|爱下电子书|ttkan|天天看小說|天天看小说|wa01\.com|小說網|小说网|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|請點擊下一頁|请点击下一页|繼續閱讀|继续阅读|請記住本站|請收藏本站|请收藏本站|最新章節|溫馨提示|免費閱讀|手機閱讀|手機版|手机版|筆趣閣|章節報錯|章节报错|加入書籤|加入书签",
+    r"novel543|xsw\.tw|ixdzs8|愛下電子書|爱下电子书|小說網|小说网|本章未完|請翻頁|请翻页|點擊下一頁|点击下一页|請點擊下一頁|请点击下一页|繼續閱讀|继续阅读|請記住本站|請收藏本站|请收藏本站|最新章節|溫馨提示|免費閱讀|手機閱讀|手機版|手机版|筆趣閣|章節報錯|章节报错|加入書籤|加入书签",
     re.I,
 )
 SKIP_LINK_TXT = re.compile(
@@ -356,7 +350,6 @@ def parse_dir_ixdzs8(html, url, f=None):
         if txt and not SKIP_LINK_TXT.match(txt) and pid not in found:
             found[pid] = {"url": u, "title": txt}
 
-    # Dự phòng nếu ixdzs8 tải mục lục bằng Ajax (/novel/clist/)
     if len(found) < 10 and f is not None and bid:
         try:
             res = f.post_json("https://ixdzs8.com/novel/clist/", {"bid": bid}, ref=url)
@@ -372,58 +365,6 @@ def parse_dir_ixdzs8(html, url, f=None):
                         found[pid] = {"url": f"https://ixdzs8.com/read/{bid}/p{pid}.html", "title": ct}
         except Exception as e:
             print(f"    [ixdzs8] Không gọi được API mục lục phụ: {str(e)[:100]}")
-
-    if not found:
-        return title, []
-    chaps = [found[k] for k in sorted(found.keys())]
-    return title, chaps
-
-
-def parse_dir_ttkan(html, url, f=None):
-    m_slug = re.search(r"/novel/chapters/([^/?#]+)", url)
-    slug = m_slug.group(1) if m_slug else ""
-    soup = BeautifulSoup(html, "html.parser")
-    el = soup.select_one("h1, .novel_info h1, .title, title")
-    title = re.sub(r"[-_|｜].*$", "", el.get_text(strip=True)).strip() if el else ""
-
-    pat_pagea = re.compile(rf"/novel/pagea/{re.escape(slug)}_(\d+)\.html$", re.I)
-    pat_direct = re.compile(rf"novel_id={re.escape(slug)}.*?page=(\d+)", re.I)
-    found = {}
-
-    for a in soup.find_all("a", href=True):
-        href = a["href"].strip()
-        if not href or href.startswith(("#", "javascript:")):
-            continue
-        u = urljoin(url, href).split("#")[0]
-        m = pat_pagea.search(urlparse(u).path)
-        if not m:
-            m = pat_direct.search(u)
-            if m:
-                u = f"https://www.ttkan.co/novel/pagea/{slug}_{m.group(1)}.html"
-        if not m:
-            continue
-        cid = int(m.group(1))
-        txt = a.get_text(" ", strip=True)
-        if txt and not SKIP_LINK_TXT.match(txt) and cid not in found:
-            found[cid] = {"url": u.split("?")[0], "title": txt}
-
-    # Dự phòng nếu ttkan.co nạp danh sách qua API AMP JSON
-    if len(found) < 20 and f is not None and slug:
-        try:
-            api_u = f"https://www.ttkan.co/api/nq/amp_novel_chapters?language=tw&novel_id={slug}"
-            raw_json = f.get(api_u, ref=url)
-            data = json.loads(raw_json)
-            for it in (data.get("items") or []):
-                cid = it.get("chapter_id")
-                ct = (it.get("chapter_name") or "").strip()
-                if cid is not None and ct:
-                    c_int = int(cid)
-                    found[c_int] = {
-                        "url": f"https://www.ttkan.co/novel/pagea/{slug}_{c_int}.html",
-                        "title": ct,
-                    }
-        except Exception as e:
-            print(f"    [ttkan] Không đọc được API AMP mục lục: {str(e)[:100]}")
 
     if not found:
         return title, []
@@ -523,8 +464,6 @@ def parse_dir_by_source(src, html, f=None):
         return parse_dir_novel543(html, src["url"])
     if st == "ixdzs8":
         return parse_dir_ixdzs8(html, src["url"], f=f)
-    if st == "ttkan":
-        return parse_dir_ttkan(html, src["url"], f=f)
     return parse_dir_xsw_tw(html, src["url"], f=f)
 
 
@@ -551,8 +490,7 @@ def get_paras(soup):
 
 
 def next_part(src_type, html, soup, cur, base_prefix, stem_path, fname, idx, total, stem_url, visited, known):
-    # ixdzs8 và ttkan luôn hiển thị trọn vẹn 1 chương trên 1 trang, không nối sang trang khác
-    if src_type in ("ixdzs8", "ttkan"):
+    if src_type == "ixdzs8":
         return None
 
     if src_type == "xsw_tw":
@@ -719,7 +657,7 @@ def find_anchor_index(chaps, st, ref_titles, target_zh_num):
 
 
 def scan_all_sources(f, st):
-    """Quét song song mục lục tất cả các nguồn và tự căn chỉnh mốc chương chống trùng lặp."""
+    """Quét song song mục lục các nguồn và tự căn chỉnh mốc chương chống trùng lặp."""
     loaded = []
     for src in SOURCES:
         try:
@@ -798,13 +736,14 @@ class Translator:
 
     def __init__(self, keys, glos):
         self.glos = glos
+        self.quota_strikes = {}
         self.pool = self._build_pool(keys)
         self.idx = 0
 
     def _build_pool(self, keys):
-        # Bỏ hẳn bản lite và dòng 2.5 đã ngừng hỗ trợ
+        # Bỏ hẳn model tạo ảnh/âm thanh, model đã gỡ và bản lite
         skip = (
-            "embedding", "imagen", "image", "omni", "veo", "aqa", "tts", "audio",
+            "embedding", "imagen", "image", "banana", "argon", "omni", "veo", "aqa", "tts", "audio",
             "robotics", "computer-use", "deep-research", "gemma", "vision", "live",
             "lite", "gemini-2.5", "gemini-2.0", "gemini-1.",
         )
@@ -823,15 +762,15 @@ class Translator:
 
             def score_model(x):
                 xl = x.lower()
-                if "pro" in xl:
-                    return 0
                 if "3.8-flash" in xl:
-                    return 1
+                    return 0
                 if "3.7-flash" in xl:
-                    return 2
+                    return 1
                 if "3.6-flash" in xl:
-                    return 3
+                    return 2
                 if "3.5-flash" in xl:
+                    return 3
+                if "pro" in xl:
                     return 4
                 if "flash" in xl:
                     return 5
@@ -853,7 +792,6 @@ class Translator:
                     if any(k in msg for k in ("429", "resource_exhausted", "quota")):
                         saw_quota = True
                     elif any(k in msg for k in self.TRANSIENT_ERRS):
-                        # Giữ lại cả các model đang 503/504 để xoay vòng khi máy chủ hạ tải
                         bak.append(m_name)
             chosen = (ok + [m for m in bak if m not in ok])[:6]
             for m_name in chosen:
@@ -863,7 +801,7 @@ class Translator:
             if saw_quota:
                 raise StopBatch("Tất cả model bản mạnh (Pro/Flash) đều hết hạn mức ngày -> tạm dừng chờ hồi lượt (không hạ cấp xuống lite).", True)
             raise RuntimeError("Không tìm thấy model bản mạnh nào khả dụng.")
-        print("[Pool Chuẩn Cao (Không dùng Lite)] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
+        print(f"[Pool Chuẩn Cao | {len(keys)} key] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
         return pool
 
     def ask(self, prompt, sys_msg=None, temp=0.2, json_mode=False):
@@ -878,27 +816,40 @@ class Translator:
 
         while self.pool:
             c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
+            slot_key = f"{k_lbl}:{m_name}"
             try:
                 r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
+                self.quota_strikes[slot_key] = 0
                 return (r.text or "").strip()
             except Exception as e:
                 short = str(e).replace("\n", " ")[:140]
                 msg = short.lower()
 
-                # 1. Hết hạn mức (429 / quota)
+                # 1. Hết hạn mức (429 / quota) -> phân biệt giới hạn theo phút vs hết hẳn ngày
                 if any(k in msg for k in ("429", "resource_exhausted", "quota")):
-                    if "day" not in msg and "limit: 0" not in msg and len(self.pool) == 1:
-                        time.sleep(15)
-                        continue
-                    print(f"  [Hết quota] Bỏ {k_lbl}:{m_name} ({short})")
-                    self.pool.pop(self.idx % len(self.pool))
-                    if self.pool:
-                        self.idx %= len(self.pool)
+                    is_hard_limit = any(k in msg for k in ("limit: 0", "per day", "perday", "daily"))
+                    strikes = self.quota_strikes.get(slot_key, 0) + 1
+                    self.quota_strikes[slot_key] = strikes
+
+                    if is_hard_limit or strikes >= 2:
+                        print(f"  [Hết quota] Bỏ {slot_key} ({short})")
+                        self.pool.pop(self.idx % len(self.pool))
+                        if self.pool:
+                            self.idx %= len(self.pool)
+                    else:
+                        if len(self.pool) > 1:
+                            self.idx = (self.idx + 1) % len(self.pool)
+                            _, nk, nm = self.pool[self.idx]
+                            print(f"  [429 tạm thời] Cho {slot_key} nghỉ, xoay sang {nk}:{nm}...")
+                            time.sleep(5)
+                        else:
+                            print(f"  [429 tạm thời] Chờ 22s để hồi giới hạn phút cho {slot_key}...")
+                            time.sleep(22)
                     continue
 
                 # 2. Model đã bị gỡ (404) -> bỏ khỏi pool
                 if "404" in msg or "not_found" in msg or "no longer available" in msg:
-                    print(f"  [Bỏ model cũ] {k_lbl}:{m_name} ({short})")
+                    print(f"  [Bỏ model cũ] {slot_key} ({short})")
                     self.pool.pop(self.idx % len(self.pool))
                     if self.pool:
                         self.idx %= len(self.pool)
@@ -910,7 +861,7 @@ class Translator:
                     if len(self.pool) > 1:
                         self.idx = (self.idx + 1) % len(self.pool)
                         _, nk, nm = self.pool[self.idx]
-                        print(f"  [Quá tải 503/504 - Vòng {round_num}/{max_rounds}] {k_lbl}:{m_name} -> {nk}:{nm}")
+                        print(f"  [Quá tải 503/504 - Vòng {round_num}/{max_rounds}] {slot_key} -> {nk}:{nm}")
                     if transient_in_round >= len(self.pool):
                         if round_num >= max_rounds:
                             raise StopBatch(f"Máy chủ Google quá tải kéo dài sau {max_rounds} vòng thử lại ({short})", False) from e
@@ -994,7 +945,7 @@ class Translator:
         paras = [p.strip() for p in content.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 7500:
+            if cur and clen + len(p) > 12000:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
@@ -1015,10 +966,9 @@ class Translator:
                     edited_parts.append(out.strip())
                 else:
                     edited_parts.append(ch)
-            except StopBatch:
-                raise
             except Exception as e:
-                print(f"    [Cảnh báo biên tập phần {idx}] Giữ bản gốc: {str(e)[:100]}")
+                # Không hủy bản dịch đã xong nếu bước biên tập gặp 429/503
+                print(f"    [Cảnh báo biên tập phần {idx}] Giữ nguyên bản dịch bước 1 để lưu an toàn ({str(e)[:110]})")
                 edited_parts.append(ch)
             time.sleep(0.6)
 
@@ -1083,7 +1033,7 @@ class Translator:
 
     def learn_new_terms(self, raw_zh, trans_vi):
         known = self.glos.get("terms", {})
-        if len(known) >= 3000:
+        if len(known) >= 3000 or not self.pool:
             return
         try:
             prompt = (
@@ -1132,7 +1082,7 @@ class Translator:
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 4500:
+            if cur and clen + len(p) > 6500:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
@@ -1168,23 +1118,23 @@ class Translator:
         v_title, full_vi = self.clean_leftover_hanzi(v_title, "\n\n".join(parts), sys_msg)
         v_title = self.apply_post_fix(v_title)
         full_vi = self.apply_post_fix(full_vi)
-        print("    [Biên tập] Đang hiệu đính chính tả và văn phong...")
-        v_title, full_vi = self.proofread_chapter(v_title, full_vi, terms_str)
-        v_title, full_vi = self.fix_suspicious_tokens(v_title, full_vi, terms_str)
+        if self.pool:
+            print("    [Biên tập] Đang hiệu đính chính tả và văn phong...")
+            v_title, full_vi = self.proofread_chapter(v_title, full_vi, terms_str)
+        if self.pool:
+            v_title, full_vi = self.fix_suspicious_tokens(v_title, full_vi, terms_str)
         v_title = norm_title(num, self.apply_post_fix(v_title))
         full_vi = self.apply_post_fix(full_vi)
 
         tail = [x.strip() for x in full_vi.splitlines() if x.strip()]
         ctx = "\n".join(tail[-12:])[-2800:]
-        if auto_learn:
+        if auto_learn and self.pool:
             self.learn_new_terms(r_text, full_vi)
         return v_title, full_vi, ctx
 
 
 def detect_source_for_url(url):
     low = (url or "").lower()
-    if "wa01.com" in low or "ttkan.co" in low:
-        return next((s for s in SOURCES if s["type"] == "ttkan"), SOURCES[0])
     for s in SOURCES:
         if urlparse(s["url"]).netloc in low:
             return s
@@ -1210,6 +1160,23 @@ def fetch_with_failover(f, loaded, cur_entry, cur_item, fallback_num=None):
             loaded, tried, cur_item["title"], extract_zh_num(cur_item["title"]), fallback_num=fallback_num
         )
     raise last_err or RuntimeError("Không tải được nội dung từ bất kỳ nguồn nào.")
+
+
+def load_api_keys():
+    raw_parts = [
+        os.getenv("GEMINI_API_KEY", ""),
+        os.getenv("GEMINI_API_KEY_2", ""),
+        os.getenv("GEMINI_API_KEY_3", ""),
+    ]
+    keys = []
+    for raw in raw_parts:
+        for k in re.split(r"[\s,;]+", raw):
+            k = k.strip()
+            if k and k not in keys:
+                keys.append(k)
+    if not keys:
+        raise RuntimeError("Thiếu biến môi trường GEMINI_API_KEY.")
+    return keys
 
 
 def main():
@@ -1243,7 +1210,7 @@ def main():
         return
 
     CHAPS.mkdir(parents=True, exist_ok=True)
-    keys = [k.strip() for k in re.split(r"[\s,;]+", os.environ["GEMINI_API_KEY"]) if k.strip()]
+    keys = load_api_keys()
     quota_hit, done, pending, rem = False, 0, [], 0
     try:
         tr = Translator(keys, glos)
