@@ -4,6 +4,13 @@ const ALLOWED_HOSTS = new Set([
   'm.xsw.tw',
   'www.xsw.tw',
   'xsw.tw',
+  'ixdzs8.com',
+  'www.ixdzs8.com',
+  'www.ttkan.co',
+  'ttkan.co',
+  'cn.ttkan.co',
+  'www.wa01.com',
+  'wa01.com',
 ]);
 
 export async function onRequestGet(context) {
@@ -36,7 +43,7 @@ export async function onRequestGet(context) {
       redirect: 'follow',
       headers: {
         'User-Agent': ua,
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8',
         'Accept-Language': 'zh-TW,zh;q=0.9,vi;q=0.8,en;q=0.7',
         'Referer': ref,
         'Cache-Control': 'no-cache',
