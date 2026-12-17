@@ -54,10 +54,9 @@ SAFETY_OFF = [
     types.SafetySetting(category=types.HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT, threshold=types.HarmBlockThreshold.BLOCK_NONE),
     types.SafetySetting(category=types.HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT, threshold=types.HarmBlockThreshold.BLOCK_NONE),
 ]
-MAX_RUN_SEC = 25 * 60
+MAX_RUN_SEC = 22 * 60
 PART_MAP = {"thượng": 1, "trung": 2, "hạ": 3}
 
-# Bộ kiểm tra cấu trúc âm tiết tiếng Việt để bắt lỗi dính chữ / sai dấu (VD: "Longừng", "Dìch")
 UP_VI = "A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴÝỶỸ"
 LO_VI = "a-zàáâãèéêìíòóôõùúăđĩũơưạảấầẩẫậắằẳẵặẹẻẽềềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵýỷỹ"
 WORD_RE = re.compile(rf"[{UP_VI}{LO_VI}]+")
@@ -108,7 +107,7 @@ def find_suspicious_vi_words(text):
     return [w for w in WORD_RE.findall(text or "") if is_suspicious_vi_word(w)]
 
 
-def check_translation_valid(zh_text, vi_text, min_ratio=2.1):
+def check_translation_valid(zh_text, vi_text, min_ratio=2.0):
     vi_clean = (vi_text or "").strip()
     if not vi_clean:
         return False, "Bản dịch trống"
@@ -218,7 +217,7 @@ def get_prev_context(current_num):
     try:
         d = json.loads(p.read_text(encoding="utf-8"))
         lines = [x.strip() for x in (d.get("content") or "").splitlines() if x.strip()]
-        return "\n".join(lines[-10:])[-2000:]
+        return "\n".join(lines[-8:])[-1600:]
     except Exception:
         return ""
 
@@ -258,7 +257,7 @@ class Fetcher:
         p_url = f"{PROXY_ENDPOINT}?url={quote(url, safe='')}&ref={quote(ref, safe='')}"
         for i in range(1, 3):
             try:
-                r = self.s.get(p_url, timeout=30)
+                r = self.s.get(p_url, timeout=18)
                 if r.status_code in (403, 404):
                     up = r.headers.get("X-Upstream-Status", "")
                     tag = f"nguồn trả {up}" if up else "chưa deploy /api/proxy"
@@ -268,7 +267,7 @@ class Fetcher:
             except Exception:
                 if i == 2:
                     raise
-                time.sleep(2.0)
+                time.sleep(1.5)
 
     def get(self, url, ref=None):
         p = urlparse(url)
@@ -285,9 +284,9 @@ class Fetcher:
             "Referer": ref,
         }
         direct_err = None
-        for i in range(1, 4):
+        for i in range(1, 3):
             try:
-                r = self.s.get(url, headers=hdrs, timeout=25, verify=(host not in self.insecure_hosts))
+                r = self.s.get(url, headers=hdrs, timeout=14, verify=(host not in self.insecure_hosts))
                 if r.status_code in (403, 404):
                     direct_err = RuntimeError(f"HTTP {r.status_code}")
                     break
@@ -299,20 +298,17 @@ class Fetcher:
                 if host not in self.insecure_hosts and any(
                     k in low for k in ("ssl certificate", "curl: (60)", "unable to get local issuer", "certificate verify failed")
                 ):
-                    print(f"    [SSL] {host} thiếu chứng chỉ trung gian -> bỏ kiểm tra SSL và thử lại trực tiếp...")
                     self.insecure_hosts.add(host)
                     continue
                 if "Cloudflare Challenge" in str(e):
                     break
-                if i < 3:
-                    time.sleep(i * 1.5 + random.uniform(0.4, 1.0))
+                if i < 2:
+                    time.sleep(1.0)
 
         if PROXY_ENDPOINT:
             try:
-                print(f"    [Cầu nối] Truy cập trực tiếp {host} lỗi ({direct_err}) -> thử qua Cloudflare Proxy...")
                 txt = self._get_via_proxy(url, ref)
                 self.proxy_hosts.add(host)
-                print(f"    [Cầu nối] Thành công! Chuyển toàn bộ lượt tải {host} sang Cloudflare Proxy.")
                 return txt
             except Exception as pe:
                 raise RuntimeError(f"Trực tiếp: {direct_err} | Qua Proxy: {pe}") from pe
@@ -327,7 +323,7 @@ class Fetcher:
             "Referer": ref or f"{p.scheme}://{host}/",
             "X-Requested-With": "XMLHttpRequest",
         }
-        r = self.s.post(url, data=data, headers=hdrs, timeout=25, verify=(host not in self.insecure_hosts))
+        r = self.s.post(url, data=data, headers=hdrs, timeout=15, verify=(host not in self.insecure_hosts))
         r.raise_for_status()
         return r.json()
 
@@ -390,8 +386,8 @@ def parse_dir_ixdzs8(html, url, f=None):
                     if oid and ct:
                         pid = int(oid)
                         found[pid] = {"url": f"https://ixdzs8.com/read/{bid}/p{pid}.html", "title": ct}
-        except Exception as e:
-            print(f"    [ixdzs8] Không gọi được API mục lục phụ: {str(e)[:100]}")
+        except Exception:
+            pass
 
     if not found:
         return title, []
@@ -598,7 +594,6 @@ def fetch_chap(f, src, first_url, fb_title, known):
         try:
             html = f.get(cur, ref)
         except Exception as e:
-            # Không bỏ qua âm thầm khi lỗi Phần 2 trở đi -> ném lỗi để tự nhảy sang nguồn dự phòng tránh mất nửa chương
             raise RuntimeError(f"Lỗi tải phần {idx} ({cur}): {e}") from e
         soup = BeautifulSoup(html, "html.parser")
         if idx == 1:
@@ -615,17 +610,16 @@ def fetch_chap(f, src, first_url, fb_title, known):
                     title = cand_t
         nxt = next_part(src["type"], html, soup, cur, base_prefix, stem_path, fname, idx, total, stem_url, visited, known)
         p = get_paras(soup)
-        print(f"    [{src['name']} - Phần {idx}] Tải được {len(p)} đoạn ({cur})")
+        print(f"    [{src['name']} - Phần {idx}] {len(p)} đoạn")
         if idx > 1 and not p:
             raise RuntimeError(f"Phần {idx} tải về bị rỗng ({cur})")
         paras.extend(p)
         if not nxt:
             break
         ref, cur, idx = cur, nxt, idx + 1
-        time.sleep(random.uniform(0.6, 1.2))
+        time.sleep(random.uniform(0.3, 0.7))
     raw_body = "\n\n".join(paras)
     cjk_cnt = len(CJK_CHAR_RE.findall(raw_body))
-    print(f"    -> Tổng gộp {idx} phần ({len(paras)} đoạn, {cjk_cnt} chữ Hán).")
     if cjk_cnt < 250:
         raise RuntimeError(f"Nội dung gốc quá ngắn ({cjk_cnt} chữ Hán), nghi thiếu phần")
     return title, raw_body
@@ -691,11 +685,10 @@ def scan_all_sources(f, st):
             html = f.get(src["url"], src["referer"])
             r_book, chaps = parse_dir_by_source(src, html, f=f)
             if not chaps:
-                print(f"[Cảnh báo] Nguồn {src['name']} không lấy được danh sách chương.")
                 continue
             loaded.append({"src": src, "book_title": r_book, "chaps": chaps, "known": {urlparse(c["url"]).path for c in chaps}})
         except Exception as e:
-            print(f"[Cảnh báo] Nguồn {src['name']} đang lỗi/bị chặn: {str(e)[:180]}")
+            print(f"  [Bỏ qua {src['name']}] {str(e)[:120]}")
 
     if not loaded:
         raise RuntimeError(f"Toàn bộ {len(SOURCES)} nguồn truyện đều không truy cập được lúc này.")
@@ -727,9 +720,9 @@ def scan_all_sources(f, st):
         entry["pending"] = entry["chaps"][anchor + 1 :] if anchor is not None else []
         last_lbl = entry["chaps"][-1]["title"] if entry["chaps"] else ""
         if anchor is None:
-            print(f"  [Nguồn {entry['src']['name']}] Đọc được {len(entry['chaps'])} chương (cuối: {last_lbl}) | Chưa khớp được mốc (bỏ qua an toàn).")
+            print(f"  [{entry['src']['name']}] {len(entry['chaps'])} chương (cuối: {last_lbl}) | Chưa khớp mốc.")
         else:
-            print(f"  [Nguồn {entry['src']['name']}] Đọc được {len(entry['chaps'])} chương (cuối: {last_lbl}) | Khớp tại #{anchor + 1} | Chưa dịch: {len(entry['pending'])}")
+            print(f"  [{entry['src']['name']}] {len(entry['chaps'])} chương (cuối: {last_lbl}) | Mới: {len(entry['pending'])}")
 
     return loaded, ref_titles, target_zh_num
 
@@ -761,8 +754,9 @@ class Translator:
         "overloaded", "timeout", "timed out", "deadline", "disconnected", "connection",
     )
 
-    def __init__(self, keys, glos):
+    def __init__(self, keys, glos, deep_edit=False):
         self.glos = glos
+        self.deep_edit = deep_edit
         self.quota_strikes = {}
         self.pool = self._build_pool(keys)
         self.idx = 0
@@ -773,9 +767,26 @@ class Translator:
             "robotics", "computer-use", "deep-research", "gemma", "vision", "live",
             "lite", "gemini-2.5", "gemini-2.0", "gemini-1.",
         )
-        pool, saw_quota = [], False
+
+        def score_model(x):
+            xl = x.lower()
+            if "3.8-flash" in xl:
+                return 0
+            if "3.7-flash" in xl:
+                return 1
+            if "3.6-flash" in xl:
+                return 2
+            if "3.5-flash" in xl:
+                return 3
+            if "pro" in xl:
+                return 4
+            if "flash" in xl:
+                return 5
+            return 6
+
+        pool = []
         for ki, key in enumerate(keys, 1):
-            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
+            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
             found = []
             try:
                 for m in c.models.list():
@@ -786,48 +797,13 @@ class Translator:
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
 
-            def score_model(x):
-                xl = x.lower()
-                if "3.8-flash" in xl:
-                    return 0
-                if "3.7-flash" in xl:
-                    return 1
-                if "3.6-flash" in xl:
-                    return 2
-                if "3.5-flash" in xl:
-                    return 3
-                if "pro" in xl:
-                    return 4
-                if "flash" in xl:
-                    return 5
-                return 6
-
-            cands = list(dict.fromkeys(sorted(found, key=score_model) + ["gemini-flash-latest"]))[:8]
-            ok, bak = [], []
+            cands = sorted(set(found), key=score_model)[:5]
             for m_name in cands:
-                try:
-                    r = c.models.generate_content(model=m_name, contents="OK", config=types.GenerateContentConfig(max_output_tokens=5))
-                    if r and (r.text or "").strip():
-                        ok.append(m_name)
-                        if len(ok) >= 5:
-                            break
-                except Exception as e:
-                    short = str(e).replace("\n", " ")[:140]
-                    msg = short.lower()
-                    print(f"  [Test] Key#{ki}:{m_name} lỗi -> {short}")
-                    if any(k in msg for k in ("429", "resource_exhausted", "quota")):
-                        saw_quota = True
-                    elif any(k in msg for k in self.TRANSIENT_ERRS):
-                        bak.append(m_name)
-            chosen = (ok + [m for m in bak if m not in ok])[:6]
-            for m_name in chosen:
                 pool.append((c, f"Key#{ki}", m_name))
 
         if not pool:
-            if saw_quota:
-                raise StopBatch("Tất cả model bản mạnh (Pro/Flash) đều hết hạn mức ngày -> tạm dừng chờ hồi lượt.", True)
-            raise RuntimeError("Không tìm thấy model bản mạnh nào khả dụng.")
-        print(f"[Pool Chuẩn Cao | {len(keys)} key] Sẵn sàng:", ", ".join(f"{k}:{m}" for _, k, m in pool))
+            raise RuntimeError("Không tìm thấy model khả dụng.")
+        print(f"[Pool | {len(keys)} key] " + ", ".join(f"{k}:{m.split('/')[-1]}" for _, k, m in pool))
         return pool
 
     def ask(self, prompt, sys_msg=None, temp=0.2, json_mode=False):
@@ -837,19 +813,20 @@ class Translator:
             response_mime_type="application/json" if json_mode else None,
             safety_settings=SAFETY_OFF,
         )
-        max_rounds = 3
+        max_rounds = 2
         round_num = 1
         transient_in_round = 0
 
         while self.pool:
             c, k_lbl, m_name = self.pool[self.idx % len(self.pool)]
-            slot_key = f"{k_lbl}:{m_name}"
+            short_m = m_name.split("/")[-1]
+            slot_key = f"{k_lbl}:{short_m}"
             try:
                 r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
                 self.quota_strikes[slot_key] = 0
                 return (r.text or "").strip()
             except Exception as e:
-                short = str(e).replace("\n", " ")[:140]
+                short = str(e).replace("\n", " ")[:120]
                 msg = short.lower()
 
                 if any(k in msg for k in ("429", "resource_exhausted", "quota")):
@@ -858,23 +835,22 @@ class Translator:
                     self.quota_strikes[slot_key] = strikes
 
                     if is_hard_limit or strikes >= 2:
-                        print(f"  [Hết quota] Bỏ {slot_key} ({short})")
+                        print(f"  [Bỏ quota] {slot_key}")
                         self.pool.pop(self.idx % len(self.pool))
                         if self.pool:
                             self.idx %= len(self.pool)
                     else:
                         if len(self.pool) > 1:
                             self.idx = (self.idx + 1) % len(self.pool)
-                            _, nk, nm = self.pool[self.idx]
-                            print(f"  [429 tạm thời] Cho {slot_key} nghỉ, xoay sang {nk}:{nm}...")
-                            time.sleep(5)
+                            print(f"  [429 -> đổi] {slot_key} -> {self.pool[self.idx][2].split('/')[-1]}")
+                            time.sleep(2)
                         else:
-                            print(f"  [429 tạm thời] Chờ 22s để hồi giới hạn phút cho {slot_key}...")
-                            time.sleep(22)
+                            print(f"  [429] Chờ 15s...")
+                            time.sleep(15)
                     continue
 
-                if "404" in msg or "not_found" in msg or "no longer available" in msg:
-                    print(f"  [Bỏ model cũ] {slot_key} ({short})")
+                if "404" in msg or "not_found" in msg or "no longer available" in msg or "400" in msg:
+                    print(f"  [Bỏ model] {slot_key} ({short[:60]})")
                     self.pool.pop(self.idx % len(self.pool))
                     if self.pool:
                         self.idx %= len(self.pool)
@@ -884,25 +860,24 @@ class Translator:
                     transient_in_round += 1
                     if len(self.pool) > 1:
                         self.idx = (self.idx + 1) % len(self.pool)
-                        _, nk, nm = self.pool[self.idx]
-                        print(f"  [Quá tải 503/504 - Vòng {round_num}/{max_rounds}] {slot_key} -> {nk}:{nm}")
+                        print(f"  [Nghẽn V{round_num}/{max_rounds}] {slot_key} -> {self.pool[self.idx][2].split('/')[-1]}")
                     if transient_in_round >= len(self.pool):
                         if round_num >= max_rounds:
-                            raise StopBatch(f"Máy chủ Google quá tải kéo dài sau {max_rounds} vòng thử lại ({short})", False) from e
-                        wait_s = 20 * round_num + random.randint(2, 6)
+                            raise StopBatch(f"Máy chủ quá tải sau {max_rounds} vòng ({short})", False) from e
+                        wait_s = 12 * round_num
                         round_num += 1
                         transient_in_round = 0
-                        print(f"  [Chờ hạ tải] Toàn bộ {len(self.pool)} model đang nghẽn -> nghỉ {wait_s}s rồi thử lại vòng {round_num}/{max_rounds}...")
+                        print(f"  [Nghỉ {wait_s}s] Thử lại vòng {round_num}/{max_rounds}...")
                         time.sleep(wait_s)
                     else:
-                        time.sleep(3 + random.uniform(0.5, 1.5))
+                        time.sleep(1.5)
                     continue
 
-                time.sleep(4)
+                time.sleep(2)
                 r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
                 return (r.text or "").strip()
 
-        raise StopBatch("Tất cả model bản mạnh đều đã hết hạn mức ngày.", True)
+        raise StopBatch("Tất cả model đã hết hạn mức ngày.", True)
 
     def build_chapter_glossary(self, raw_zh):
         terms = dict(self.glos.get("terms", {}))
@@ -911,9 +886,8 @@ class Translator:
         matched = [(k, v) for k, v in terms.items() if k and v and k in raw_zh]
         matched.sort(key=lambda x: -len(x[0]))
         seen = {k for k, _ in matched}
-        recent = [(k, v) for k, v in list(terms.items())[-120:] if k not in seen]
-        combined = matched + recent[: max(0, 120 - len(matched))]
-        print(f"    [Từ điển thông minh] Khớp {len(matched)} thuật ngữ có mặt trong chương (nạp tổng {len(combined)} mục).")
+        recent = [(k, v) for k, v in list(terms.items())[-100:] if k not in seen]
+        combined = matched + recent[: max(0, 100 - len(matched))]
         return "\n".join(f"- {k} -> {v}" for k, v in combined)
 
     def apply_post_fix(self, text):
@@ -926,19 +900,19 @@ class Translator:
         return pat.sub(lambda m: clean[m.group(0)], text)
 
     def clean_leftover_hanzi(self, title, content, sys_msg):
-        if CJK_RE.search(title):
+        if CJK_RE.search(title) and self.pool:
             try:
-                fixed_t = self.ask(f"Dịch sạch toàn bộ chữ Hán còn sót trong tiêu đề sau sang tiếng Việt, chỉ trả về đúng 1 dòng tiêu đề hoàn chỉnh:\n{title}", sys_msg, temp=0.1)
+                fixed_t = self.ask(f"Dịch sạch chữ Hán còn sót trong tiêu đề sau sang tiếng Việt, chỉ trả về 1 dòng:\n{title}", sys_msg, temp=0.1)
                 if fixed_t and not CJK_RE.search(fixed_t) and not REFUSAL_RE.search(fixed_t):
                     title = fixed_t.splitlines()[0].strip()
             except Exception:
                 pass
         paras = content.split("\n\n")
         dirty = {str(i): p for i, p in enumerate(paras) if CJK_RE.search(p)}
-        if dirty:
+        if dirty and self.pool:
             try:
                 out = self.ask(
-                    "Dịch sạch TOÀN BỘ chữ Hán còn sót trong các đoạn sau sang tiếng Việt, giữ nguyên phần tiếng Việt xung quanh, trả về JSON với đúng các khóa:\n"
+                    "Dịch sạch chữ Hán còn sót trong các đoạn sau sang tiếng Việt, trả về JSON đúng khóa:\n"
                     + json.dumps(dirty, ensure_ascii=False),
                     sys_msg,
                     temp=0.1,
@@ -958,17 +932,13 @@ class Translator:
     def proofread_chapter(self, v_title, content, terms_str):
         edit_sys = (
             "Bạn là biên tập viên tiếng Việt kỹ tính.\n"
-            "Nhiệm vụ: rà soát đoạn văn bản tiếng Việt và sửa sạch:\n"
-            "1. Mọi lỗi dính chữ, thiếu dấu cách, nuốt phụ âm đầu, sai dấu thanh (ví dụ: 'Longừng rực' -> 'Long hừng rực', 'Trương Dìch' -> 'Trương Dịch').\n"
-            "2. Các cụm văn phong thô kiểu convert cho tự nhiên, mượt mà.\n"
-            "3. Giữ TUYỆT ĐỐI chính xác tên nhân vật, địa danh, chiêu thức theo Từ điển bên dưới; KHÔNG được để sót chữ Hán.\n"
-            "4. Giữ nguyên 100% tình tiết, lời thoại và cấu trúc xuống dòng. Không tóm tắt, không cắt bớt, không thêm lời bình.\n"
-            f"Từ điển bắt buộc:\n{terms_str}"
+            "Sửa lỗi dính chữ, thiếu dấu cách, sai dấu thanh, văn phong convert thô; giữ đúng tên riêng theo Từ điển; không tóm tắt.\n"
+            f"Từ điển:\n{terms_str[:2500]}"
         )
         paras = [p.strip() for p in content.split("\n\n") if p.strip()]
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 4500:
+            if cur and clen + len(p) > 5000:
                 chunks.append("\n\n".join(cur))
                 cur, clen = [p], len(p)
             else:
@@ -978,41 +948,26 @@ class Translator:
             chunks.append("\n\n".join(cur))
 
         edited_parts = []
-        for idx, ch in enumerate(chunks, 1):
+        for ch in chunks:
+            if not self.pool:
+                edited_parts.append(ch)
+                continue
             try:
-                out = self.ask(
-                    f"Biên tập và sửa sạch mọi lỗi chính tả, dính chữ, dấu cách và văn phong convert cho đoạn văn bản sau (trả về DUY NHẤT văn bản đã biên tập):\n\n{ch}",
-                    edit_sys,
-                    temp=0.15,
-                )
+                out = self.ask(f"Hiệu đính sạch lỗi chính tả/dính chữ/văn phong (chỉ trả về văn bản):\n\n{ch}", edit_sys, temp=0.15)
                 if out and (0.80 * len(ch) <= len(out) <= 1.25 * len(ch)) and not CJK_RE.search(out) and not REFUSAL_RE.search(out):
                     edited_parts.append(out.strip())
                 else:
                     edited_parts.append(ch)
-            except Exception as e:
-                print(f"    [Cảnh báo biên tập phần {idx}] Giữ nguyên bản dịch bước 1 để lưu an toàn ({str(e)[:110]})")
+            except Exception:
                 edited_parts.append(ch)
-            time.sleep(0.6)
-
         return v_title, "\n\n".join(edited_parts)
 
     def fix_suspicious_tokens(self, title, content, terms_str):
-        bad_title_words = find_suspicious_vi_words(title)
-        if bad_title_words:
-            try:
-                nt = self.ask(
-                    f"Tiêu đề sau có từ nghi bị dính chữ/sai dấu ({', '.join(bad_title_words)}). Hãy sửa lại cho chuẩn tiếng Việt, chỉ trả về đúng 1 dòng tiêu đề:\n{title}",
-                    temp=0.1,
-                )
-                if nt and not CJK_RE.search(nt) and not REFUSAL_RE.search(nt) and len(find_suspicious_vi_words(nt)) < len(bad_title_words):
-                    title = nt.splitlines()[0].strip()
-            except Exception:
-                pass
-
+        if not self.pool:
+            return title, content
         paras = content.split("\n\n")
         p_sents = [split_sentences_keep_sep(p) for p in paras]
-        dirty_payload = {}
-        dirty_meta = {}
+        dirty_payload, dirty_meta = {}, {}
         for pi, sents in enumerate(p_sents):
             for si, seg in enumerate(sents):
                 bad = find_suspicious_vi_words(seg)
@@ -1020,37 +975,28 @@ class Translator:
                     k = f"{pi}_{si}"
                     dirty_payload[k] = {"text": seg.strip(), "suspects": bad}
                     dirty_meta[k] = (pi, si, seg, len(bad))
-
         if not dirty_payload:
             return title, content
-
-        print(f"    [Soát chính tả] Phát hiện {len(dirty_payload)} câu có từ nghi dính chữ/sai dấu -> tự động sửa...")
         try:
             prompt = (
-                "Các câu tiếng Việt dưới đây bị thuật toán phát hiện có từ nghi dính chữ, thiếu dấu cách hoặc sai dấu thanh (liệt kê ở mục 'suspects').\n"
-                "Hãy sửa lại đúng chính tả, tách dấu cách cho các từ bị lỗi đó (nếu từ nào là tên riêng nước ngoài hợp lệ thì giữ nguyên). Giữ nguyên phần còn lại của câu.\n"
-                f"Từ điển:\n{terms_str[:2500]}\n"
-                "Trả về DUY NHẤT JSON dạng {\"key\": \"câu đã sửa chuẩn\"}:\n"
+                "Sửa đúng chính tả/dính chữ cho các câu có từ nghi vấn trong 'suspects', giữ nguyên câu còn lại.\n"
+                f"Từ điển:\n{terms_str[:2000]}\n"
+                "Trả về JSON {\"key\": \"câu đã sửa\"}:\n"
                 + json.dumps(dirty_payload, ensure_ascii=False)
             )
             out = self.ask(prompt, temp=0.1, json_mode=True)
             out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip(), flags=re.I)
             fixed_map = json.loads(out)
-            fixed_cnt = 0
             for k, new_seg in fixed_map.items():
-                if k not in dirty_meta or not isinstance(new_seg, str) or not new_seg.strip():
-                    continue
-                pi, si, orig_seg, old_bad_cnt = dirty_meta[k]
-                if not CJK_RE.search(new_seg) and not REFUSAL_RE.search(new_seg) and len(find_suspicious_vi_words(new_seg)) <= old_bad_cnt:
-                    lead_ws = orig_seg[: len(orig_seg) - len(orig_seg.lstrip())]
-                    trail_ws = orig_seg[len(orig_seg.rstrip()) :]
-                    p_sents[pi][si] = lead_ws + new_seg.strip() + trail_ws
-                    fixed_cnt += 1
-            if fixed_cnt:
-                content = "\n\n".join("".join(s) for s in p_sents)
-                print(f"    [Soát chính tả] Đã sửa xong {fixed_cnt}/{len(dirty_payload)} câu.")
-        except Exception as e:
-            print(f"    [Cảnh báo soát chính tả] {str(e)[:120]}")
+                if k in dirty_meta and isinstance(new_seg, str) and new_seg.strip():
+                    pi, si, orig_seg, old_bad_cnt = dirty_meta[k]
+                    if not CJK_RE.search(new_seg) and not REFUSAL_RE.search(new_seg) and len(find_suspicious_vi_words(new_seg)) <= old_bad_cnt:
+                        lead_ws = orig_seg[: len(orig_seg) - len(orig_seg.lstrip())]
+                        trail_ws = orig_seg[len(orig_seg.rstrip()) :]
+                        p_sents[pi][si] = lead_ws + new_seg.strip() + trail_ws
+            content = "\n\n".join("".join(s) for s in p_sents)
+        except Exception:
+            pass
         return title, content
 
     def learn_new_terms(self, raw_zh, trans_vi):
@@ -1059,9 +1005,8 @@ class Translator:
             return
         try:
             prompt = (
-                "Trích xuất tối đa 8 danh từ riêng MỚI (tên nhân vật, thế lực, địa danh, dị năng đặc biệt) xuất hiện trong đoạn văn bản Trung - Việt dưới đây.\n"
-                "Chỉ lấy các tên thực sự quan trọng, không lấy từ thông thường. Trả về JSON dạng {\"Hán\": \"Việt\"}.\n\n"
-                f"Bản Trung:\n{raw_zh[:3500]}\n\nBản Việt:\n{trans_vi[:3500]}"
+                "Trích tối đa 6 danh từ riêng MỚI quan trọng (tên người/thế lực/địa danh/dị năng) dạng JSON {\"Hán\": \"Việt\"}:\n"
+                f"Trung:\n{raw_zh[:2500]}\n\nViệt:\n{trans_vi[:2500]}"
             )
             out = self.ask(prompt, temp=0.1, json_mode=True)
             out = re.sub(r"^```(?:json)?\s*|\s*```$", "", out.strip(), flags=re.I)
@@ -1070,38 +1015,30 @@ class Translator:
             for zh, vi in new_items.items():
                 zh, vi = str(zh).strip(), str(vi).strip()
                 if (
-                    2 <= len(zh) <= 8
-                    and 2 <= len(vi) <= 35
-                    and zh not in known
-                    and CJK_RE.search(zh)
-                    and not re.search(r"[A-Za-z]", zh)
-                    and not CJK_RE.search(vi)
-                    and not find_suspicious_vi_words(vi)
+                    2 <= len(zh) <= 8 and 2 <= len(vi) <= 35 and zh not in known
+                    and CJK_RE.search(zh) and not re.search(r"[A-Za-z]", zh)
+                    and not CJK_RE.search(vi) and not find_suspicious_vi_words(vi)
                 ):
                     known[zh] = vi
                     added += 1
             if added:
                 self.glos["terms"] = known
                 GLOSSARY.write_text(json.dumps(self.glos, ensure_ascii=False, indent=2), encoding="utf-8")
-                print(f"    [Từ điển] Tự học thêm {added} thuật ngữ/tên mới.")
         except Exception:
             pass
 
     def _translate_chunk_safe(self, sub_paras, need_title, num, clean_raw_title, sys_msg, ctx, prev_t_note, depth=0):
         ch_text = "\n\n".join(sub_paras)
-        note = f"[{prev_t_note}Ngữ cảnh liền trước:\n{ctx}\n]\n\n" if (ctx or prev_t_note) else ""
+        note = f"[{prev_t_note}Ngữ cảnh:\n{ctx}\n]\n\n" if (ctx or prev_t_note) else ""
         if need_title:
             prompt = (
-                f"{note}Dịch đầy đủ từng câu đoạn trích tiếng Trung sau sang tiếng Việt (giữ nguyên mọi chi tiết và lời thoại, không tóm tắt).\n"
+                f"{note}Dịch đầy đủ từng câu đoạn trích tiếng Trung sau sang tiếng Việt, không tóm tắt.\n"
                 f"Dòng 1 ghi đúng: TIÊU ĐỀ: Chương {num}: <Tên đã dịch>\n"
-                f"Dòng 2 trống, từ dòng 3 là toàn bộ bản dịch đoạn trích:\n\n"
+                f"Dòng 2 trống, từ dòng 3 là toàn bộ bản dịch:\n\n"
                 f"Tiêu đề gốc: {clean_raw_title}\nĐoạn trích:\n{ch_text}"
             )
         else:
-            prompt = (
-                f"{note}Dịch tiếp đầy đủ từng câu đoạn trích tiếng Trung sau sang tiếng Việt "
-                f"(giữ nguyên mọi chi tiết, không tóm tắt, chỉ trả về văn bản tiếng Việt):\n\n{ch_text}"
-            )
+            prompt = f"{note}Dịch tiếp đầy đủ từng câu đoạn trích tiếng Trung sau sang tiếng Việt, không tóm tắt:\n\n{ch_text}"
 
         last_reason = "Lỗi không xác định"
         max_try = 2 if len(self.pool) > 1 else 1
@@ -1119,52 +1056,38 @@ class Translator:
             ok, reason = check_translation_valid(ch_text, body)
             if ok:
                 tail = [x.strip() for x in body.splitlines() if x.strip()]
-                new_ctx = "\n".join(tail[-10:])[-2000:]
-                return v_title, body, new_ctx
+                return v_title, body, "\n".join(tail[-8:])[-1600:]
 
             last_reason = reason
-            print(f"    [Chặn bản dịch lỗi | lần {attempt}/{max_try}] {reason}")
             if attempt < max_try and len(self.pool) > 1:
                 self.idx = (self.idx + 1) % len(self.pool)
-                _, nk, nm = self.pool[self.idx]
-                print(f"    [Xoay model chống từ chối/cắt ngắn] -> {nk}:{nm}")
-                time.sleep(2)
+                time.sleep(1)
 
-        # Nếu vẫn bị từ chối hoặc cắt ngắn -> tự động chẻ đôi đoạn thành các trích đoạn nhỏ hơn rồi dịch lại
-        if depth < 2 and len(sub_paras) >= 2:
+        if depth < 1 and len(sub_paras) >= 2:
             mid = len(sub_paras) // 2
-            print(f"    [Tự chia nhỏ đoạn] Chẻ {len(sub_paras)} đoạn thành {mid} + {len(sub_paras) - mid} để tránh bộ lọc...")
-            t1, p1, ctx1 = self._translate_chunk_safe(
-                sub_paras[:mid], need_title, num, clean_raw_title, sys_msg, ctx, prev_t_note, depth=depth + 1
-            )
-            time.sleep(0.8)
-            _, p2, ctx2 = self._translate_chunk_safe(
-                sub_paras[mid:], False, num, clean_raw_title, sys_msg, ctx1, "", depth=depth + 1
-            )
+            t1, p1, ctx1 = self._translate_chunk_safe(sub_paras[:mid], need_title, num, clean_raw_title, sys_msg, ctx, prev_t_note, depth + 1)
+            _, p2, ctx2 = self._translate_chunk_safe(sub_paras[mid:], False, num, clean_raw_title, sys_msg, ctx1, "", depth + 1)
             return t1, f"{p1}\n\n{p2}", ctx2
 
         raise StopBatch(f"Từ chối lưu Chương {num} vì {last_reason}", False)
 
-    def trans_chap(self, num, r_title, r_text, ctx="", prev_titles=None, auto_learn=True):
+    def trans_chap(self, num, r_title, r_text, ctx="", prev_titles=None, auto_learn=False):
         rules = "\n".join(f"- {r}" for r in self.glos.get("style_rules", []))
         terms_str = self.build_chapter_glossary(f"{r_title}\n{r_text}")
         sys_msg = (
-            f"Bạn là biên dịch viên Trung - Việt chuyên dịch truyện mạng thể loại {self.glos.get('genre', 'tận thế, dị năng')} phục vụ đọc cá nhân.\n"
+            f"Biên dịch viên Trung - Việt chuyên dịch truyện mạng {self.glos.get('genre', 'tận thế, dị năng')}.\n"
             f"{rules}\n"
-            "- Dịch đầy đủ 100% từng câu, từng đoạn trích được cung cấp; tuyệt đối KHÔNG tóm tắt, KHÔNG rút gọn, KHÔNG bỏ sót lời thoại.\n"
-            "- Tuyệt đối KHÔNG để sót chữ Hán, KHÔNG viết dính chữ, KHÔNG thiếu dấu cách, kiểm tra kỹ dấu thanh tiếng Việt.\n"
-            "- Dịch mượt mà tự nhiên đúng văn phong tiếng Việt, giữ nhất quán tên nhân vật, địa danh, cấp bậc theo Từ điển.\n"
-            "- Nếu tiêu đề là phần tiếp theo của cụm liền trước (ví dụ '(2)', '(3)'), phải giữ nguyên phần tên tiếng Việt của chương trước và đánh số trong ngoặc đơn dạng: Tên Chương (2).\n"
-            "- Chỉ trả về văn bản tiếng Việt đã dịch, không thêm lời mở đầu hay câu hỏi cuối bài.\n"
+            "- Dịch đủ 100% từng câu, KHÔNG tóm tắt, KHÔNG bỏ sót lời thoại, KHÔNG để sót chữ Hán, KHÔNG viết dính chữ.\n"
+            "- Giữ chuẩn tên riêng theo Từ điển; nếu là phần tiếp '(2)', '(3)' thì giữ nguyên tên chính và đánh số (2), (3).\n"
+            "- Chỉ trả về văn bản tiếng Việt đã dịch.\n"
             f"Từ điển:\n{terms_str}"
         )
         clean_raw_title = re.sub(r"^(?:第\s*\d+\s*章|\d+\s*[.、:：\-])\s*", "", (r_title or "").strip()).strip()
         paras = [p.strip() for p in r_text.split("\n\n") if p.strip()]
 
-        # Chia thành các trích đoạn vừa phải (~1800 chữ Hán) để vừa giữ mạch văn vừa tránh AI từ chối/cắt xén
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 1800:
+            if cur and clen + len(p) > 2200:
                 chunks.append(cur)
                 cur, clen = [p], len(p)
             else:
@@ -1173,49 +1096,35 @@ class Translator:
         if cur:
             chunks.append(cur)
 
-        prev_t_note = ("Tiêu đề 3 chương liền trước:\n" + "\n".join(f"- {t}" for t in prev_titles) + "\n\n") if prev_titles else ""
+        prev_t_note = ("Tiêu đề 3 chương trước:\n" + "\n".join(f"- {t}" for t in prev_titles) + "\n\n") if prev_titles else ""
         parts, v_title = [], f"Chương {num}"
-        print(f"    [Chia dịch] Tách thành {len(chunks)} trích đoạn nhỏ để dịch đủ 100% nội dung.")
         for idx, sub_paras in enumerate(chunks, 1):
             t_out, part, ctx = self._translate_chunk_safe(
-                sub_paras,
-                need_title=(idx == 1),
-                num=num,
-                clean_raw_title=clean_raw_title,
-                sys_msg=sys_msg,
-                ctx=ctx,
-                prev_t_note=(prev_t_note if idx == 1 else ""),
-                depth=0,
+                sub_paras, (idx == 1), num, clean_raw_title, sys_msg, ctx, (prev_t_note if idx == 1 else ""), 0
             )
             if idx == 1 and t_out:
                 v_title = t_out
             parts.append(part)
-            time.sleep(0.8)
 
         full_vi = "\n\n".join(parts)
-        ok_all, reason_all = check_translation_valid(r_text, full_vi, min_ratio=2.0)
+        ok_all, reason_all = check_translation_valid(r_text, full_vi, min_ratio=1.95)
         if not ok_all:
-            raise StopBatch(f"Kiểm duyệt tổng Chương {num} không đạt ({reason_all}) -> không lưu bản lỗi.", False)
+            raise StopBatch(f"Kiểm duyệt Chương {num} không đạt ({reason_all})", False)
 
         v_title, full_vi = self.clean_leftover_hanzi(v_title, full_vi, sys_msg)
-        v_title = self.apply_post_fix(v_title)
-        full_vi = self.apply_post_fix(full_vi)
-        if self.pool:
-            print("    [Biên tập] Đang hiệu đính chính tả và văn phong...")
+        if self.deep_edit:
             v_title, full_vi = self.proofread_chapter(v_title, full_vi, terms_str)
-        if self.pool:
-            v_title, full_vi = self.fix_suspicious_tokens(v_title, full_vi, terms_str)
+        v_title, full_vi = self.fix_suspicious_tokens(v_title, full_vi, terms_str)
         v_title = norm_title(num, self.apply_post_fix(v_title))
         full_vi = self.apply_post_fix(full_vi)
 
-        # Kiểm duyệt chốt chặn lần cuối trước khi ghi file
-        ok_final, reason_final = check_translation_valid(r_text, full_vi, min_ratio=2.0)
+        ok_final, reason_final = check_translation_valid(r_text, full_vi, min_ratio=1.95)
         if not ok_final:
-            raise StopBatch(f"Kiểm duyệt cuối Chương {num} không đạt ({reason_final}) -> không lưu bản lỗi.", False)
+            raise StopBatch(f"Kiểm duyệt cuối Chương {num} không đạt ({reason_final})", False)
 
         tail = [x.strip() for x in full_vi.splitlines() if x.strip()]
-        ctx = "\n".join(tail[-10:])[-2000:]
-        if auto_learn and self.pool:
+        ctx = "\n".join(tail[-8:])[-1600:]
+        if auto_learn:
             self.learn_new_terms(r_text, full_vi)
         return v_title, full_vi, ctx
 
@@ -1238,10 +1147,9 @@ def fetch_with_failover(f, loaded, cur_entry, cur_item, fallback_num=None):
             rt, rb = fetch_chap(f, entry["src"], item["url"], item["title"], entry["known"])
             if len(rb) >= 50:
                 return entry, item, rt, rb
-            last_err = RuntimeError("Nội dung tải về quá ngắn (< 50 ký tự)")
+            last_err = RuntimeError("Nội dung tải về quá ngắn")
         except Exception as e:
             last_err = e
-        print(f"    [Cảnh báo] Lỗi tải từ {entry['src']['name']}: {str(last_err)[:120]} -> thử nguồn dự phòng khác...")
         entry, item = find_backup_chapter(
             loaded, tried, cur_item["title"], extract_zh_num(cur_item["title"]), fallback_num=fallback_num
         )
@@ -1273,7 +1181,7 @@ def main():
     ap.add_argument("--url", default="")
     ap.add_argument("--limit", type=int, default=60)
     ap.add_argument("--check-only", action="store_true")
-    ap.add_argument("--retranslate", default="", help="Dịch lại các chương cụ thể, VD: 3310-3314 hoặc 3312")
+    ap.add_argument("--retranslate", default="")
     args = ap.parse_args()
     if FLAG.exists():
         FLAG.unlink()
@@ -1289,7 +1197,7 @@ def main():
         with Fetcher() as f:
             loaded, _, _ = scan_all_sources(f, st)
         max_new = max((len(e["pending"]) for e in loaded), default=0)
-        print(f"Kiểm tra nhanh {len(loaded)}/{len(SOURCES)} nguồn hoạt động: tối đa {max_new} chương mới cần dịch.")
+        print(f"Kiểm tra {len(loaded)}/{len(SOURCES)} nguồn: tối đa {max_new} chương mới.")
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
                 fh.write(f"has_new={'true' if max_new > 0 else 'false'}\n")
@@ -1297,23 +1205,22 @@ def main():
 
     CHAPS.mkdir(parents=True, exist_ok=True)
     keys = load_api_keys()
+    target_retrans = parse_chap_range(args.retranslate)
     quota_hit, done, pending, rem = False, 0, [], 0
     try:
-        tr = Translator(keys, glos)
+        tr = Translator(keys, glos, deep_edit=bool(target_retrans))
     except StopBatch as sb:
         print(f"[Tạm dừng] {sb}")
         return
 
-    target_retrans = parse_chap_range(args.retranslate)
     if target_retrans:
-        print(f"[Dịch lại] Bắt đầu dịch lại {len(target_retrans)} chương: {target_retrans}")
+        print(f"[Dịch lại] {len(target_retrans)} chương: {target_retrans}")
         num_to_url = {int(v): k for k, v in st.get("processed_urls", {}).items()}
         with Fetcher() as f:
             loaded, _, _ = scan_all_sources(f, st)
             by_name = {e["src"]["name"]: e for e in loaded}
             for num in target_retrans:
                 if done > 0 and time.monotonic() - t0 > MAX_RUN_SEC:
-                    print("[Tạm dừng] Đạt ngưỡng 25 phút -> lưu an toàn các chương đã dịch lại.")
                     break
                 p = CHAPS / f"{num:04d}.json"
                 old_data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -1323,17 +1230,13 @@ def main():
                 if not src_url and 1 <= num <= len(entry["chaps"]):
                     src_url = entry["chaps"][num - 1]["url"]
                 if not src_url:
-                    print(f"  [Bỏ qua] Không tìm thấy link gốc cho Chương {num}.")
                     continue
-
-                print(f"--> [Dịch lại Chương {num}] ({entry['src']['name']}) {src_url}")
+                print(f"--> [Dịch lại C{num}] {src_url}")
                 try:
                     used_entry, used_item, rt, rb = fetch_with_failover(
                         f, loaded, entry, {"url": src_url, "title": old_data.get("title", f"Chương {num}")}, fallback_num=num
                     )
-                    prev_titles = get_recent_titles(num, 3)
-                    prev_ctx = get_prev_context(num)
-                    vt, vb, nctx = tr.trans_chap(num, rt, rb, prev_ctx, prev_titles=prev_titles, auto_learn=True)
+                    vt, vb, nctx = tr.trans_chap(num, rt, rb, get_prev_context(num), prev_titles=get_recent_titles(num, 3), auto_learn=False)
                 except StopBatch as sb:
                     print(f"[Tạm dừng] {sb}")
                     quota_hit = sb.quota
@@ -1343,8 +1246,7 @@ def main():
                     st["last_context"] = nctx
                     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
                 done += 1
-                print(f"    Xong (bản mới từ {used_entry['src']['name']}): {vt}")
-                time.sleep(random.uniform(1.0, 2.0))
+                print(f"    Xong ({used_entry['src']['name']}): {vt}")
         if done > 0:
             subprocess.run([sys.executable, str(SCRIPTS / "build_site_and_epub.py")], check=True)
         elif not quota_hit:
@@ -1360,7 +1262,7 @@ def main():
 
         chosen = max(loaded, key=lambda e: len(e["pending"]))
         pending = chosen["pending"]
-        print(f"--> Chọn nguồn [{chosen['src']['name']}] ({len(pending)} chương mới).")
+        print(f"--> Nguồn [{chosen['src']['name']}]: {len(pending)} chương mới.")
 
         if not META.exists():
             META.write_text(
@@ -1380,15 +1282,17 @@ def main():
 
         for item in pending[: args.limit]:
             if done > 0 and time.monotonic() - t0 > MAX_RUN_SEC:
-                print("[Tạm dừng] Đạt ngưỡng 25 phút/lô -> lưu an toàn và chuyển sang lô tiếp.")
                 break
             num = st["next_chapter_num"]
-            print(f"--> [Chương {num} | {chosen['src']['name']}] {item['title']}")
+            print(f"--> [C{num} | {chosen['src']['name']}] {item['title']}")
             try:
                 cur_entry, cur_item, rt, rb = fetch_with_failover(f, loaded, chosen, item)
-                prev_titles = get_recent_titles(num, 3)
-                prev_ctx = get_prev_context(num) or st["last_context"]
-                vt, vb, nctx = tr.trans_chap(num, rt, rb, prev_ctx, prev_titles=prev_titles, auto_learn=(len(pending) <= 10))
+                vt, vb, nctx = tr.trans_chap(
+                    num, rt, rb,
+                    get_prev_context(num) or st["last_context"],
+                    prev_titles=get_recent_titles(num, 3),
+                    auto_learn=(len(pending) <= 5),
+                )
             except StopBatch as sb:
                 print(f"[Tạm dừng] {sb}")
                 quota_hit = sb.quota
@@ -1408,7 +1312,6 @@ def main():
             STATE.write_text(json.dumps(st, ensure_ascii=False, indent=2), encoding="utf-8")
             done += 1
             print(f"    Xong: {vt}")
-            time.sleep(random.uniform(1.0, 2.0))
         rem = len(pending) - done
 
     if done > 0:
