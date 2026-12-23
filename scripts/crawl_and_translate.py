@@ -7,6 +7,13 @@ from google import genai
 from google.genai import types
 
 PROXY_ENDPOINT = os.getenv("CF_PROXY_URL", "https://dichtruyentoancaubangphong.pages.dev/api/proxy")
+EXTRA_LLM_KEY = os.getenv("EXTRA_LLM_API_KEY", "").strip()
+EXTRA_LLM_BASE_URL = os.getenv("EXTRA_LLM_BASE_URL", "https://openrouter.ai/api/v1").strip().rstrip("/")
+EXTRA_LLM_MODELS = [
+    m.strip()
+    for m in re.split(r"[,;\n]+", os.getenv("EXTRA_LLM_MODEL", "deepseek/deepseek-chat-v3-0324:free"))
+    if m.strip()
+]
 
 SOURCES = [
     {
@@ -41,6 +48,7 @@ SKIP_LINK_TXT = re.compile(
 )
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+")
 CJK_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+THINK_RE = re.compile(r"<think>[\s\S]*?</think>", re.I)
 REFUSAL_RE = re.compile(
     r"không thể cung cấp bản dịch|không thể dịch toàn bộ|không thể dịch chi tiết|không thể thực hiện yêu cầu|"
     r"tôi có thể tóm tắt|tóm tắt chương\s*\d*|diễn biến chính trong chương|bạn có muốn tôi tóm tắt|"
@@ -761,9 +769,13 @@ class Translator:
         self.pool = self._build_pool(keys)
         self.idx = 0
 
+    def has_backend(self):
+        return bool(self.pool or (EXTRA_LLM_KEY and EXTRA_LLM_MODELS))
+
     def _build_pool(self, keys):
         skip = (
-            "embedding", "imagen", "image", "banana", "argon", "antigravity", "omni", "veo", "aqa", "tts", "audio",
+            "embedding", "imagen", "image", "banana", "argon", "antigravity",
+            "lyria", "music", "omni", "veo", "aqa", "tts", "audio",
             "robotics", "computer-use", "deep-research", "gemma", "vision", "live",
             "lite", "gemini-2.5", "gemini-2.0", "gemini-1.",
         )
@@ -785,26 +797,76 @@ class Translator:
             return 6
 
         pool = []
+        fallback_models = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
+        discovered_short = []
         for ki, key in enumerate(keys, 1):
-            c = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=25_000))
+            is_vertex = key.startswith("AQ.")
+            c = genai.Client(
+                vertexai=is_vertex,
+                api_key=key,
+                http_options=types.HttpOptions(timeout=50_000),
+            )
             found = []
             try:
                 for m in c.models.list():
                     n = getattr(m, "name", "") or ""
                     acts = getattr(m, "supported_actions", None) or []
                     if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
-                        found.append(n)
+                        found.append(n.split("/")[-1] if is_vertex else n)
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
 
-            cands = sorted(set(found), key=score_model)[:5]
-            for m_name in cands:
-                pool.append((c, f"Key#{ki}", m_name))
+            if found:
+                cands = sorted(set(found), key=score_model)[:5]
+                if not is_vertex:
+                    discovered_short = [m.split("/")[-1] for m in cands]
+            else:
+                cands = discovered_short or list(fallback_models)
 
-        if not pool:
+            for m_name in cands:
+                pool.append((c, f"Key#{ki}{'(V)' if is_vertex else ''}", m_name))
+
+        extra_lbl = f" + Dự phòng: {', '.join(EXTRA_LLM_MODELS)}" if (EXTRA_LLM_KEY and EXTRA_LLM_MODELS) else ""
+        if not pool and not (EXTRA_LLM_KEY and EXTRA_LLM_MODELS):
             raise RuntimeError("Không tìm thấy model khả dụng.")
-        print(f"[Pool | {len(keys)} key] " + ", ".join(f"{k}:{m.split('/')[-1]}" for _, k, m in pool))
+        print(f"[Pool | {len(keys)} key{extra_lbl}] " + ", ".join(f"{k}:{m.split('/')[-1]}" for _, k, m in pool))
         return pool
+
+    def _ask_extra_llm(self, prompt, sys_msg=None, temp=0.2):
+        if not (EXTRA_LLM_KEY and EXTRA_LLM_MODELS):
+            return ""
+        headers = {
+            "Authorization": f"Bearer {EXTRA_LLM_KEY}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://dichtruyentoancaubangphong.pages.dev",
+            "X-Title": "NovelAutoTranslator",
+        }
+        msgs = []
+        if sys_msg:
+            msgs.append({"role": "system", "content": sys_msg})
+        msgs.append({"role": "user", "content": prompt})
+
+        for m_id in EXTRA_LLM_MODELS:
+            try:
+                payload = {"model": m_id, "messages": msgs, "temperature": temp}
+                r = cffi_requests.post(
+                    f"{EXTRA_LLM_BASE_URL}/chat/completions",
+                    headers=headers,
+                    json=payload,
+                    timeout=90,
+                )
+                if r.status_code >= 400:
+                    print(f"  [Dự phòng {m_id} lỗi HTTP {r.status_code}] {r.text[:120]}")
+                    continue
+                data = r.json()
+                raw = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+                txt = THINK_RE.sub("", raw).strip()
+                if txt:
+                    print(f"  [Dự phòng ngoài] OK qua {m_id}")
+                    return txt
+            except Exception as ex:
+                print(f"  [Dự phòng {m_id} lỗi] {str(ex)[:120]}")
+        return ""
 
     def ask(self, prompt, sys_msg=None, temp=0.2, json_mode=False):
         cfg = types.GenerateContentConfig(
@@ -842,15 +904,15 @@ class Translator:
                     else:
                         if len(self.pool) > 1:
                             self.idx = (self.idx + 1) % len(self.pool)
-                            print(f"  [429 -> đổi] {slot_key} -> {self.pool[self.idx][2].split('/')[-1]}")
+                            print(f"  [429 -> đổi] {slot_key} -> {self.pool[self.idx][1]}:{self.pool[self.idx][2].split('/')[-1]}")
                             time.sleep(2)
                         else:
-                            print(f"  [429] Chờ 15s...")
+                            print("  [429] Chờ 15s...")
                             time.sleep(15)
                     continue
 
-                if "404" in msg or "not_found" in msg or "no longer available" in msg or "400" in msg:
-                    print(f"  [Bỏ model] {slot_key} ({short[:60]})")
+                if any(k in msg for k in ("404", "400", "401", "403", "not_found", "no longer available", "api_key_invalid", "permission_denied")):
+                    print(f"  [Bỏ model] {slot_key} ({short[:70]})")
                     self.pool.pop(self.idx % len(self.pool))
                     if self.pool:
                         self.idx %= len(self.pool)
@@ -860,11 +922,14 @@ class Translator:
                     transient_in_round += 1
                     if len(self.pool) > 1:
                         self.idx = (self.idx + 1) % len(self.pool)
-                        print(f"  [Nghẽn V{round_num}/{max_rounds}] {slot_key} -> {self.pool[self.idx][2].split('/')[-1]}")
+                        print(f"  [Nghẽn V{round_num}/{max_rounds}] {slot_key} -> {self.pool[self.idx][1]}:{self.pool[self.idx][2].split('/')[-1]}")
                     if transient_in_round >= len(self.pool):
                         if round_num >= max_rounds:
+                            fb = self._ask_extra_llm(prompt, sys_msg, temp)
+                            if fb:
+                                return fb
                             raise StopBatch(f"Máy chủ quá tải sau {max_rounds} vòng ({short})", False) from e
-                        wait_s = 12 * round_num
+                        wait_s = 15 * round_num
                         round_num += 1
                         transient_in_round = 0
                         print(f"  [Nghỉ {wait_s}s] Thử lại vòng {round_num}/{max_rounds}...")
@@ -877,7 +942,10 @@ class Translator:
                 r = c.models.generate_content(model=m_name, contents=prompt, config=cfg)
                 return (r.text or "").strip()
 
-        raise StopBatch("Tất cả model đã hết hạn mức ngày.", True)
+        fb = self._ask_extra_llm(prompt, sys_msg, temp)
+        if fb:
+            return fb
+        raise StopBatch("Tất cả model Gemini đã hết hạn mức và nguồn dự phòng không phản hồi.", True)
 
     def build_chapter_glossary(self, raw_zh):
         terms = dict(self.glos.get("terms", {}))
@@ -900,7 +968,7 @@ class Translator:
         return pat.sub(lambda m: clean[m.group(0)], text)
 
     def clean_leftover_hanzi(self, title, content, sys_msg):
-        if CJK_RE.search(title) and self.pool:
+        if CJK_RE.search(title) and self.has_backend():
             try:
                 fixed_t = self.ask(f"Dịch sạch chữ Hán còn sót trong tiêu đề sau sang tiếng Việt, chỉ trả về 1 dòng:\n{title}", sys_msg, temp=0.1)
                 if fixed_t and not CJK_RE.search(fixed_t) and not REFUSAL_RE.search(fixed_t):
@@ -909,10 +977,10 @@ class Translator:
                 pass
         paras = content.split("\n\n")
         dirty = {str(i): p for i, p in enumerate(paras) if CJK_RE.search(p)}
-        if dirty and self.pool:
+        if dirty and self.has_backend():
             try:
                 out = self.ask(
-                    "Dịch sạch chữ Hán còn sót trong các đoạn sau sang tiếng Việt, trả về JSON đúng khóa:\n"
+                    "Dịch sạch chữ Hán còn sót trong các đoạn sau sang tiếng Việt, trả về DUY NHẤT JSON đúng khóa:\n"
                     + json.dumps(dirty, ensure_ascii=False),
                     sys_msg,
                     temp=0.1,
@@ -949,7 +1017,7 @@ class Translator:
 
         edited_parts = []
         for ch in chunks:
-            if not self.pool:
+            if not self.has_backend():
                 edited_parts.append(ch)
                 continue
             try:
@@ -963,7 +1031,7 @@ class Translator:
         return v_title, "\n\n".join(edited_parts)
 
     def fix_suspicious_tokens(self, title, content, terms_str):
-        if not self.pool:
+        if not self.has_backend():
             return title, content
         paras = content.split("\n\n")
         p_sents = [split_sentences_keep_sep(p) for p in paras]
@@ -981,7 +1049,7 @@ class Translator:
             prompt = (
                 "Sửa đúng chính tả/dính chữ cho các câu có từ nghi vấn trong 'suspects', giữ nguyên câu còn lại.\n"
                 f"Từ điển:\n{terms_str[:2000]}\n"
-                "Trả về JSON {\"key\": \"câu đã sửa\"}:\n"
+                "Trả về DUY NHẤT JSON {\"key\": \"câu đã sửa\"}:\n"
                 + json.dumps(dirty_payload, ensure_ascii=False)
             )
             out = self.ask(prompt, temp=0.1, json_mode=True)
@@ -1087,7 +1155,7 @@ class Translator:
 
         chunks, cur, clen = [], [], 0
         for p in paras:
-            if cur and clen + len(p) > 2200:
+            if cur and clen + len(p) > 1800:
                 chunks.append(cur)
                 cur, clen = [p], len(p)
             else:
@@ -1168,8 +1236,8 @@ def load_api_keys():
             k = k.strip()
             if k and k not in keys:
                 keys.append(k)
-    if not keys:
-        raise RuntimeError("Thiếu biến môi trường GEMINI_API_KEY.")
+    if not keys and not EXTRA_LLM_KEY:
+        raise RuntimeError("Thiếu biến môi trường GEMINI_API_KEY hoặc EXTRA_LLM_API_KEY.")
     return keys
 
 
