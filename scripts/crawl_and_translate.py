@@ -8,12 +8,16 @@ from google.genai import types
 
 PROXY_ENDPOINT = os.getenv("CF_PROXY_URL", "https://dichtruyentoancaubangphong.pages.dev/api/proxy")
 EXTRA_LLM_KEY = os.getenv("EXTRA_LLM_API_KEY", "").strip()
-EXTRA_LLM_BASE_URL = os.getenv("EXTRA_LLM_BASE_URL", "https://openrouter.ai/api/v1").strip().rstrip("/")
-EXTRA_LLM_MODELS = [
+_default_base = "https://api.groq.com/openai/v1" if EXTRA_LLM_KEY.startswith("gsk_") else "https://openrouter.ai/api/v1"
+EXTRA_LLM_BASE_URL = (os.getenv("EXTRA_LLM_BASE_URL", "").strip() or _default_base).rstrip("/")
+_raw_extra_models = [
     m.strip()
-    for m in re.split(r"[,;\n]+", os.getenv("EXTRA_LLM_MODEL", "deepseek/deepseek-chat-v3-0324:free"))
-    if m.strip()
+    for m in re.split(r"[,;\n]+", os.getenv("EXTRA_LLM_MODEL", ""))
+    if m.strip() and not m.strip().startswith(("gsk_", "sk-", "AQ.", "AIza", "http://", "https://"))
 ]
+EXTRA_LLM_MODELS = _raw_extra_models or (
+    ["llama-3.3-70b-versatile"] if "groq.com" in EXTRA_LLM_BASE_URL else ["deepseek/deepseek-chat-v3-0324:free"]
+)
 
 SOURCES = [
     {
@@ -766,11 +770,13 @@ class Translator:
         self.glos = glos
         self.deep_edit = deep_edit
         self.quota_strikes = {}
+        self._extra_models_cache = None
+        self._working_extra_model = None
         self.pool = self._build_pool(keys)
         self.idx = 0
 
     def has_backend(self):
-        return bool(self.pool or (EXTRA_LLM_KEY and EXTRA_LLM_MODELS))
+        return bool(self.pool or EXTRA_LLM_KEY)
 
     def _build_pool(self, keys):
         skip = (
@@ -796,13 +802,10 @@ class Translator:
                 return 5
             return 6
 
-        pool = []
-        fallback_models = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
-        discovered_short = []
+        fallback_models = ["models/gemini-3.8-flash", "models/gemini-3.7-flash", "models/gemini-3.6-flash", "models/gemini-3.5-flash"]
+        per_key = []
         for ki, key in enumerate(keys, 1):
-            is_vertex = key.startswith("AQ.")
             c = genai.Client(
-                vertexai=is_vertex,
                 api_key=key,
                 http_options=types.HttpOptions(timeout=50_000),
             )
@@ -812,28 +815,65 @@ class Translator:
                     n = getattr(m, "name", "") or ""
                     acts = getattr(m, "supported_actions", None) or []
                     if n and not any(k in n.lower() for k in skip) and (not acts or "generateContent" in acts):
-                        found.append(n.split("/")[-1] if is_vertex else n)
+                        found.append(n)
             except Exception as e:
                 print(f"[Cảnh báo] Key#{ki} không liệt kê được model: {str(e)[:120]}")
 
-            if found:
-                cands = sorted(set(found), key=score_model)[:5]
-                if not is_vertex:
-                    discovered_short = [m.split("/")[-1] for m in cands]
-            else:
-                cands = discovered_short or list(fallback_models)
+            cands = sorted(set(found), key=score_model)[:5] if found else list(fallback_models)
+            per_key.append([(c, f"Key#{ki}", m_name) for m_name in cands])
 
-            for m_name in cands:
-                pool.append((c, f"Key#{ki}{'(V)' if is_vertex else ''}", m_name))
+        # Xếp xen kẽ Key#1 và Key#2 để chia tải đều ngay từ đầu
+        pool = []
+        max_len = max((len(lst) for lst in per_key), default=0)
+        for i in range(max_len):
+            for lst in per_key:
+                if i < len(lst):
+                    pool.append(lst[i])
 
-        extra_lbl = f" + Dự phòng: {', '.join(EXTRA_LLM_MODELS)}" if (EXTRA_LLM_KEY and EXTRA_LLM_MODELS) else ""
-        if not pool and not (EXTRA_LLM_KEY and EXTRA_LLM_MODELS):
+        extra_lbl = f" + Dự phòng ({urlparse(EXTRA_LLM_BASE_URL).netloc})" if EXTRA_LLM_KEY else ""
+        if not pool and not EXTRA_LLM_KEY:
             raise RuntimeError("Không tìm thấy model khả dụng.")
         print(f"[Pool | {len(keys)} key{extra_lbl}] " + ", ".join(f"{k}:{m.split('/')[-1]}" for _, k, m in pool))
         return pool
 
+    def _discover_extra_models(self, headers):
+        if self._extra_models_cache is not None:
+            return self._extra_models_cache
+        skip_extra = ("whisper", "tts", "guard", "orpheus", "playai", "embed", "audio", "vision", "safeguard", "compound")
+        found = []
+        try:
+            r = cffi_requests.get(f"{EXTRA_LLM_BASE_URL}/models", headers=headers, timeout=20)
+            if r.status_code == 200:
+                for it in (r.json().get("data") or []):
+                    mid = (it.get("id") or "").strip()
+                    if mid and not any(k in mid.lower() for k in skip_extra):
+                        found.append(mid)
+        except Exception as ex:
+            print(f"  [Dự phòng] Không tải được danh sách model tự động: {str(ex)[:100]}")
+
+        def rank_extra(m):
+            ml = m.lower()
+            if "llama-3.3-70b" in ml:
+                return 0
+            if "qwen" in ml and any(s in ml for s in ("72b", "32b", "235b")):
+                return 1
+            if "deepseek" in ml:
+                return 2
+            if "gpt-oss-120b" in ml or "llama-4" in ml:
+                return 3
+            if "70b" in ml or "32b" in ml:
+                return 4
+            if "llama-3.1-8b" in ml or "8b" in ml:
+                return 5
+            return 6
+
+        self._extra_models_cache = sorted(set(found), key=rank_extra)[:6]
+        if self._extra_models_cache:
+            print("  [Dự phòng] Tự tìm thấy model khả dụng:", ", ".join(self._extra_models_cache))
+        return self._extra_models_cache
+
     def _ask_extra_llm(self, prompt, sys_msg=None, temp=0.2):
-        if not (EXTRA_LLM_KEY and EXTRA_LLM_MODELS):
+        if not EXTRA_LLM_KEY:
             return ""
         headers = {
             "Authorization": f"Bearer {EXTRA_LLM_KEY}",
@@ -846,26 +886,39 @@ class Translator:
             msgs.append({"role": "system", "content": sys_msg})
         msgs.append({"role": "user", "content": prompt})
 
-        for m_id in EXTRA_LLM_MODELS:
-            try:
-                payload = {"model": m_id, "messages": msgs, "temperature": temp}
-                r = cffi_requests.post(
-                    f"{EXTRA_LLM_BASE_URL}/chat/completions",
-                    headers=headers,
-                    json=payload,
-                    timeout=90,
-                )
-                if r.status_code >= 400:
-                    print(f"  [Dự phòng {m_id} lỗi HTTP {r.status_code}] {r.text[:120]}")
-                    continue
-                data = r.json()
-                raw = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
-                txt = THINK_RE.sub("", raw).strip()
-                if txt:
-                    print(f"  [Dự phòng ngoài] OK qua {m_id}")
-                    return txt
-            except Exception as ex:
-                print(f"  [Dự phòng {m_id} lỗi] {str(ex)[:120]}")
+        def try_models(model_list):
+            for m_id in model_list:
+                try:
+                    payload = {"model": m_id, "messages": msgs, "temperature": temp}
+                    r = cffi_requests.post(
+                        f"{EXTRA_LLM_BASE_URL}/chat/completions",
+                        headers=headers,
+                        json=payload,
+                        timeout=90,
+                    )
+                    if r.status_code >= 400:
+                        print(f"  [Dự phòng lỗi HTTP {r.status_code}] {r.text[:140]}")
+                        continue
+                    data = r.json()
+                    raw = (((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+                    txt = THINK_RE.sub("", raw).strip()
+                    if txt:
+                        self._working_extra_model = m_id
+                        print(f"  [Dự phòng ngoài] OK ({m_id})")
+                        return txt
+                except Exception as ex:
+                    print(f"  [Dự phòng lỗi] {str(ex)[:120]}")
+            return ""
+
+        initial = [self._working_extra_model] if self._working_extra_model else list(EXTRA_LLM_MODELS)
+        ans = try_models(initial)
+        if ans:
+            return ans
+
+        # Nếu mã cấu hình bị 404/lỗi -> tự hỏi API danh sách model đang hoạt động và thử lại
+        discovered = [m for m in self._discover_extra_models(headers) if m not in initial]
+        if discovered:
+            return try_models(discovered)
         return ""
 
     def ask(self, prompt, sys_msg=None, temp=0.2, json_mode=False):
