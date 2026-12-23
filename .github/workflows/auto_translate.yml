@@ -54,6 +54,7 @@ jobs:
         if: steps.check.outputs.has_new == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: |
           if [ -n "${{ github.event.inputs.retranslate }}" ]; then
             python scripts/crawl_and_translate.py --retranslate "${{ github.event.inputs.retranslate }}"

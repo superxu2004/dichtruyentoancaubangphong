@@ -40,6 +40,7 @@ jobs:
       - name: Chạy kiểm tra / sửa lỗi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: python scripts/audit_and_fix.py --mode "${{ github.event.inputs.mode }}"
 
       - name: Lưu báo cáo hoặc bản đã sửa lên GitHub
